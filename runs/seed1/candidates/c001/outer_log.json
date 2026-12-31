@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 4432,
+   "total_tokens": 4457,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.022785,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c000\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 5353,
+   "total_tokens": 5377,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.027365,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 38,
+   "prompt_tokens": 5872,
+   "total_tokens": 5910,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03031,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"../task/solution.py\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 5971,
+   "total_tokens": 6006,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03073,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 8275,
+   "total_tokens": 8308,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.0422,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 10553,
+   "total_tokens": 10586,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05359,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 12452,
+   "total_tokens": 12489,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.063185,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c000\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 12619,
+   "total_tokens": 12641,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.063645,
+  "reply": "{\"action\": \"read_task\", \"task\": \"friedman\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 12892,
+   "total_tokens": 12914,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.06501,
+  "reply": "{\"action\": \"read_task\", \"task\": \"tsp\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 13191,
+   "total_tokens": 13226,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.06683,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 15555,
+   "total_tokens": 15588,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.0786,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 3632,
+   "prompt_tokens": 15606,
+   "total_tokens": 19238,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.16883,
+  "reply": "{\n \"action\": \"propose\",\n \"description\": \"Several improvements to the AIDE0 inner agent, targeted at the two key weaknesses visible in traces: (1) the agent wastes many iterations re-exploring the same ideas with full history prompts that grow large (prompt_chars climbs to ~80k), and (2) selection is based purely on noisy public metric with no run-to-run variance check (especially critical for oracleqa where runs score 0.60-0.77 with the same ideas). Changes: (a) condense history into a compact summary of distinct attempts (plan + metric + 1-line summary) and only include code for the current best, dramatically reducing token spend and letting more iterations fit per budget; (b) add explicit diversity signal: track prior ideas and ask the drafter/improver to produce something different, listing the approaches already tried; (c) re-evaluate top candidates by executing them a second time to reduce noise, and select by averaged public metric (ties broken by best single run); (d) more drafts (4) to broaden the initial pool; (e) extract the PUBLIC_SCORE directly from stdout with a regex, falling back to the LLM reviewer only on failure, saving reviewer tokens and avoiding reviewer misreads; (f) lower the debug probability to 0.35 and skip debug if the error is a timeout on a working parent.\",\n \"files\": {\n  \"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions: draft / debug / improve with a greedy policy.\\n\\nChanges vs c000:\\n- Compact history (one short line per past attempt + full code only for current best).\\n- Re-run top candidates to average out noise; select by mean public score.\\n- Extract PUBLIC_SCORE directly from stdout; reviewer is only a fallback.\\n- More initial drafts; lower debug probability.\\n\\\"\\\"\\\"\\n\\nimport json\\nimport random\\nimport re\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 4\\nDEBUG_PROB = 0.35\\nMAX_DEBUG_DEPTH = 2\\nRERUN_TOP_K = 3\\nSCORE_RE = re.compile(r\\\"PUBLIC_SCORE:\\\\s*([-+]?\\\\d*\\\\.?\\\\d+(?:[eE][-+]?\\\\d+)?)\\\")\\n\\n\\ndef parse_score(output: str):\\n    matches = SCORE_RE.findall(output)\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        # extra executions of already-created nodes, keyed by node id -> list of metrics\\n        self.reruns: dict[str, list[float]] = {}\\n\\n    # --- compact history: one line per attempt, plus the best solution's code ---\\n    def history(self, include_best_code: bool = True) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        lines = []\\n        for n in self.nodes:\\n            tag = \\\"BUG\\\" if n[\\\"is_bug\\\"] else f\\\"metric={n['metric']:.4f}\\\" if isinstance(n[\\\"metric\\\"], (int, float)) else \\\"metric=?\\\"\\n            plan = (n[\\\"plan\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:220]\\n            summ = (n[\\\"summary\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:220]\\n            lines.append(f\\\"- {n['id']} ({n['op']}): {tag}. plan: {plan} | review: {summ}\\\")\\n        hist = \\\"\\\\n\\\".join(lines)\\n        if include_best_code:\\n            best = self.best_node()\\n            if best is not None:\\n                hist += (f\\\"\\\\n\\\\nBest so far ({best['id']}, metric={best['metric']}):\\\\n\\\"\\n                         f\\\"```python\\\\n{best['code']}\\\\n```\\\")\\n        return hist\\n\\n    def best_node(self):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and isinstance(n[\\\"metric\\\"], (int, float))]\\n        if not good:\\n            return None\\n        return max(good, key=lambda n: self.mean_metric(n))\\n\\n    def mean_metric(self, n: dict) -> float:\\n        vals = [n[\\\"metric\\\"]] + self.reruns.get(n[\\\"id\\\"], [])\\n        vals = [v for v in vals if isinstance(v, (int, float))]\\n        return sum(vals) / len(vals) if vals else float(\\\"-inf\\\")\\n\\n    # --- search policy (greedy) ---\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        # 20% chance to explore a fresh draft to maintain diversity\\n        if random.random() < 0.2 and len(drafts) < NUM_DRAFTS + 2:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", max(good, key=lambda n: self.mean_metric(n))\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history(include_best_code=True))\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history(include_best_code=False))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        # Try to parse PUBLIC_SCORE directly first.\\n        direct = parse_score(res[\\\"stdout\\\"])\\n        if direct is not None and res.get(\\\"exit_code\\\") == 0 and not res.get(\\\"timed_out\\\"):\\n            metric = direct\\n            is_bug = False\\n            summary = f\\\"public score parsed directly: {metric}\\\"\\n        else:\\n            verdict = review(self.task_md, code or \\\"\\\", output)\\n            metric = verdict[\\\"metric\\\"]\\n            is_bug = verdict[\\\"is_bug\\\"]\\n            summary = verdict[\\\"summary\\\"]\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": is_bug,\\n                \\\"metric\\\": metric, \\\"summary\\\": summary, \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- noise-reduction: re-execute top candidates to average their metric ---\\n    def reduce_noise(self) -> None:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and isinstance(n[\\\"metric\\\"], (int, float)) and n[\\\"code\\\"]]\\n        if not good:\\n            return\\n        good.sort(key=lambda n: n[\\\"metric\\\"], reverse=True)\\n        top = good[:RERUN_TOP_K]\\n        for n in top:\\n            try:\\n                remaining = status().get(\\\"remaining\\\", 0.0) if callable(status) else 0.0\\n            except Exception:\\n                remaining = 0.0\\n            if remaining < 0.005:\\n                return\\n            try:\\n                res = execute(n[\\\"code\\\"], node_id=n[\\\"id\\\"] + \\\"_r\\\")\\n            except Exception:\\n                return\\n            if res.get(\\\"exit_code\\\") != 0 or res.get(\\\"timed_out\\\"):\\n                continue\\n            m = parse_score(res[\\\"stdout\\\"])\\n            if m is None:\\n                continue\\n            self.reruns.setdefault(n[\\\"id\\\"], []).append(m)\\n\\n    # --- final selection: best averaged public metric; ties -> best single run ---\\n    def select_final(self) -> dict:\\n        try:\\n            self.reduce_noise()\\n        except BudgetExhausted:\\n            pass\\n        except Exception:\\n            pass\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and isinstance(n[\\\"metric\\\"], (int, float)) and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        return max(good, key=lambda n: (self.mean_metric(n), n[\\\"metric\\\"]))\\n\"\n }\n}"
+ }
+]

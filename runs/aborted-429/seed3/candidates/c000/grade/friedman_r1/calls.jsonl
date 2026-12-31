@@ -1,0 +1,12 @@
+{"t": 1798641404.3611255, "op": "llm", "purpose": "draft", "prompt_chars": 1288, "usage": {"prompt_tokens": 335, "completion_tokens": 543, "total_tokens": 1506, "reasoning_tokens": 628}, "cost": 0.0036805, "seconds": 9.22}
+{"t": 1798641405.299204, "op": "exec", "seconds": 0.9362409114837646}
+{"t": 1798641483.1693318, "op": "llm", "purpose": "review", "prompt_chars": 2514, "usage": {"prompt_tokens": 686, "completion_tokens": 69, "total_tokens": 755}, "cost": 0.00055, "seconds": 1.69}
+{"t": 1798641492.2642753, "op": "llm", "purpose": "draft", "prompt_chars": 3549, "usage": {"prompt_tokens": 927, "completion_tokens": 654, "total_tokens": 2133, "reasoning_tokens": 552}, "cost": 0.0040815, "seconds": 9.09}
+{"t": 1798641495.8291728, "op": "exec", "seconds": 3.563727617263794}
+{"t": 1798641512.896244, "op": "llm", "purpose": "review", "prompt_chars": 2862, "usage": {"prompt_tokens": 789, "completion_tokens": 65, "total_tokens": 854}, "cost": 0.0005895, "seconds": 1.45}
+{"t": 1798641524.1013093, "op": "llm", "purpose": "draft", "prompt_chars": 6206, "usage": {"prompt_tokens": 1635, "completion_tokens": 778, "total_tokens": 3170, "reasoning_tokens": 757}, "cost": 0.0054225, "seconds": 11.2}
+{"t": 1798641527.4087775, "op": "exec", "seconds": 3.30657958984375}
+{"t": 1798641528.6170473, "op": "llm", "purpose": "review", "prompt_chars": 3336, "usage": {"prompt_tokens": 897, "completion_tokens": 57, "total_tokens": 954}, "cost": 0.0006195, "seconds": 1.21}
+{"t": 1798641538.160595, "op": "llm", "purpose": "improve", "prompt_chars": 9246, "usage": {"prompt_tokens": 2416, "completion_tokens": 762, "total_tokens": 3897, "reasoning_tokens": 719}, "cost": 0.005651, "seconds": 9.54}
+{"t": 1798641543.940155, "op": "exec", "seconds": 5.778541803359985}
+{"t": 1798641740.794475, "op": "llm_error", "error": "model call failed: HTTP 429: {\"error_code\":\"REQUEST_LIMIT_EXCEEDED\",\"message\":\"REQUEST_LIMIT_EXCEEDED: Exceeded workspace output tokens per minute rate limit for databricks-gemini-3-flash. Work with your Databricks account team to request a higher rate limit.\"}"}

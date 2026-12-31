@@ -1,0 +1,26 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.81291, "summary": "PUBLIC_SCORE=0.81291", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.855982, "summary": "PUBLIC_SCORE=0.855982", "prompt_chars": 1870}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.892591, "summary": "PUBLIC_SCORE=0.892591", "prompt_chars": 2144}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.913479, "summary": "PUBLIC_SCORE=0.913479", "prompt_chars": 3642}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.89103, "summary": "PUBLIC_SCORE=0.89103", "prompt_chars": 4654}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.920889, "summary": "PUBLIC_SCORE=0.920889", "prompt_chars": 5563}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.915227, "summary": "PUBLIC_SCORE=0.915227", "prompt_chars": 5789}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.919432, "summary": "PUBLIC_SCORE=0.919432", "prompt_chars": 6065}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.91786, "summary": "PUBLIC_SCORE=0.91786", "prompt_chars": 6341}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": false, "metric": 0.894448, "summary": "PUBLIC_SCORE=0.894448", "prompt_chars": 4072}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.8748, "summary": "PUBLIC_SCORE=0.8748", "prompt_chars": 4346}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.916212, "summary": "PUBLIC_SCORE=0.916212", "prompt_chars": 4618}
+{"id": "n012", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.921262, "summary": "PUBLIC_SCORE=0.921262", "prompt_chars": 7436}
+{"id": "n013", "op": "improve", "parent": "n012", "is_bug": true, "metric": null, "summary": "exit 1:  \"/venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper     return func(*args, **kwargs)            ^^^^^^^^^^^^^^^^^^^^^   File \"/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py\", line 1210, in cross_val_predict     raise ValueError(\"cross_val_predict only works for partitions\") ValueError: cross_val_predict only works for partitions", "prompt_chars": 8421}
+{"id": "n014", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.924039, "summary": "PUBLIC_SCORE=0.924039", "prompt_chars": 8685}
+{"id": "n015", "op": "debug", "parent": "n013", "is_bug": false, "metric": 0.917707, "summary": "PUBLIC_SCORE=0.917707", "prompt_chars": 7786}
+{"id": "n016", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.920517, "summary": "PUBLIC_SCORE=0.920517", "prompt_chars": 9953}
+{"id": "n017", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.919223, "summary": "PUBLIC_SCORE=0.919223", "prompt_chars": 9779}
+{"id": "n018", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.921035, "summary": "PUBLIC_SCORE=0.921035", "prompt_chars": 9508}
+{"id": "n019", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.921271, "summary": "PUBLIC_SCORE=0.921271", "prompt_chars": 9509}
+{"id": "n020", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.919075, "summary": "PUBLIC_SCORE=0.919075", "prompt_chars": 9513}
+{"id": "n021", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.924505, "summary": "PUBLIC_SCORE=0.924505", "prompt_chars": 9515}
+{"id": "n022", "op": "improve", "parent": "n021", "is_bug": false, "metric": 0.910689, "summary": "PUBLIC_SCORE=0.910689", "prompt_chars": 9565}
+{"id": "n023", "op": "improve", "parent": "n021", "is_bug": false, "metric": 0.923673, "summary": "PUBLIC_SCORE=0.923673", "prompt_chars": 9577}
+{"id": "n024", "op": "improve", "parent": "n021", "is_bug": false, "metric": 0.926857, "summary": "PUBLIC_SCORE=0.926857", "prompt_chars": 9577}
+{"id": "n025", "op": "improve", "parent": "n024", "is_bug": false, "metric": 0.923607, "summary": "PUBLIC_SCORE=0.923607", "prompt_chars": 9708}

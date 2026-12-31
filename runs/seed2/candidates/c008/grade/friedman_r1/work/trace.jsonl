@@ -1,0 +1,27 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.890577, "summary": "PUBLIC_SCORE=0.890577", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.885268, "summary": "PUBLIC_SCORE=0.885268", "prompt_chars": 1871}
+{"id": "n002", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.895909, "summary": "PUBLIC_SCORE=0.895909", "prompt_chars": 3200}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.909408, "summary": "PUBLIC_SCORE=0.909408", "prompt_chars": 4513}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.915927, "summary": "PUBLIC_SCORE=0.915927", "prompt_chars": 4789}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.917029, "summary": "PUBLIC_SCORE=0.917029", "prompt_chars": 5470}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.910724, "summary": "PUBLIC_SCORE=0.910724", "prompt_chars": 5868}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "exit 1: ict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n007/solution.py\", line 65, in fit_predict     final_estimator=RidgeCV(alphas=np.logspace(-2, 2, 10), positive=True),                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: _BaseRidgeCV.__init__() got an unexpected keyword argument 'positive'", "prompt_chars": 6144}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": false, "metric": 0.914027, "summary": "PUBLIC_SCORE=0.914027", "prompt_chars": 3789}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": false, "metric": 0.89832, "summary": "PUBLIC_SCORE=0.89832", "prompt_chars": 4063}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.918136, "summary": "PUBLIC_SCORE=0.918136", "prompt_chars": 4336}
+{"id": "n011", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.920913, "summary": "PUBLIC_SCORE=0.920913", "prompt_chars": 4651}
+{"id": "n012", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.918138, "summary": "PUBLIC_SCORE=0.918138", "prompt_chars": 7503}
+{"id": "n013", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.917304, "summary": "PUBLIC_SCORE=0.917304", "prompt_chars": 7909}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.915854, "summary": "PUBLIC_SCORE=0.915854", "prompt_chars": 5436}
+{"id": "n015", "op": "draft", "parent": null, "is_bug": false, "metric": 0.915228, "summary": "PUBLIC_SCORE=0.915228", "prompt_chars": 5710}
+{"id": "n016", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.913183, "summary": "PUBLIC_SCORE=0.913183", "prompt_chars": 7784}
+{"id": "n017", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.877811, "summary": "PUBLIC_SCORE=0.877811", "prompt_chars": 9009}
+{"id": "n018", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.924403, "summary": "PUBLIC_SCORE=0.924403", "prompt_chars": 9285}
+{"id": "n019", "op": "improve", "parent": "n018", "is_bug": false, "metric": 0.920885, "summary": "PUBLIC_SCORE=0.920885", "prompt_chars": 9868}
+{"id": "n020", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.918391, "summary": "PUBLIC_SCORE=0.918391", "prompt_chars": 8888}
+{"id": "n021", "op": "improve", "parent": "n018", "is_bug": false, "metric": 0.921051, "summary": "PUBLIC_SCORE=0.921051", "prompt_chars": 10420}
+{"id": "n022", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.916698, "summary": "PUBLIC_SCORE=0.916698", "prompt_chars": 10389}
+{"id": "n023", "op": "improve", "parent": "n018", "is_bug": false, "metric": 0.905695, "summary": "PUBLIC_SCORE=0.905695", "prompt_chars": 10972}
+{"id": "n024", "op": "improve", "parent": "n018", "is_bug": false, "metric": 0.923925, "summary": "PUBLIC_SCORE=0.923925", "prompt_chars": 11248}
+{"id": "n025", "op": "improve", "parent": "n018", "is_bug": false, "metric": 0.921459, "summary": "PUBLIC_SCORE=0.921459", "prompt_chars": 11524}
+{"id": "n026", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.918268, "summary": "PUBLIC_SCORE=0.918268", "prompt_chars": 10682}

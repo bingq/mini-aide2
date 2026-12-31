@@ -1,0 +1,9 @@
+{"t": 1798641405.4630828, "op": "llm", "purpose": "draft", "prompt_chars": 1871, "usage": {"prompt_tokens": 536, "completion_tokens": 1088, "total_tokens": 2677, "reasoning_tokens": 1053}, "cost": 0.006691, "seconds": 10.32}
+{"t": 1798641405.5335333, "op": "exec", "seconds": 0.06940627098083496}
+{"t": 1798641483.3844163, "op": "llm", "purpose": "review", "prompt_chars": 5004, "usage": {"prompt_tokens": 1450, "completion_tokens": 65, "total_tokens": 1515}, "cost": 0.00092, "seconds": 1.68}
+{"t": 1798641497.4187412, "op": "llm", "purpose": "draft", "prompt_chars": 6170, "usage": {"prompt_tokens": 1701, "completion_tokens": 1137, "total_tokens": 4065, "reasoning_tokens": 1227}, "cost": 0.0079425, "seconds": 14.03}
+{"t": 1798641497.4933064, "op": "exec", "seconds": 0.07361173629760742}
+{"t": 1798641499.2793608, "op": "llm", "purpose": "review", "prompt_chars": 5111, "usage": {"prompt_tokens": 1504, "completion_tokens": 66, "total_tokens": 1570}, "cost": 0.00095, "seconds": 1.79}
+{"t": 1798641531.3565075, "op": "llm", "purpose": "draft", "prompt_chars": 10553, "usage": {"prompt_tokens": 2921, "completion_tokens": 1329, "total_tokens": 5509, "reasoning_tokens": 1259}, "cost": 0.0092245, "seconds": 16.36}
+{"t": 1798641531.4283037, "op": "exec", "seconds": 0.07050371170043945}
+{"t": 1798641728.1995265, "op": "llm_error", "error": "model call failed: HTTP 429: {\"error_code\":\"REQUEST_LIMIT_EXCEEDED\",\"message\":\"REQUEST_LIMIT_EXCEEDED: Exceeded workspace output tokens per minute rate limit for databricks-gemini-3-flash. Work with your Databricks account team to request a higher rate limit.\"}"}

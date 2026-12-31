@@ -1,0 +1,123 @@
+{
+ "g": 1.0717301342699583,
+ "per_task": {
+  "classif": 0.9075804776739358,
+  "binpack": 1.093619653362455,
+  "ode": 1.2139902717734845
+ },
+ "per_run": {
+  "classif_r0": {
+   "private_norm": 0.8878504672897195,
+   "private_raw": 0.7806666666666666,
+   "final_public": 0.776667,
+   "best_public": 0.776667,
+   "crashed": false,
+   "nodes": 30,
+   "buggy_nodes": 11,
+   "spent": 0.20629,
+   "wall_seconds": 936.0,
+   "llm_calls": 30
+  },
+  "classif_r1": {
+   "private_norm": 0.9875389408099692,
+   "private_raw": 0.7913333333333333,
+   "final_public": 0.78,
+   "best_public": 0.78,
+   "crashed": false,
+   "nodes": 35,
+   "buggy_nodes": 8,
+   "spent": 0.204099,
+   "wall_seconds": 1158.3,
+   "llm_calls": 35
+  },
+  "classif_r2": {
+   "private_norm": 0.8473520249221186,
+   "private_raw": 0.7763333333333333,
+   "final_public": 0.776667,
+   "best_public": 0.776667,
+   "crashed": false,
+   "nodes": 34,
+   "buggy_nodes": 10,
+   "spent": 0.205931,
+   "wall_seconds": 1169.4,
+   "llm_calls": 34
+  },
+  "binpack_r0": {
+   "private_norm": 1.0817856874271754,
+   "private_raw": 0.9885432518154588,
+   "final_public": 0.992372,
+   "best_public": 0.992372,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.201823,
+   "wall_seconds": 711.5,
+   "llm_calls": 21
+  },
+  "binpack_r1": {
+   "private_norm": 1.0995366363300947,
+   "private_raw": 0.9893764664572476,
+   "final_public": 0.992372,
+   "best_public": 0.992372,
+   "crashed": false,
+   "nodes": 24,
+   "buggy_nodes": 0,
+   "spent": 0.206677,
+   "wall_seconds": 657.1,
+   "llm_calls": 24
+  },
+  "binpack_r2": {
+   "private_norm": 1.0995366363300947,
+   "private_raw": 0.9893764664572476,
+   "final_public": 0.995459,
+   "best_public": 0.995459,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 0,
+   "spent": 0.208287,
+   "wall_seconds": 687.2,
+   "llm_calls": 22
+  },
+  "ode_r0": {
+   "private_norm": 1.184831430223216,
+   "private_raw": 6.670141198177097,
+   "final_public": 6.432336,
+   "best_public": 6.432336,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 0,
+   "spent": 0.20151,
+   "wall_seconds": 857.3,
+   "llm_calls": 19
+  },
+  "ode_r1": {
+   "private_norm": 1.1972001135001045,
+   "private_raw": 6.728079324742404,
+   "final_public": 6.567882,
+   "best_public": 6.567882,
+   "crashed": false,
+   "nodes": 29,
+   "buggy_nodes": 0,
+   "spent": 0.206939,
+   "wall_seconds": 611.8,
+   "llm_calls": 29
+  },
+  "ode_r2": {
+   "private_norm": 1.2599392715971331,
+   "private_raw": 7.021965844515981,
+   "final_public": 7.763246,
+   "best_public": 7.763246,
+   "crashed": false,
+   "nodes": 30,
+   "buggy_nodes": 0,
+   "spent": 0.202929,
+   "wall_seconds": 648.0,
+   "llm_calls": 30
+  }
+ },
+ "cost": 1.844485,
+ "llm_cost": null,
+ "wall_seconds": 1169.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 6595.631147540984
+}

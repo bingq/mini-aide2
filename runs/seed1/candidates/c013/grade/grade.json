@@ -1,0 +1,87 @@
+{
+ "g": 1.2599987474330432,
+ "per_task": {
+  "friedman": 1.161321138775127,
+  "tsp": 1.255038739887639,
+  "oracleqa": 1.3636363636363633
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.2063321292274392,
+   "private_raw": 0.957232006165832,
+   "final_public": 0.952958,
+   "best_public": 0.952958,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 2,
+   "spent": 0.201118,
+   "wall_seconds": 1841.8,
+   "llm_calls": 18
+  },
+  "friedman_r1": {
+   "private_norm": 1.1163101483228148,
+   "private_raw": 0.9398587684686226,
+   "final_public": 0.936054,
+   "best_public": 0.936054,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 1,
+   "spent": 0.198585,
+   "wall_seconds": 1833.0,
+   "llm_calls": 23
+  },
+  "tsp_r0": {
+   "private_norm": 1.2484612796119063,
+   "private_raw": 0.9967440403698647,
+   "final_public": 1.004968,
+   "best_public": 1.004968,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 1,
+   "spent": 0.197597,
+   "wall_seconds": 1600.5,
+   "llm_calls": 19
+  },
+  "tsp_r1": {
+   "private_norm": 1.261616200163372,
+   "private_raw": 0.9988147672978892,
+   "final_public": 1.002838,
+   "best_public": 1.004427,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 3,
+   "spent": 0.197548,
+   "wall_seconds": 1642.2,
+   "llm_calls": 18
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.4242424242424239,
+   "private_raw": 0.7966666666666666,
+   "final_public": 0.8,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 0,
+   "spent": 0.180846,
+   "wall_seconds": 1466.0,
+   "llm_calls": 23
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.303030303030303,
+   "private_raw": 0.77,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 25,
+   "buggy_nodes": 0,
+   "spent": 0.177984,
+   "wall_seconds": 1687.2,
+   "llm_calls": 25
+  }
+ },
+ "cost": 1.153678,
+ "llm_cost": null,
+ "wall_seconds": 1841.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 4038.246031746032
+}

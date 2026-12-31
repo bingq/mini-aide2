@@ -1,0 +1,23 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.983886, "summary": "public score parsed directly: 0.983886", "prompt_chars": 3851}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.169347, "summary": "public score parsed directly: 0.169347", "prompt_chars": 5128}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.991336, "summary": "public score parsed directly: 0.991336", "prompt_chars": 5361}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 1.001623, "summary": "public score parsed directly: 1.001623", "prompt_chars": 2088}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 1.01092, "summary": "public score parsed directly: 1.01092", "prompt_chars": 8073}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 1.003646, "summary": "public score parsed directly: 1.003646", "prompt_chars": 2543}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.985839, "summary": "public score parsed directly: 0.985839", "prompt_chars": 2777}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.994593, "summary": "public score parsed directly: 0.994593", "prompt_chars": 3006}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.954155, "summary": "public score parsed directly: 0.954155", "prompt_chars": 3236}
+{"id": "n010", "op": "improve", "parent": "n004", "is_bug": false, "metric": 1.004968, "summary": "public score parsed directly: 1.004968", "prompt_chars": 3465}
+{"id": "n011", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.992598, "summary": "public score parsed directly: 0.992598", "prompt_chars": 3694}
+{"id": "n012", "op": "draft", "parent": null, "is_bug": false, "metric": 1.008494, "summary": "public score parsed directly: 1.008494", "prompt_chars": 8888}
+{"id": "n013", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 3953}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.97084, "summary": "public score parsed directly: 0.97084", "prompt_chars": 3944}
+{"id": "n015", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.986265, "summary": "public score parsed directly: 0.986265", "prompt_chars": 3944}
+{"id": "n016", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.994106, "summary": "public score parsed directly: 0.994106", "prompt_chars": 3946}
+{"id": "n017", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.01113, "summary": "public score parsed directly: 1.01113", "prompt_chars": 3946}
+{"id": "n018", "op": "draft", "parent": null, "is_bug": false, "metric": 1.008629, "summary": "public score parsed directly: 1.008629", "prompt_chars": 8556}
+{"id": "n019", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.979796, "summary": "public score parsed directly: 0.979796", "prompt_chars": 3941}
+{"id": "n020", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.946564, "summary": "public score parsed directly: 0.946564", "prompt_chars": 3940}
+{"id": "n021", "op": "improve", "parent": "n017", "is_bug": true, "metric": null, "summary": "The code contains a `SyntaxError` due to incorrect indexing syntax `points(None, :, :)` instead of `points[None, :, :]`. Additionally, the distance matrix calculation would likely cause a memory error for large `n` if it were syntactically correct.", "prompt_chars": 3940}
+{"id": "n022", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.004891, "summary": "public score parsed directly: 1.004891", "prompt_chars": 4033}

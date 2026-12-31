@@ -1,0 +1,87 @@
+{
+ "g": 1.2978364454273614,
+ "per_task": {
+  "friedman": 1.1489391221092142,
+  "tsp": 1.2976005172031737,
+  "oracleqa": 1.4469696969696966
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.206916934953238,
+   "private_raw": 0.9573448671446607,
+   "final_public": 0.954044,
+   "best_public": 0.954044,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 2,
+   "spent": 0.216378,
+   "wall_seconds": 2356.7,
+   "llm_calls": 21
+  },
+  "friedman_r1": {
+   "private_norm": 1.0909613092651904,
+   "private_raw": 0.934966725415682,
+   "final_public": 0.934379,
+   "best_public": 0.934379,
+   "crashed": false,
+   "nodes": 29,
+   "buggy_nodes": 0,
+   "spent": 0.20537,
+   "wall_seconds": 2220.8,
+   "llm_calls": 29
+  },
+  "tsp_r0": {
+   "private_norm": 1.2470200682406056,
+   "private_raw": 0.9965171780954898,
+   "final_public": 1.010629,
+   "best_public": 1.010629,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 1,
+   "spent": 0.206944,
+   "wall_seconds": 1889.2,
+   "llm_calls": 22
+  },
+  "tsp_r1": {
+   "private_norm": 1.3481809661657418,
+   "private_raw": 1.0124409987356209,
+   "final_public": 1.014412,
+   "best_public": 1.015957,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 3,
+   "spent": 0.204052,
+   "wall_seconds": 1830.5,
+   "llm_calls": 22
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.3636363636363633,
+   "private_raw": 0.7833333333333333,
+   "final_public": 0.766667,
+   "best_public": 0.766667,
+   "crashed": false,
+   "nodes": 28,
+   "buggy_nodes": 0,
+   "spent": 0.205194,
+   "wall_seconds": 2069.4,
+   "llm_calls": 28
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.5303030303030298,
+   "private_raw": 0.82,
+   "final_public": 0.766667,
+   "best_public": 0.766667,
+   "crashed": false,
+   "nodes": 28,
+   "buggy_nodes": 0,
+   "spent": 0.204019,
+   "wall_seconds": 1660.9,
+   "llm_calls": 28
+  }
+ },
+ "cost": 1.241957,
+ "llm_cost": null,
+ "wall_seconds": 2356.7,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 4063.213333333333
+}

@@ -1,0 +1,3 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.942212, "summary": "public score parsed directly: 0.942212", "prompt_chars": 4196}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.952647, "summary": "public score parsed directly: 0.952647", "prompt_chars": 4503}

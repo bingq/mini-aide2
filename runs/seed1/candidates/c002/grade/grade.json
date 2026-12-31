@@ -1,0 +1,87 @@
+{
+ "g": 1.2042905925635736,
+ "per_task": {
+  "friedman": 1.0920734194066553,
+  "tsp": 1.3617074491931564,
+  "oracleqa": 1.159090909090909
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0891254591132709,
+   "private_raw": 0.9346124268238798,
+   "final_public": 0.930018,
+   "best_public": 0.930018,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 1,
+   "spent": 0.213406,
+   "wall_seconds": 2800.6,
+   "llm_calls": 19
+  },
+  "friedman_r1": {
+   "private_norm": 1.0950213797000397,
+   "private_raw": 0.9357502737004812,
+   "final_public": 0.936505,
+   "best_public": 0.936505,
+   "crashed": false,
+   "nodes": 26,
+   "buggy_nodes": 0,
+   "spent": 0.205904,
+   "wall_seconds": 2845.0,
+   "llm_calls": 26
+  },
+  "tsp_r0": {
+   "private_norm": 1.3646932927266462,
+   "private_raw": 1.0150402177214162,
+   "final_public": 1.016442,
+   "best_public": 1.016442,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 0,
+   "spent": 0.209835,
+   "wall_seconds": 2855.6,
+   "llm_calls": 18
+  },
+  "tsp_r1": {
+   "private_norm": 1.3587216056596667,
+   "private_raw": 1.0141002095193938,
+   "final_public": 1.013652,
+   "best_public": 1.013652,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.204051,
+   "wall_seconds": 2534.1,
+   "llm_calls": 20
+  },
+  "oracleqa_r0": {
+   "private_norm": 0.9545454545454545,
+   "private_raw": 0.6933333333333334,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 29,
+   "buggy_nodes": 0,
+   "spent": 0.207369,
+   "wall_seconds": 2598.8,
+   "llm_calls": 29
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.3636363636363633,
+   "private_raw": 0.7833333333333333,
+   "final_public": 0.8,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 26,
+   "buggy_nodes": 0,
+   "spent": 0.200039,
+   "wall_seconds": 2903.8,
+   "llm_calls": 26
+  }
+ },
+ "cost": 1.240604,
+ "llm_cost": null,
+ "wall_seconds": 2903.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 9246.920289855072
+}

@@ -1,0 +1,20 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.873571, "summary": "PUBLIC_SCORE=0.873571", "prompt_chars": 1399}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.875875, "summary": "PUBLIC_SCORE=0.875875", "prompt_chars": 1662}
+{"id": "n002", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.908693, "summary": "PUBLIC_SCORE=0.908693", "prompt_chars": 3065}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.917919, "summary": "PUBLIC_SCORE=0.917919", "prompt_chars": 3769}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.918078, "summary": "PUBLIC_SCORE=0.918078", "prompt_chars": 4045}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.917079, "summary": "PUBLIC_SCORE=0.917079", "prompt_chars": 4675}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.919364, "summary": "PUBLIC_SCORE=0.919364", "prompt_chars": 4951}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.916497, "summary": "PUBLIC_SCORE=0.916497", "prompt_chars": 5240}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.922627, "summary": "PUBLIC_SCORE=0.922627", "prompt_chars": 5516}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.923458, "summary": "PUBLIC_SCORE=0.923458", "prompt_chars": 6290}
+{"id": "n010", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.921873, "summary": "PUBLIC_SCORE=0.921873", "prompt_chars": 6730}
+{"id": "n011", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.918881, "summary": "PUBLIC_SCORE=0.918881", "prompt_chars": 7006}
+{"id": "n012", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.922516, "summary": "PUBLIC_SCORE=0.922516", "prompt_chars": 6852}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.923107, "summary": "PUBLIC_SCORE=0.923107", "prompt_chars": 4972}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.921852, "summary": "PUBLIC_SCORE=0.921852", "prompt_chars": 5246}
+{"id": "n015", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: ne 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n015/solution.py\", line 21, in fit_predict     ('regressor', BayesianRidge(n_iter=1000, tol=1e-4))                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 5520}
+{"id": "n016", "op": "debug", "parent": "n015", "is_bug": false, "metric": 0.900393, "summary": "PUBLIC_SCORE=0.900393", "prompt_chars": 3149}
+{"id": "n017", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: Traceback (most recent call last):   File \"/task/public_eval.py\", line 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n017/solution.py\", line 27, in fit_predict     BayesianRidge(n_iter=1000) TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 6056}
+{"id": "n018", "op": "debug", "parent": "n017", "is_bug": false, "metric": 0.857134, "summary": "PUBLIC_SCORE=0.857134", "prompt_chars": 3377}
+{"id": "n019", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.92132, "summary": "PUBLIC_SCORE=0.92132", "prompt_chars": 9178}

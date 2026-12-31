@@ -1,0 +1,1 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.974003, "summary": "The solution implements Iterated Local Search (ILS) with 2-opt and double-bridge kicks. It achieves a high score by iteratively refining the tour and escaping local optima within the time limit.", "prompt_chars": 1573}

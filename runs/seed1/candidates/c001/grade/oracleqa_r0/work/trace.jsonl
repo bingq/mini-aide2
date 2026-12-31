@@ -1,0 +1,24 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.416667, "summary": "public score parsed directly: 0.416667", "prompt_chars": 1871}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.466667, "summary": "public score parsed directly: 0.466667", "prompt_chars": 5393}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.583333, "summary": "public score parsed directly: 0.583333", "prompt_chars": 5996}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 6913}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.716667, "summary": "public score parsed directly: 0.716667", "prompt_chars": 2790}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.533333, "summary": "public score parsed directly: 0.533333", "prompt_chars": 3103}
+{"id": "n006", "op": "draft", "parent": null, "is_bug": false, "metric": 0.733333, "summary": "public score parsed directly: 0.733333", "prompt_chars": 8214}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 3719}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.6, "summary": "public score parsed directly: 0.6", "prompt_chars": 4028}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 4332}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 4641}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 9323}
+{"id": "n012", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.133333, "summary": "public score parsed directly: 0.133333", "prompt_chars": 5248}
+{"id": "n013", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.716667, "summary": "public score parsed directly: 0.716667", "prompt_chars": 5557}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.633333, "summary": "public score parsed directly: 0.633333", "prompt_chars": 5866}
+{"id": "n015", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.55, "summary": "public score parsed directly: 0.55", "prompt_chars": 6175}
+{"id": "n016", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 6480}
+{"id": "n017", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 6785}
+{"id": "n018", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 7089}
+{"id": "n019", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 7398}
+{"id": "n020", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 7702}
+{"id": "n021", "op": "improve", "parent": "n020", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 8003}
+{"id": "n022", "op": "improve", "parent": "n020", "is_bug": true, "metric": null, "summary": "The code fails with a ValueError because the `best_action` tuple for the 'verify' action only contains two elements `(i, 'verify')`, but the code attempts to unpack it into three variables `q_idx, act, mode`.", "prompt_chars": 8312}
+{"id": "n023", "op": "improve", "parent": "n020", "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 8781}

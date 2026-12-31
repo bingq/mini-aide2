@@ -1,0 +1,87 @@
+{
+ "g": 1.2431989922426039,
+ "per_task": {
+  "friedman": 1.089539330739572,
+  "tsp": 1.2991485550791488,
+  "oracleqa": 1.3409090909090906
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.1003507699780717,
+   "private_raw": 0.9367787865497991,
+   "final_public": 0.932339,
+   "best_public": 0.932339,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 3,
+   "spent": 0.201184,
+   "wall_seconds": 2073.8,
+   "llm_calls": 33
+  },
+  "friedman_r1": {
+   "private_norm": 1.0787278915010725,
+   "private_raw": 0.9326058123083548,
+   "final_public": 0.932037,
+   "best_public": 0.932037,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 2,
+   "spent": 0.214273,
+   "wall_seconds": 1862.5,
+   "llm_calls": 39
+  },
+  "tsp_r0": {
+   "private_norm": 1.2774968596967373,
+   "private_raw": 1.0013145550542557,
+   "final_public": 1.013527,
+   "best_public": 1.013527,
+   "crashed": false,
+   "nodes": 14,
+   "buggy_nodes": 0,
+   "spent": 0.214504,
+   "wall_seconds": 1815.6,
+   "llm_calls": 29
+  },
+  "tsp_r1": {
+   "private_norm": 1.3208002504615604,
+   "private_raw": 1.008130977622577,
+   "final_public": 1.009254,
+   "best_public": 1.009254,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 1,
+   "spent": 0.208794,
+   "wall_seconds": 1967.9,
+   "llm_calls": 31
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.4696969696969693,
+   "private_raw": 0.8066666666666666,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.201734,
+   "wall_seconds": 1937.1,
+   "llm_calls": 33
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.212121212121212,
+   "private_raw": 0.75,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.202469,
+   "wall_seconds": 1852.7,
+   "llm_calls": 33
+  }
+ },
+ "cost": 1.242958,
+ "llm_cost": null,
+ "wall_seconds": 2073.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 21797.136363636364
+}

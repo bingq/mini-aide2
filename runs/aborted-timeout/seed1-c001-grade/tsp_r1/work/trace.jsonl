@@ -1,0 +1,19 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.992273, "summary": "public score parsed directly: 0.992273", "prompt_chars": 4149}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.937183, "summary": "public score parsed directly: 0.937183", "prompt_chars": 6082}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 1.00346, "summary": "public score parsed directly: 1.00346", "prompt_chars": 6389}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.988641, "summary": "public score parsed directly: 0.988641", "prompt_chars": 2400}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.986638, "summary": "public score parsed directly: 0.986638", "prompt_chars": 7997}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.003498, "summary": "public score parsed directly: 1.003498", "prompt_chars": 3016}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.984703, "summary": "public score parsed directly: 0.984703", "prompt_chars": 3326}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": false, "metric": 1.012862, "summary": "public score parsed directly: 1.012862", "prompt_chars": 8431}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.996316, "summary": "public score parsed directly: 0.996316", "prompt_chars": 3942}
+{"id": "n010", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.998989, "summary": "public score parsed directly: 0.998989", "prompt_chars": 4251}
+{"id": "n011", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.998888, "summary": "public score parsed directly: 0.998888", "prompt_chars": 4560}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.999912, "summary": "public score parsed directly: 0.999912", "prompt_chars": 4869}
+{"id": "n013", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.978912, "summary": "public score parsed directly: 0.978912", "prompt_chars": 5178}
+{"id": "n014", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.998905, "summary": "public score parsed directly: 0.998905", "prompt_chars": 5487}
+{"id": "n015", "op": "improve", "parent": "n008", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to inefficient local search implementation (specifically the O(n) index lookups and list manipulations inside the loops).", "prompt_chars": 5796}
+{"id": "n016", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.998065, "summary": "public score parsed directly: 0.998065", "prompt_chars": 6226}
+{"id": "n017", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.976718, "summary": "public score parsed directly: 0.976718", "prompt_chars": 6535}
+{"id": "n018", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.990308, "summary": "public score parsed directly: 0.990308", "prompt_chars": 6844}

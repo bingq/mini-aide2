@@ -1,0 +1,87 @@
+{
+ "g": 1.2523697382209733,
+ "per_task": {
+  "friedman": 1.1527698117518161,
+  "tsp": 1.3770666756383765,
+  "oracleqa": 1.227272727272727
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.1994959438901118,
+   "private_raw": 0.9559126986854357,
+   "final_public": 0.9531519999999999,
+   "best_public": 0.953152,
+   "crashed": false,
+   "nodes": 12,
+   "buggy_nodes": 3,
+   "spent": 0.218049,
+   "wall_seconds": 2396.5,
+   "llm_calls": 25
+  },
+  "friedman_r1": {
+   "private_norm": 1.1060436796135207,
+   "private_raw": 0.937877454578335,
+   "final_public": 0.938406,
+   "best_public": 0.938477,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 1,
+   "spent": 0.202905,
+   "wall_seconds": 2381.9,
+   "llm_calls": 37
+  },
+  "tsp_r0": {
+   "private_norm": 1.376774959239336,
+   "private_raw": 1.0169420028432161,
+   "final_public": 1.01527,
+   "best_public": 1.014829,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.202095,
+   "wall_seconds": 2320.4,
+   "llm_calls": 33
+  },
+  "tsp_r1": {
+   "private_norm": 1.377358392037417,
+   "private_raw": 1.0170338414826783,
+   "final_public": 1.01636,
+   "best_public": 1.017097,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.21026,
+   "wall_seconds": 2050.6,
+   "llm_calls": 33
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.136363636363636,
+   "private_raw": 0.7333333333333333,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.207902,
+   "wall_seconds": 2244.6,
+   "llm_calls": 43
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.318181818181818,
+   "private_raw": 0.7733333333333333,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.202007,
+   "wall_seconds": 2197.7,
+   "llm_calls": 41
+  }
+ },
+ "cost": 1.243218,
+ "llm_cost": null,
+ "wall_seconds": 2396.5,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11405.325471698114
+}

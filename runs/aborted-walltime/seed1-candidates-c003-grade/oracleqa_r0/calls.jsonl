@@ -1,0 +1,4 @@
+{"t": 1798654352.188237, "op": "llm", "purpose": "draft", "prompt_chars": 1871, "usage": {"prompt_tokens": 536, "completion_tokens": 1013, "total_tokens": 3019, "reasoning_tokens": 1470}, "cost": 0.007717, "seconds": 17.14, "queued": 56.1, "rate_wait": 0.0}
+{"t": 1798654352.2628052, "op": "exec", "seconds": 0.07327485084533691}
+{"t": 1798654542.0214937, "op": "llm", "purpose": "draft", "prompt_chars": 5290, "usage": {"prompt_tokens": 1487, "completion_tokens": 1285, "total_tokens": 4056, "reasoning_tokens": 1284}, "cost": 0.0084505, "seconds": 15.19, "queued": 169.4, "rate_wait": 4.9}
+{"t": 1798654542.1047554, "op": "exec", "seconds": 0.08205914497375488}

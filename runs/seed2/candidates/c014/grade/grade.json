@@ -1,0 +1,87 @@
+{
+ "g": 1.2026232373264178,
+ "per_task": {
+  "friedman": 1.07088169730357,
+  "tsp": 1.3475940752817446,
+  "oracleqa": 1.1893939393939392
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.08051338605445,
+   "private_raw": 0.9329503928315913,
+   "final_public": 0.928126,
+   "best_public": 0.928126,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 4,
+   "spent": 0.212975,
+   "wall_seconds": 1836.7,
+   "llm_calls": 22
+  },
+  "friedman_r1": {
+   "private_norm": 1.0612500085526897,
+   "private_raw": 0.9292327759470692,
+   "final_public": 0.9314,
+   "best_public": 0.9314,
+   "crashed": false,
+   "nodes": 24,
+   "buggy_nodes": 0,
+   "spent": 0.209609,
+   "wall_seconds": 1934.1,
+   "llm_calls": 24
+  },
+  "tsp_r0": {
+   "private_norm": 1.4093509655768608,
+   "private_raw": 1.0220698189532946,
+   "final_public": 1.018454,
+   "best_public": 1.018454,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 1,
+   "spent": 0.206721,
+   "wall_seconds": 2150.4,
+   "llm_calls": 22
+  },
+  "tsp_r1": {
+   "private_norm": 1.2858371849866284,
+   "private_raw": 1.0026274125586925,
+   "final_public": 1.011738,
+   "best_public": 1.011738,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 1,
+   "spent": 0.201516,
+   "wall_seconds": 1624.7,
+   "llm_calls": 20
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.0606060606060606,
+   "private_raw": 0.7166666666666667,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 28,
+   "buggy_nodes": 0,
+   "spent": 0.203087,
+   "wall_seconds": 1595.2,
+   "llm_calls": 28
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.318181818181818,
+   "private_raw": 0.7733333333333333,
+   "final_public": 0.766667,
+   "best_public": 0.766667,
+   "crashed": false,
+   "nodes": 29,
+   "buggy_nodes": 0,
+   "spent": 0.200538,
+   "wall_seconds": 1614.6,
+   "llm_calls": 29
+  }
+ },
+ "cost": 1.234446,
+ "llm_cost": null,
+ "wall_seconds": 2150.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 7830.358620689655
+}

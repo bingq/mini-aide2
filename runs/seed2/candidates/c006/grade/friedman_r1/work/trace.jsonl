@@ -1,0 +1,20 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.882881, "summary": "PUBLIC_SCORE=0.882881", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.902123, "summary": "PUBLIC_SCORE=0.902123", "prompt_chars": 1871}
+{"id": "n002", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.919324, "summary": "PUBLIC_SCORE=0.919324", "prompt_chars": 3609}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.919725, "summary": "PUBLIC_SCORE=0.919725", "prompt_chars": 4445}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.921013, "summary": "PUBLIC_SCORE=0.921013", "prompt_chars": 4721}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.923643, "summary": "PUBLIC_SCORE=0.923643", "prompt_chars": 5852}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.927642, "summary": "PUBLIC_SCORE=0.927642", "prompt_chars": 6580}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.929633, "summary": "PUBLIC_SCORE=0.929633", "prompt_chars": 7232}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.921949, "summary": "PUBLIC_SCORE=0.921949", "prompt_chars": 7703}
+{"id": "n009", "op": "improve", "parent": "n007", "is_bug": true, "metric": null, "summary": "exit 1: \"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n009/solution.py\", line 97, in fit_predict     final_estimator=RidgeCV(alphas=np.logspace(-3, 3, 10), scoring='r2', positive=True),                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: _BaseRidgeCV.__init__() got an unexpected keyword argument 'positive'", "prompt_chars": 7979}
+{"id": "n010", "op": "improve", "parent": "n007", "is_bug": true, "metric": null, "summary": "exit 1: \"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n010/solution.py\", line 83, in fit_predict     final_estimator=RidgeCV(alphas=np.logspace(-3, 3, 10), scoring='r2', positive=True),                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: _BaseRidgeCV.__init__() got an unexpected keyword argument 'positive'", "prompt_chars": 8243}
+{"id": "n011", "op": "debug", "parent": "n010", "is_bug": false, "metric": 0.91929, "summary": "PUBLIC_SCORE=0.91929", "prompt_chars": 5947}
+{"id": "n012", "op": "debug", "parent": "n009", "is_bug": false, "metric": 0.927392, "summary": "PUBLIC_SCORE=0.927392", "prompt_chars": 6365}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.88765, "summary": "PUBLIC_SCORE=0.88765", "prompt_chars": 5152}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.9126, "summary": "PUBLIC_SCORE=0.9126", "prompt_chars": 5425}
+{"id": "n015", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.923864, "summary": "PUBLIC_SCORE=0.923864", "prompt_chars": 9599}
+{"id": "n016", "op": "improve", "parent": "n007", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 9875}
+{"id": "n017", "op": "debug", "parent": "n016", "is_bug": false, "metric": 0.924395, "summary": "PUBLIC_SCORE=0.924395", "prompt_chars": 5141}
+{"id": "n018", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.922806, "summary": "PUBLIC_SCORE=0.922806", "prompt_chars": 10413}
+{"id": "n019", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.927167, "summary": "PUBLIC_SCORE=0.927167", "prompt_chars": 10494}

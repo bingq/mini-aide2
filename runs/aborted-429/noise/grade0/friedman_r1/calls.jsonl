@@ -1,0 +1,18 @@
+{"t": 1798641403.7478461, "op": "llm", "purpose": "draft", "prompt_chars": 1288, "usage": {"prompt_tokens": 335, "completion_tokens": 369, "total_tokens": 1385, "reasoning_tokens": 681}, "cost": 0.0033175, "seconds": 8.54}
+{"t": 1798641404.5217388, "op": "exec", "seconds": 0.772705078125}
+{"t": 1798641407.5765405, "op": "llm", "purpose": "review", "prompt_chars": 1961, "usage": {"prompt_tokens": 521, "completion_tokens": 63, "total_tokens": 873, "reasoning_tokens": 289}, "cost": 0.0013165, "seconds": 3.05}
+{"t": 1798641494.2128696, "op": "llm", "purpose": "draft", "prompt_chars": 3002, "usage": {"prompt_tokens": 753, "completion_tokens": 580, "total_tokens": 2200, "reasoning_tokens": 867}, "cost": 0.0047175, "seconds": 10.41}
+{"t": 1798641495.2026021, "op": "exec", "seconds": 0.9886016845703125}
+{"t": 1798641532.6865304, "op": "llm", "purpose": "review", "prompt_chars": 2587, "usage": {"prompt_tokens": 715, "completion_tokens": 64, "total_tokens": 779}, "cost": 0.0005495, "seconds": 1.62}
+{"t": 1798641545.6069326, "op": "llm", "purpose": "draft", "prompt_chars": 5439, "usage": {"prompt_tokens": 1387, "completion_tokens": 781, "total_tokens": 2840, "reasoning_tokens": 672}, "cost": 0.0050525, "seconds": 7.62}
+{"t": 1798641553.200192, "op": "exec", "seconds": 7.591891765594482}
+{"t": 1798641590.8223906, "op": "llm", "purpose": "review", "prompt_chars": 3211, "usage": {"prompt_tokens": 915, "completion_tokens": 60, "total_tokens": 975}, "cost": 0.0006375, "seconds": 1.72}
+{"t": 1798641600.5662858, "op": "llm", "purpose": "improve", "prompt_chars": 8265, "usage": {"prompt_tokens": 2171, "completion_tokens": 914, "total_tokens": 3639, "reasoning_tokens": 554}, "cost": 0.0054895, "seconds": 9.74}
+{"t": 1798641609.7946925, "op": "exec", "seconds": 9.227299451828003}
+{"t": 1798641611.3926744, "op": "llm", "purpose": "review", "prompt_chars": 3891, "usage": {"prompt_tokens": 1114, "completion_tokens": 65, "total_tokens": 1179}, "cost": 0.000752, "seconds": 1.6}
+{"t": 1798641619.8028693, "op": "llm", "purpose": "improve", "prompt_chars": 12085, "usage": {"prompt_tokens": 3222, "completion_tokens": 846, "total_tokens": 4452, "reasoning_tokens": 384}, "cost": 0.005301, "seconds": 8.41}
+{"t": 1798641667.744388, "op": "exec", "seconds": 47.94021463394165}
+{"t": 1798641690.435272, "op": "llm", "purpose": "review", "prompt_chars": 7387, "usage": {"prompt_tokens": 2094, "completion_tokens": 66, "total_tokens": 2916, "reasoning_tokens": 756}, "cost": 0.003513, "seconds": 7.08}
+{"t": 1798641713.7071893, "op": "llm", "purpose": "improve", "prompt_chars": 19298, "usage": {"prompt_tokens": 5222, "completion_tokens": 936, "total_tokens": 6413, "reasoning_tokens": 255}, "cost": 0.006184, "seconds": 7.54}
+{"t": 1798641722.8636467, "op": "exec", "seconds": 9.155005693435669}
+{"t": 1798641919.635981, "op": "llm_error", "error": "model call failed: HTTP 429: {\"error_code\":\"REQUEST_LIMIT_EXCEEDED\",\"message\":\"REQUEST_LIMIT_EXCEEDED: Exceeded workspace output tokens per minute rate limit for databricks-gemini-3-flash. Work with your Databricks account team to request a higher rate limit.\"}"}

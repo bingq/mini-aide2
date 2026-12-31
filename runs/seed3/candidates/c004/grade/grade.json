@@ -1,0 +1,87 @@
+{
+ "g": 1.2677604391048127,
+ "per_task": {
+  "friedman": 1.1392580955542022,
+  "tsp": 1.3534171611541752,
+  "oracleqa": 1.3106060606060606
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0698040733258956,
+   "private_raw": 0.9308836149875884,
+   "final_public": 0.929566,
+   "best_public": 0.929566,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 3,
+   "spent": 0.205174,
+   "wall_seconds": 2141.6,
+   "llm_calls": 35
+  },
+  "friedman_r1": {
+   "private_norm": 1.208712117782509,
+   "private_raw": 0.9576913173970265,
+   "final_public": 0.954615,
+   "best_public": 0.954615,
+   "crashed": false,
+   "nodes": 12,
+   "buggy_nodes": 4,
+   "spent": 0.200151,
+   "wall_seconds": 2071.5,
+   "llm_calls": 24
+  },
+  "tsp_r0": {
+   "private_norm": 1.3855829954238816,
+   "private_raw": 1.0183284831065516,
+   "final_public": 1.0155096000000001,
+   "best_public": 1.016658,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 1,
+   "spent": 0.21043,
+   "wall_seconds": 2502.2,
+   "llm_calls": 35
+  },
+  "tsp_r1": {
+   "private_norm": 1.3212513268844686,
+   "private_raw": 1.0082019819355152,
+   "final_public": 1.0130836666666667,
+   "best_public": 1.014327,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 1,
+   "spent": 0.204038,
+   "wall_seconds": 1840.2,
+   "llm_calls": 33
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.409090909090909,
+   "private_raw": 0.7933333333333333,
+   "final_public": 0.883333,
+   "best_public": 0.883333,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 1,
+   "spent": 0.204688,
+   "wall_seconds": 2270.6,
+   "llm_calls": 35
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.212121212121212,
+   "private_raw": 0.75,
+   "final_public": 0.8,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 1,
+   "spent": 0.202652,
+   "wall_seconds": 2028.0,
+   "llm_calls": 39
+  }
+ },
+ "cost": 1.227133,
+ "llm_cost": null,
+ "wall_seconds": 2502.2,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 10839.686567164179
+}

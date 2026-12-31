@@ -1,0 +1,26 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.839381, "summary": "PUBLIC_SCORE=0.839381", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.903077, "summary": "PUBLIC_SCORE=0.903077", "prompt_chars": 1791}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.911086, "summary": "PUBLIC_SCORE=0.911086", "prompt_chars": 1985}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.921611, "summary": "PUBLIC_SCORE=0.921611", "prompt_chars": 3199}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.921104, "summary": "PUBLIC_SCORE=0.921104", "prompt_chars": 4182}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.920828, "summary": "PUBLIC_SCORE=0.920828", "prompt_chars": 5421}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.924613, "summary": "PUBLIC_SCORE=0.924613", "prompt_chars": 4574}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "exit 1:  \"/venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper     return func(*args, **kwargs)            ^^^^^^^^^^^^^^^^^^^^^   File \"/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py\", line 1210, in cross_val_predict     raise ValueError(\"cross_val_predict only works for partitions\") ValueError: cross_val_predict only works for partitions", "prompt_chars": 5266}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.919311, "summary": "PUBLIC_SCORE=0.919311", "prompt_chars": 5370}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.925009, "summary": "PUBLIC_SCORE=0.925009", "prompt_chars": 5566}
+{"id": "n010", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.921079, "summary": "PUBLIC_SCORE=0.921079", "prompt_chars": 5964}
+{"id": "n011", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.916181, "summary": "PUBLIC_SCORE=0.916181", "prompt_chars": 6503}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.926448, "summary": "PUBLIC_SCORE=0.926448", "prompt_chars": 6426}
+{"id": "n013", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.923006, "summary": "PUBLIC_SCORE=0.923006", "prompt_chars": 7299}
+{"id": "n014", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.921227, "summary": "PUBLIC_SCORE=0.921227", "prompt_chars": 7373}
+{"id": "n015", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.92448, "summary": "PUBLIC_SCORE=0.92448", "prompt_chars": 7569}
+{"id": "n016", "op": "draft", "parent": null, "is_bug": false, "metric": 0.910097, "summary": "PUBLIC_SCORE=0.910097", "prompt_chars": 4632}
+{"id": "n017", "op": "draft", "parent": null, "is_bug": false, "metric": 0.916545, "summary": "PUBLIC_SCORE=0.916545", "prompt_chars": 4826}
+{"id": "n018", "op": "draft", "parent": null, "is_bug": false, "metric": 0.9117, "summary": "PUBLIC_SCORE=0.9117", "prompt_chars": 5020}
+{"id": "n019", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.92645, "summary": "PUBLIC_SCORE=0.92645", "prompt_chars": 8344}
+{"id": "n020", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.918665, "summary": "PUBLIC_SCORE=0.918665", "prompt_chars": 7894}
+{"id": "n021", "op": "improve", "parent": "n019", "is_bug": true, "metric": null, "summary": "exit 1: Traceback (most recent call last):   File \"/task/public_eval.py\", line 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n021/solution.py\", line 78, in fit_predict     BayesianRidge(n_iter=500) TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 8618}
+{"id": "n022", "op": "debug", "parent": "n021", "is_bug": false, "metric": 0.928184, "summary": "PUBLIC_SCORE=0.928184", "prompt_chars": 5364}
+{"id": "n023", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.928094, "summary": "PUBLIC_SCORE=0.928094", "prompt_chars": 9746}
+{"id": "n024", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.924851, "summary": "PUBLIC_SCORE=0.924851", "prompt_chars": 8238}
+{"id": "n025", "op": "improve", "parent": "n022", "is_bug": false, "metric": 0.929599, "summary": "PUBLIC_SCORE=0.929599", "prompt_chars": 9991}

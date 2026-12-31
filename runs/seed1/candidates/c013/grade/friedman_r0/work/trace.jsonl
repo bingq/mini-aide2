@@ -1,0 +1,16 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.872265, "summary": "public score parsed directly: 0.872265", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.921644, "summary": "public score parsed directly: 0.921644", "prompt_chars": 2887}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.922458, "summary": "public score parsed directly: 0.922458", "prompt_chars": 3705}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.921314, "summary": "public score parsed directly: 0.921314", "prompt_chars": 1771}
+{"id": "n004", "op": "draft", "parent": null, "is_bug": false, "metric": 0.906784, "summary": "public score parsed directly: 0.906784", "prompt_chars": 4376}
+{"id": "n005", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.928626, "summary": "public score parsed directly: 0.928626", "prompt_chars": 2239}
+{"id": "n006", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.918902, "summary": "public score parsed directly: 0.918902", "prompt_chars": 2474}
+{"id": "n007", "op": "improve", "parent": "n002", "is_bug": true, "metric": null, "summary": "The Gaussian Process Regressor with 10 restarts and a complex kernel exceeded the 60-second time limit on the 500-row dataset.", "prompt_chars": 2709}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.920294, "summary": "public score parsed directly: 0.920294", "prompt_chars": 3016}
+{"id": "n009", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.927112, "summary": "public score parsed directly: 0.927112", "prompt_chars": 3251}
+{"id": "n010", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.890387, "summary": "public score parsed directly: 0.890387", "prompt_chars": 3172}
+{"id": "n011", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.929876, "summary": "public score parsed directly: 0.929876", "prompt_chars": 3713}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.952958, "summary": "public score parsed directly: 0.952958", "prompt_chars": 3948}
+{"id": "n013", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.952042, "summary": "public score parsed directly: 0.952042", "prompt_chars": 3979}
+{"id": "n014", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.952042, "summary": "public score parsed directly: 0.952042", "prompt_chars": 3981}
+{"id": "n015", "op": "improve", "parent": "n012", "is_bug": true, "metric": null, "summary": "The solution timed out because GaussianProcessRegressor with 25 restarts and ARD (Automatic Relevance Determination) is computationally expensive for 500 samples and 10 features within a 60-second limit.", "prompt_chars": 3983}

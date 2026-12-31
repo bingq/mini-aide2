@@ -1,0 +1,33 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.726667, "summary": "public score parsed directly: 0.726667", "prompt_chars": 1325}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.773333, "summary": "public score parsed directly: 0.773333", "prompt_chars": 3163}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.73, "summary": "public score parsed directly: 0.73", "prompt_chars": 3755}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code failed with a TypeError because the LogisticRegression constructor was called with an unexpected keyword argument 'penalty', causing the execution to crash.", "prompt_chars": 3978}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 2100}
+{"id": "n005", "op": "debug", "parent": "n003", "is_bug": false, "metric": 0.733333, "summary": "public score parsed directly: 0.733333", "prompt_chars": 3486}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": true, "metric": null, "summary": "The code fails because `LogisticRegressionCV` in the current scikit-learn version does not accept the `multi_class` argument in its `__init__` method. This causes a `TypeError` during model initialization.", "prompt_chars": 2562}
+{"id": "n007", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.773333, "summary": "public score parsed directly: 0.773333", "prompt_chars": 2883}
+{"id": "n008", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.776667, "summary": "public score parsed directly: 0.776667", "prompt_chars": 3118}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": true, "metric": null, "summary": "The code failed because `StackingClassifier` does not support `RepeatedStratifiedKFold` for its internal cross-validation, as `cross_val_predict` requires a simple partition (non-overlapping folds).", "prompt_chars": 3353}
+{"id": "n010", "op": "debug", "parent": "n009", "is_bug": true, "metric": null, "summary": "The code fails with a TypeError because `LogisticRegression` is instantiated with an unexpected keyword argument 'penalty' in a context where it was likely confused with another class or a version mismatch occurred, although the standard scikit-learn `LogisticRegression` does accept 'penalty'.", "prompt_chars": 6625}
+{"id": "n011", "op": "improve", "parent": "n001", "is_bug": true, "metric": null, "summary": "The code fails because `LogisticRegressionCV` does not accept the `multi_class` argument in its `__init__` method. This caused a `TypeError` during execution.", "prompt_chars": 3993}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 4314}
+{"id": "n013", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.783333, "summary": "public score parsed directly: 0.783333", "prompt_chars": 4345}
+{"id": "n014", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 4347}
+{"id": "n015", "op": "debug", "parent": "n011", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 3272}
+{"id": "n016", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.74, "summary": "public score parsed directly: 0.74", "prompt_chars": 4263}
+{"id": "n017", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 4253}
+{"id": "n018", "op": "debug", "parent": "n010", "is_bug": false, "metric": 0.723333, "summary": "public score parsed directly: 0.723333", "prompt_chars": 4083}
+{"id": "n019", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.753333, "summary": "public score parsed directly: 0.753333", "prompt_chars": 4157}
+{"id": "n020", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.746667, "summary": "public score parsed directly: 0.746667", "prompt_chars": 4157}
+{"id": "n021", "op": "draft", "parent": null, "is_bug": false, "metric": 0.736667, "summary": "public score parsed directly: 0.736667", "prompt_chars": 6646}
+{"id": "n022", "op": "debug", "parent": "n006", "is_bug": true, "metric": null, "summary": "The code failed because LogisticRegressionCV was called with an unexpected keyword argument 'penalty', causing a TypeError during initialization.", "prompt_chars": 3712}
+{"id": "n023", "op": "debug", "parent": "n022", "is_bug": false, "metric": 0.743333, "summary": "public score parsed directly: 0.743333", "prompt_chars": 3842}
+{"id": "n024", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 3964}
+{"id": "n025", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 3964}
+{"id": "n026", "op": "improve", "parent": "n008", "is_bug": true, "metric": null, "summary": "The code fails with a `TypeError` because `LogisticRegressionCV` is initialized with an unexpected keyword argument 'penalty'. This suggests an incompatibility with the scikit-learn version in the execution environment, causing the script to crash before training.", "prompt_chars": 3964}
+{"id": "n027", "op": "debug", "parent": "n026", "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 3512}
+{"id": "n028", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 4050}
+{"id": "n029", "op": "improve", "parent": "n013", "is_bug": true, "metric": null, "summary": "The code failed with a TypeError because the `multi_class` argument was passed to `LogisticRegressionCV`, which is not supported in the current scikit-learn version.", "prompt_chars": 4054}
+{"id": "n030", "op": "debug", "parent": "n029", "is_bug": true, "metric": null, "summary": "The code failed with a TypeError because `LogisticRegressionCV` was initialized with an unexpected keyword argument 'penalty' (in some scikit-learn versions, it only accepts 'Cs', 'fit_intercept', etc., or the parameter name might differ).", "prompt_chars": 3604}
+{"id": "n031", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 4242}
+{"id": "n032", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 4232}

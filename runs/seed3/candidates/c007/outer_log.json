@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 8594,
+   "total_tokens": 8619,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.043595,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c006\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 9517,
+   "total_tokens": 9542,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04821,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c004\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 10441,
+   "total_tokens": 10466,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05283,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c003\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 11367,
+   "total_tokens": 11402,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05771,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c004\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 13686,
+   "total_tokens": 13719,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.069255,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c004\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 15856,
+   "total_tokens": 15889,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.080105,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c004\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 18014,
+   "total_tokens": 18049,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.090945,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c006\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 20873,
+   "total_tokens": 20906,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.10519,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c006\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 22441,
+   "total_tokens": 22475,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.113055,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c004\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 27068,
+   "total_tokens": 27101,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.136165,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c006\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 29295,
+   "total_tokens": 29329,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.147325,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c006\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 7139,
+   "prompt_tokens": 29347,
+   "total_tokens": 36486,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.32521,
+  "reply": "{\"action\": \"propose\", \"description\": \"Observations: (1) c004 oracleqa_r1 chose n000 (metric 0.75, private 0.75) when n000 scored 0.883 in r0 \u2014 massive stochasticity means the public metric chosen as 'final' at the LCB stage is a poor noisy estimator; raising reeval count and penalizing singleton code more helped c006 lose less but still underperformed. (2) oracleqa r0 trace shows n010 and n015 both at 0.883 (same code n015 duplicates n010); on oracleqa the run often discovers a clearly-better regime (0.85+) vs a 0.75 plateau \u2014 so a MAJORITY/MEAN over multiple noisy evals really would nail selection, but we're spending many evals on duplicates. (3) friedman trace shows n007 (GPR+ARD+PowerTransformer) hits 0.953 but is selected correctly; however many improve steps return essentially identical GPR variants that just add convergence warnings. (4) tsp runs have very stable scores (std ~0.002) so online reeval is wasteful there. Changes: (a) Deduplicate by exact code when picking candidates to re-evaluate (so we never waste runs on duplicate programs \u2014 collapse all duplicates into one metric list). (b) Adapt online reeval to task noisiness: compute empirical std from previously re-evaluated nodes; if observed std is tiny (<0.005), skip online reeval. (c) Increase REEVAL_TOP to 4 and REEVAL_RUNS loop that targets *total* evals per candidate (e.g. aim for 5 evals each on top-4) rather than fixed 4 extra per candidate, and allocate dynamically while budget remains. (d) Final selection: use MEAN (not LCB) once candidates each have >=3 evals (LCB over-penalizes small-sample high-variance winners when the second-best is a well-sampled low scorer \u2014 this is exactly what bit c004 on oracleqa). Keep a mild LCB only for singletons. (e) Reserve slightly more end-budget (0.10) so top is more thoroughly re-evaluated. These changes should firm up oracleqa selection without hurting tsp/friedman.\", \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search with adaptive online re-evaluation, code deduplication, and mean-based final selection.\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 4\\nDEBUG_PROB = 0.5\\nMAX_DEBUG_DEPTH = 3\\nREEVAL_TOP = 4\\nTARGET_EVALS = 5             # try to reach this many evals for each top-K candidate\\nREEVAL_RESERVE_FRAC = 0.10\\nIMPROVE_TOPK = 3\\nIMPROVE_TEMP = 0.03\\nSTAGNATION_PENALTY = 0.015\\nONLINE_REEVAL_BAND = 0.03\\nONLINE_REEVAL_BUDGET_FRAC = 0.5\\nMAX_ONLINE_REEVALS_PER_STEP = 2\\nNOISE_STD_THRESHOLD = 0.005   # if observed task noise is below this, skip online reeval\\nSINGLETON_PENALTY = 0.02\\n\\n\\ndef _parse_public_score(output: str):\\n    for line in output.splitlines()[::-1]:\\n        line = line.strip()\\n        if line.startswith(\\\"PUBLIC_SCORE:\\\"):\\n            try:\\n                return float(line.split(\\\":\\\", 1)[1].strip())\\n            except ValueError:\\n                return None\\n    return None\\n\\n\\ndef _mean(ms):\\n    return sum(ms) / len(ms) if ms else None\\n\\n\\ndef _std(ms):\\n    if len(ms) < 2:\\n        return 0.0\\n    m = _mean(ms)\\n    return math.sqrt(sum((x - m) ** 2 for x in ms) / (len(ms) - 1))\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self._reeval_done = False\\n        self._total_budget = None\\n        # map code -> canonical node (first occurrence). All duplicate nodes share metrics via\\n        # this canonical node; we update canonical.metrics when any duplicate gets a new eval.\\n        self._by_code: dict[str, dict] = {}\\n\\n    # --- dedup ---\\n    def _canon(self, node):\\n        \\\"\\\"\\\"Return the canonical node with identical code (merges duplicate metrics).\\\"\\\"\\\"\\n        if not node[\\\"code\\\"]:\\n            return node\\n        key = node[\\\"code\\\"].strip()\\n        can = self._by_code.get(key)\\n        if can is None:\\n            self._by_code[key] = node\\n            return node\\n        return can\\n\\n    def _merge_metric(self, node, metric):\\n        \\\"\\\"\\\"Record a new PUBLIC_SCORE for a node; also propagate to canonical.\\\"\\\"\\\"\\n        if metric is None:\\n            return\\n        node[\\\"metrics\\\"].append(metric)\\n        can = self._canon(node)\\n        if can is not node:\\n            can[\\\"metrics\\\"].append(metric)\\n\\n    # --- history ---\\n    def _best_distinct(self, limit: int = 2):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        # keep only canonical (first) occurrence per code\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            key = n[\\\"code\\\"].strip()\\n            if key not in seen:\\n                seen[key] = self._canon(n)\\n        return list(seen.values())[:limit]\\n\\n    def history(self, include_full_ids=None) -> str:\\n        include_full = set(include_full_ids or [])\\n        for n in self._best_distinct(2):\\n            include_full.add(n[\\\"id\\\"])\\n        parts = []\\n        for n in self.nodes:\\n            can = self._canon(n)\\n            ms = can[\\\"metrics\\\"] if can[\\\"metrics\\\"] else n[\\\"metrics\\\"]\\n            mean_m = _mean(ms) if ms else None\\n            if n[\\\"is_bug\\\"]:\\n                result = \\\"BUG\\\"\\n            elif len(ms) > 1:\\n                result = f\\\"metric={mean_m:.4f} (n={len(ms)}, std={_std(ms):.3f})\\\"\\n            else:\\n                result = f\\\"metric={n['metric']}\\\"\\n            head = f\\\"## Attempt {n['id']} ({n['op']}, parent={n['parent']})\\\\nResult: {result}\\\\n\\\"\\n            head += f\\\"Plan: {n['plan'][:600]}\\\\n\\\"\\n            if n[\\\"summary\\\"]:\\n                head += f\\\"Summary: {n['summary'][:300]}\\\\n\\\"\\n            if n[\\\"id\\\"] in include_full and n[\\\"code\\\"]:\\n                head += f\\\"Code:\\\\n```python\\\\n{n['code']}\\\\n```\\\\n\\\"\\n                tail = n[\\\"output\\\"][-1500:] if n[\\\"is_bug\\\"] else n[\\\"output\\\"][-500:]\\n                if tail:\\n                    head += f\\\"Output tail:\\\\n{tail}\\\\n\\\"\\n            parts.append(head)\\n        return \\\"\\\\n\\\".join(parts) if parts else \\\"(none yet)\\\"\\n\\n    # --- search policy ---\\n    def _pick_improve_parent(self):\\n        good = self._best_distinct(IMPROVE_TOPK)\\n        if not good:\\n            return None\\n        logits = []\\n        for n in good:\\n            stagn = 0\\n            for cid in n[\\\"children\\\"]:\\n                c = next((x for x in self.nodes if x[\\\"id\\\"] == cid), None)\\n                if c is None:\\n                    continue\\n                cm = _mean(c[\\\"metrics\\\"]) if c[\\\"metrics\\\"] else None\\n                nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n                if c[\\\"is_bug\\\"] or cm is None or cm <= nm:\\n                    stagn += 1\\n            nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n            robust_bonus = 0.002 * math.sqrt(len(n[\\\"metrics\\\"]))\\n            logits.append((nm + robust_bonus) / max(IMPROVE_TEMP, 1e-6)\\n                          - STAGNATION_PENALTY * stagn / max(IMPROVE_TEMP, 1e-6))\\n        m = max(logits)\\n        weights = [math.exp(l - m) for l in logits]\\n        s = sum(weights)\\n        weights = [w / s for w in weights]\\n        r = random.random()\\n        acc = 0.0\\n        for n, w in zip(good, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return good[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        parent = self._pick_improve_parent()\\n        if parent is None:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", parent\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history())\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history([parent[\\\"id\\\"]]))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output)\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"metrics\\\": [],\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        # Register under canonical code BEFORE adding the first metric, so merging works.\\n        if verdict[\\\"metric\\\"] is not None and code:\\n            self._merge_metric(node, verdict[\\\"metric\\\"])\\n        elif verdict[\\\"metric\\\"] is not None:\\n            node[\\\"metrics\\\"].append(verdict[\\\"metric\\\"])\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        self._maybe_online_reeval(node)\\n        return node\\n\\n    def _task_noise_std(self):\\n        \\\"\\\"\\\"Estimate the task's per-run noise std from nodes that already have multiple evals.\\\"\\\"\\\"\\n        stds = []\\n        for n in self.nodes:\\n            if len(n[\\\"metrics\\\"]) >= 2:\\n                stds.append(_std(n[\\\"metrics\\\"]))\\n        if not stds:\\n            return None\\n        return sum(stds) / len(stds)\\n\\n    def _maybe_online_reeval(self, new_node: dict) -> None:\\n        if new_node[\\\"is_bug\\\"] or new_node[\\\"metric\\\"] is None or not new_node[\\\"code\\\"]:\\n            return\\n        rem = self._remaining()\\n        if rem is None or self._total_budget is None:\\n            return\\n        if rem < ONLINE_REEVAL_BUDGET_FRAC * self._total_budget:\\n            return\\n        # If task is clearly low-noise and the new node has a metric, skip online reeval.\\n        noise = self._task_noise_std()\\n        if noise is not None and noise < NOISE_STD_THRESHOLD:\\n            return\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if len(good) < 2:\\n            return\\n        # Deduplicate by code when identifying the best.\\n        best = max((self._canon(n) for n in good),\\n                   key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"])\\n        best_mean = _mean(best[\\\"metrics\\\"]) or best[\\\"metric\\\"]\\n        new_canon = self._canon(new_node)\\n        new_mean = _mean(new_canon[\\\"metrics\\\"]) or new_canon[\\\"metric\\\"]\\n        band = max(ONLINE_REEVAL_BAND, 0.03 * max(1e-6, abs(best_mean)))\\n        close = (best_mean - band) <= new_mean\\n        if not close:\\n            return\\n        # Do not waste runs if new_node code is a duplicate of best \u2014 metrics already merged.\\n        if new_canon is best:\\n            return\\n        to_eval = [new_canon]\\n        if len(best[\\\"metrics\\\"]) < 2 and best[\\\"code\\\"].strip() != new_canon[\\\"code\\\"].strip():\\n            to_eval.append(best)\\n        count = 0\\n        for n in to_eval:\\n            if count >= MAX_ONLINE_REEVALS_PER_STEP:\\n                break\\n            rem = self._remaining()\\n            if rem is None or rem < 0.03 * self._total_budget:\\n                return\\n            rid = f\\\"{n['id']}_ore{len(n['metrics'])}\\\"\\n            try:\\n                res = execute(n[\\\"code\\\"], node_id=rid)\\n            except Exception:\\n                return\\n            out = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n            m = _parse_public_score(out)\\n            if m is not None:\\n                self._merge_metric(n, m)\\n            count += 1\\n\\n    def _remaining(self):\\n        try:\\n            st = status()\\n        except Exception:\\n            return None\\n        rem = st.get(\\\"remaining\\\")\\n        spent = st.get(\\\"spent\\\")\\n        if rem is not None and spent is not None and self._total_budget is None:\\n            self._total_budget = rem + spent\\n        return rem\\n\\n    def run(self) -> None:\\n        while True:\\n            if not self._reeval_done:\\n                rem = self._remaining()\\n                if rem is not None and self._total_budget is not None:\\n                    thresh = max(0.02, REEVAL_RESERVE_FRAC * self._total_budget)\\n                    if rem <= thresh:\\n                        self._reevaluate_top()\\n                        self._reeval_done = True\\n            self.step()\\n\\n    def _reevaluate_top(self) -> None:\\n        \\\"\\\"\\\"Round-robin extra evaluations on top-K deduplicated candidates until budget exhausted,\\n        prioritizing candidates that are under TARGET_EVALS, then any that remain close.\\\"\\\"\\\"\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return\\n        # Deduplicate by code -> canonical.\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            key = n[\\\"code\\\"].strip()\\n            if key not in seen:\\n                seen[key] = self._canon(n)\\n        uniq = list(seen.values())\\n        top = sorted(uniq, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"], reverse=True)[:REEVAL_TOP]\\n        # Skip reeval loops entirely on low-noise tasks after one sanity run each.\\n        noise = self._task_noise_std()\\n        max_evals = 2 if (noise is not None and noise < NOISE_STD_THRESHOLD) else TARGET_EVALS\\n        # Round-robin: in each pass evaluate each top candidate once, until all hit max_evals or\\n        # budget runs out.\\n        while True:\\n            progressed = False\\n            for n in top:\\n                rem = self._remaining()\\n                if rem is None or rem <= 0.003:\\n                    return\\n                if len(n[\\\"metrics\\\"]) >= max_evals:\\n                    continue\\n                rid = f\\\"{n['id']}_re{len(n['metrics'])}\\\"\\n                try:\\n                    res = execute(n[\\\"code\\\"], node_id=rid)\\n                except Exception:\\n                    return\\n                out = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n                m = _parse_public_score(out)\\n                if m is not None:\\n                    self._merge_metric(n, m)\\n                progressed = True\\n            if not progressed:\\n                return\\n\\n    def select_final(self) -> dict:\\n        if not self._reeval_done:\\n            try:\\n                self._reevaluate_top()\\n                self._reeval_done = True\\n            except Exception:\\n                pass\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        # Deduplicate by code to canonical, then pick.\\n        seen = {}\\n        for n in good:\\n            key = n[\\\"code\\\"].strip()\\n            can = self._canon(n)\\n            # keep the canonical one with the longest metrics list\\n            if key not in seen or len(can[\\\"metrics\\\"]) > len(seen[key][\\\"metrics\\\"]):\\n                seen[key] = can\\n        uniq = list(seen.values())\\n\\n        def score(n):\\n            ms = n[\\\"metrics\\\"] or [n[\\\"metric\\\"]]\\n            m = sum(ms) / len(ms)\\n            if len(ms) >= 3:\\n                # Trust the mean once we have enough samples.\\n                return m\\n            if len(ms) < 2:\\n                return m - SINGLETON_PENALTY\\n            # Two samples: slight LCB-ish penalty based on observed std.\\n            s = _std(ms)\\n            return m - 0.5 * s / math.sqrt(len(ms))\\n\\n        def key(n):\\n            return (score(n), len(n[\\\"metrics\\\"] or [n[\\\"metric\\\"]]))\\n\\n        best = max(uniq, key=key)\\n        best = dict(best)\\n        ms = best.get(\\\"metrics\\\") or [best[\\\"metric\\\"]]\\n        best[\\\"metric\\\"] = sum(ms) / len(ms)\\n        return best\\n\"}}"
+ }
+]

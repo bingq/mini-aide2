@@ -1,0 +1,20 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.980678, "summary": "public score parsed directly: 0.980678", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.97972, "summary": "public score parsed directly: 0.97972", "prompt_chars": 4396}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.976838, "summary": "public score parsed directly: 0.976838", "prompt_chars": 5303}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.989125, "summary": "public score parsed directly: 0.989125", "prompt_chars": 1872}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.952647, "summary": "public score parsed directly: 0.952647", "prompt_chars": 2108}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.984306, "summary": "public score parsed directly: 0.984306", "prompt_chars": 6979}
+{"id": "n006", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.991047, "summary": "public score parsed directly: 0.991047", "prompt_chars": 2575}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.984504, "summary": "public score parsed directly: 0.984504", "prompt_chars": 2811}
+{"id": "n008", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.001717, "summary": "public score parsed directly: 1.001717", "prompt_chars": 3046}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.990257, "summary": "public score parsed directly: 0.990257", "prompt_chars": 3281}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.973228, "summary": "public score parsed directly: 0.973228", "prompt_chars": 8714}
+{"id": "n011", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.94662, "summary": "public score parsed directly: 0.94662", "prompt_chars": 3749}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": true, "metric": null, "summary": "The solution implements an Iterated Local Search (ILS) with 2-opt and double-bridge kicks, but it timed out during execution, likely due to inefficient 2-opt implementation or excessive iterations.", "prompt_chars": 3977}
+{"id": "n013", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.977994, "summary": "public score parsed directly: 0.977994", "prompt_chars": 4094}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.008678, "summary": "public score parsed directly: 1.008678", "prompt_chars": 4097}
+{"id": "n015", "op": "debug", "parent": "n012", "is_bug": false, "metric": 0.996277, "summary": "public score parsed directly: 0.996277", "prompt_chars": 5532}
+{"id": "n016", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.995008, "summary": "public score parsed directly: 0.995008", "prompt_chars": 4097}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 4097}
+{"id": "n018", "op": "improve", "parent": "n008", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search (ILS) with 2-opt and Don't Look Bits (DLB), but the execution timed out during the evaluation process. The 2-opt implementation with wrap-around swaps and position updates is likely too slow for the given time limit and Python's overhead.", "prompt_chars": 4088}
+{"id": "n019", "op": "debug", "parent": "n018", "is_bug": false, "metric": 0.734447, "summary": "public score parsed directly: 0.734447", "prompt_chars": 6142}

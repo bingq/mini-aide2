@@ -1,0 +1,23 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.860915, "summary": "PUBLIC_SCORE=0.860915", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917164, "summary": "PUBLIC_SCORE=0.917164", "prompt_chars": 1871}
+{"id": "n002", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.911796, "summary": "PUBLIC_SCORE=0.911796", "prompt_chars": 3317}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.91786, "summary": "PUBLIC_SCORE=0.91786", "prompt_chars": 3593}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.926291, "summary": "PUBLIC_SCORE=0.926291", "prompt_chars": 4446}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 5603}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 5867}
+{"id": "n007", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.920347, "summary": "PUBLIC_SCORE=0.920347", "prompt_chars": 6131}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: ast):   File \"/task/public_eval.py\", line 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n008/solution.py\", line 29, in fit_predict     br = BayesianRidge(n_iter=1000)          ^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 3776}
+{"id": "n009", "op": "debug", "parent": "n005", "is_bug": false, "metric": 0.952665, "summary": "PUBLIC_SCORE=0.952665", "prompt_chars": 4507}
+{"id": "n010", "op": "debug", "parent": "n008", "is_bug": false, "metric": 0.914797, "summary": "PUBLIC_SCORE=0.914797", "prompt_chars": 3994}
+{"id": "n011", "op": "debug", "parent": "n006", "is_bug": false, "metric": 0.921408, "summary": "PUBLIC_SCORE=0.921408", "prompt_chars": 4687}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.921345, "summary": "PUBLIC_SCORE=0.921345", "prompt_chars": 6983}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.925642, "summary": "PUBLIC_SCORE=0.925642", "prompt_chars": 5136}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.916099, "summary": "PUBLIC_SCORE=0.916099", "prompt_chars": 5410}
+{"id": "n015", "op": "draft", "parent": null, "is_bug": false, "metric": 0.921799, "summary": "PUBLIC_SCORE=0.921799", "prompt_chars": 5684}
+{"id": "n016", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.954131, "summary": "PUBLIC_SCORE=0.954131", "prompt_chars": 8081}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8707}
+{"id": "n018", "op": "debug", "parent": "n017", "is_bug": false, "metric": 0.918448, "summary": "PUBLIC_SCORE=0.918448", "prompt_chars": 4489}
+{"id": "n019", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.920224, "summary": "PUBLIC_SCORE=0.920224", "prompt_chars": 9245}
+{"id": "n020", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 9521}
+{"id": "n021", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.920277, "summary": "PUBLIC_SCORE=0.920277", "prompt_chars": 9785}
+{"id": "n022", "op": "debug", "parent": "n020", "is_bug": false, "metric": 0.924379, "summary": "PUBLIC_SCORE=0.924379", "prompt_chars": 4124}

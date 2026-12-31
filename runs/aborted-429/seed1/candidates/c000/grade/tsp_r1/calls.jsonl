@@ -1,0 +1,3 @@
+{"t": 1798641407.6936367, "op": "llm", "purpose": "draft", "prompt_chars": 1573, "usage": {"prompt_tokens": 424, "completion_tokens": 1049, "total_tokens": 2230, "reasoning_tokens": 757}, "cost": 0.00563, "seconds": 12.5}
+{"t": 1798641407.7554393, "op": "exec", "seconds": 0.060794830322265625}
+{"t": 1798641604.5080254, "op": "llm_error", "error": "model call failed: HTTP 429: {\"error_code\":\"REQUEST_LIMIT_EXCEEDED\",\"message\":\"REQUEST_LIMIT_EXCEEDED: Exceeded workspace output tokens per minute rate limit for databricks-gemini-3-flash. Work with your Databricks account team to request a higher rate limit.\"}"}

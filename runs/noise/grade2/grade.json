@@ -1,0 +1,87 @@
+{
+ "g": 1.2042613160686813,
+ "per_task": {
+  "friedman": 1.0858100890042008,
+  "tsp": 1.337579919807904,
+  "oracleqa": 1.1893939393939392
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0826249187213488,
+   "private_raw": 0.9333578950722532,
+   "final_public": 0.928,
+   "best_public": 0.928,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 3,
+   "spent": 0.20597,
+   "wall_seconds": 3051.2,
+   "llm_calls": 35
+  },
+  "friedman_r1": {
+   "private_norm": 1.088995259287053,
+   "private_raw": 0.9345872997104094,
+   "final_public": 0.930416,
+   "best_public": 0.930416,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 0,
+   "spent": 0.210277,
+   "wall_seconds": 2921.4,
+   "llm_calls": 37
+  },
+  "tsp_r0": {
+   "private_norm": 1.3620314898542767,
+   "private_raw": 1.0146212211289742,
+   "final_public": 1.017012,
+   "best_public": 1.017012,
+   "crashed": false,
+   "nodes": 13,
+   "buggy_nodes": 0,
+   "spent": 0.205598,
+   "wall_seconds": 2846.4,
+   "llm_calls": 27
+  },
+  "tsp_r1": {
+   "private_norm": 1.3131283497615314,
+   "private_raw": 1.0069233373858666,
+   "final_public": 1.016775,
+   "best_public": 1.016775,
+   "crashed": false,
+   "nodes": 13,
+   "buggy_nodes": 0,
+   "spent": 0.20292,
+   "wall_seconds": 1848.9,
+   "llm_calls": 27
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.2424242424242424,
+   "private_raw": 0.7566666666666667,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 0,
+   "spent": 0.200729,
+   "wall_seconds": 2294.1,
+   "llm_calls": 31
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.136363636363636,
+   "private_raw": 0.7333333333333333,
+   "final_public": 0.666667,
+   "best_public": 0.666667,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 0,
+   "spent": 0.21026,
+   "wall_seconds": 1898.9,
+   "llm_calls": 35
+  }
+ },
+ "cost": 1.235754,
+ "llm_cost": null,
+ "wall_seconds": 3051.2,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 20723.9375
+}

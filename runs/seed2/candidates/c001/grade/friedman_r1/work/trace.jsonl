@@ -1,0 +1,23 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.832207, "summary": "ran, PUBLIC_SCORE=0.832207", "prompt_chars": 1408}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.855982, "summary": "ran, PUBLIC_SCORE=0.855982", "prompt_chars": 1468}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.864544, "summary": "ran, PUBLIC_SCORE=0.864544", "prompt_chars": 1539}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.91076, "summary": "ran, PUBLIC_SCORE=0.91076", "prompt_chars": 2737}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.91971, "summary": "ran, PUBLIC_SCORE=0.91971", "prompt_chars": 3059}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.919405, "summary": "ran, PUBLIC_SCORE=0.919405", "prompt_chars": 3716}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.923273, "summary": "ran, PUBLIC_SCORE=0.923273", "prompt_chars": 4033}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.920339, "summary": "ran, PUBLIC_SCORE=0.920339", "prompt_chars": 4106}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.921807, "summary": "ran, PUBLIC_SCORE=0.921807", "prompt_chars": 4250}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.924428, "summary": "ran, PUBLIC_SCORE=0.924428", "prompt_chars": 4516}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.922889, "summary": "ran, PUBLIC_SCORE=0.922889", "prompt_chars": 4386}
+{"id": "n011", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.923574, "summary": "ran, PUBLIC_SCORE=0.923574", "prompt_chars": 4459}
+{"id": "n012", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.924272, "summary": "ran, PUBLIC_SCORE=0.924272", "prompt_chars": 4940}
+{"id": "n013", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.926284, "summary": "ran, PUBLIC_SCORE=0.926284", "prompt_chars": 5127}
+{"id": "n014", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.95493, "summary": "ran, PUBLIC_SCORE=0.95493", "prompt_chars": 5169}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": true, "metric": null, "summary": "The solution timed out because the Gaussian Process Regressor with multiple restarts and the complex stacking ensemble exceeded the 60-second execution limit.", "prompt_chars": 5170}
+{"id": "n016", "op": "debug", "parent": "n015", "is_bug": false, "metric": 0.922255, "summary": "ran, PUBLIC_SCORE=0.922255", "prompt_chars": 4643}
+{"id": "n017", "op": "improve", "parent": "n014", "is_bug": true, "metric": null, "summary": "no PUBLIC_SCORE (exit=None)", "prompt_chars": 5350}
+{"id": "n018", "op": "improve", "parent": "n014", "is_bug": true, "metric": null, "summary": "The GaussianProcessRegressor with 15 restarts and ARD kernel on a 10-feature dataset exceeded the 60-second time limit.", "prompt_chars": 5342}
+{"id": "n019", "op": "debug", "parent": "n017", "is_bug": false, "metric": 0.924704, "summary": "ran, PUBLIC_SCORE=0.924704", "prompt_chars": 4458}
+{"id": "n020", "op": "debug", "parent": "n018", "is_bug": false, "metric": 0.95484, "summary": "ran, PUBLIC_SCORE=0.95484", "prompt_chars": 4318}
+{"id": "n021", "op": "improve", "parent": "n020", "is_bug": false, "metric": 0.954882, "summary": "ran, PUBLIC_SCORE=0.954882", "prompt_chars": 5466}
+{"id": "n022", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.95348, "summary": "ran, PUBLIC_SCORE=0.95348", "prompt_chars": 5420}

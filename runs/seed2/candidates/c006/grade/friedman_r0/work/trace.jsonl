@@ -1,0 +1,21 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.856051, "summary": "PUBLIC_SCORE=0.856051", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.85894, "summary": "PUBLIC_SCORE=0.85894", "prompt_chars": 1871}
+{"id": "n002", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.91375, "summary": "PUBLIC_SCORE=0.91375", "prompt_chars": 3440}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.913756, "summary": "PUBLIC_SCORE=0.913756", "prompt_chars": 4280}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.928024, "summary": "PUBLIC_SCORE=0.928024", "prompt_chars": 5114}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.928089, "summary": "PUBLIC_SCORE=0.928089", "prompt_chars": 5885}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "exit 1:  \"/venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper     return func(*args, **kwargs)            ^^^^^^^^^^^^^^^^^^^^^   File \"/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py\", line 1210, in cross_val_predict     raise ValueError(\"cross_val_predict only works for partitions\") ValueError: cross_val_predict only works for partitions", "prompt_chars": 6395}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.924456, "summary": "PUBLIC_SCORE=0.924456", "prompt_chars": 6659}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.92726, "summary": "PUBLIC_SCORE=0.92726", "prompt_chars": 6935}
+{"id": "n009", "op": "debug", "parent": "n006", "is_bug": false, "metric": 0.926167, "summary": "PUBLIC_SCORE=0.926167", "prompt_chars": 7190}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.913742, "summary": "PUBLIC_SCORE=0.913742", "prompt_chars": 4336}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.878978, "summary": "PUBLIC_SCORE=0.878978", "prompt_chars": 4610}
+{"id": "n012", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.924809, "summary": "PUBLIC_SCORE=0.924809", "prompt_chars": 8032}
+{"id": "n013", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.927726, "summary": "PUBLIC_SCORE=0.927726", "prompt_chars": 8308}
+{"id": "n014", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.921215, "summary": "PUBLIC_SCORE=0.921215", "prompt_chars": 7549}
+{"id": "n015", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.925276, "summary": "PUBLIC_SCORE=0.925276", "prompt_chars": 8860}
+{"id": "n016", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.927453, "summary": "PUBLIC_SCORE=0.927453", "prompt_chars": 9136}
+{"id": "n017", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.928916, "summary": "PUBLIC_SCORE=0.928916", "prompt_chars": 9412}
+{"id": "n018", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.92628, "summary": "PUBLIC_SCORE=0.92628", "prompt_chars": 9977}
+{"id": "n019", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.924912, "summary": "PUBLIC_SCORE=0.924912", "prompt_chars": 10252}
+{"id": "n020", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.929988, "summary": "PUBLIC_SCORE=0.929988", "prompt_chars": 10528}

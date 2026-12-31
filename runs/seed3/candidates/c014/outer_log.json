@@ -1,0 +1,134 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 10544,
+   "total_tokens": 10569,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.053345,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c011\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 11474,
+   "total_tokens": 11507,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.058195,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"friedman_r1\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 13952,
+   "total_tokens": 13987,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.070635,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 16653,
+   "total_tokens": 16686,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.08409,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 18811,
+   "total_tokens": 18844,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.09488,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 21156,
+   "total_tokens": 21191,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.106655,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 23824,
+   "total_tokens": 23857,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.119945,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c011\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 26007,
+   "total_tokens": 26044,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.13096,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c011\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 26174,
+   "total_tokens": 26208,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.13172,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c011\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 36,
+   "prompt_tokens": 31359,
+   "total_tokens": 31395,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.157695,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c011\", \"path\": \"prompts.py\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 8825,
+   "prompt_tokens": 32199,
+   "total_tokens": 41024,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.38162,
+  "reply": "Let me analyze what's happening. Looking at c011's results:\n\n- **friedman_r1**: Found n012=0.93799, n015=0.9369, but final=0.9368 (picked n015 over n012). Private 1.109.\n- **friedman_r0**: Final n015=0.9259, best=0.9259. Private 1.059.  \n- **oracleqa_r1**: Found n014=0.8167, n016=0.8167, n005=0.8, n018=0.8. Final=0.8167. Private 1.50.\n- **oracleqa_r0**: n011=0.8167 (best, single). Final=0.8167. Private 1.333.\n- **tsp_r0**: n007=1.0178 (best), final=1.0165 (picked n005=1.0157 with LCB). Private 1.405.\n- **tsp_r1**: n016=1.0128, final=1.0115 (picked n005=1.0074). Private 1.366.\n\nKey observations:\n1. On **friedman_r1** final=0.9368 came from n015 but n012=0.93799 would have been slightly better. Both likely singletons (no reeval evidence of noise). Clean prior penalizes same, tiebreak by sample count.\n2. On **tsp_r0**, n007=1.01778 was best but final was 1.0165 \u2014 the agent picked something else over n007 (n007's LCB was penalized). Looking at traces, n005=1.015676 is picked. That's actually worse than n007 after LCB only if n007 had been reevaled and n005 had been reevaled multiple times giving it more confidence. The `metrics` for each node starts with length 1. So LCB with k=1 gives all singletons `mean - 0.015`. Highest mean wins \u2192 n007 (mean 1.01778). But final was 1.01649... Looking at that number, 1.016488 suggests a mean of two runs.\n3. The online reeval triggers on `new_mean >= best_mean - 0.001` which is extremely tight on clean tasks. On TSP r0, n007=1.01778 reaches top; later n008=1.014 is not within 0.001 of best, so no reeval. Then n011=1.0155, n012=1.01765 (very close to n007), so n012 gets reeval'd (probe). Then n012 might have lower second score. Wait: in clean mode, we spend ONE extra eval on new_node if new_mean >= best_mean - 0.001. For tsp, n012=1.01765 is within 0.00013 of n007=1.01778, so probe runs. That probe may detect \"noise\" if std > 0.015. TSP scores are 1.01-1.02, so std=0.003 typically \u2192 not noisy.\n\nActually, what causes final to be 1.016488 if n007=1.01778 is the true best singleton? Let me reread: `final_public: 1.0164879999999998`. That's the LCB-adjusted selected node's mean. Wait no, `final[\"metric\"]` sets `best[\"metric\"] = sum(ms)/len(ms)`. If n007 was reevaled and got a second score e.g. 1.0152, mean = 1.0165. Yes! That matches 1.01648.\n\nSo on tsp_r0 the clean-noise probe ran on n007 (because when it was created it tied the then-best or was the new best), got a worse second score ~1.0152, dropped its mean to ~1.0165. Since std=0.007 that's still under NOISE_THRESHOLD=0.015, so `_observed_noise` stayed False. Final selection then used CLEAN prior 0.015; n007's LCB = 1.0165 - LCB_C * s_eff / sqrt(2). With s=0.007, s_eff=sqrt((0.000049*1+0.000225)/2)=sqrt(0.000137)=0.0117, /sqrt(2)=0.0083. So LCB=1.0157. Compared to a singleton n011=1.0155, LCB = 1.0155-0.015 = 1.0005. So n007 still wins... but final=1.016488 matches n007's mean of 2 runs. OK so it IS n007. Fine.\n\nReal issue: **the probe reeval on borderline nodes is causing singletons that would have been better selected (higher mean) to drop in LCB rank**. Also, many clean-task probes waste budget.\n\nBetter angle: On friedman_r1, final = 0.9368 (from n015 which only ran once? the number 0.936837 matches n005's metric exactly; or n015=0.936858 rounds to 0.9369). Actually `final_public: 0.936837` exactly matches **n005** (0.936837). So n005 was selected! Not n015 or n012. Because n015=0.936858 is probe'd? Let me check: `new_mean >= best_mean - 0.001`. When n015 was created, best was n012=0.93799. n015 mean=0.936858 vs 0.93799-0.001=0.93699. So n015 >= 0.93699? 0.936858 > 0.93699 \u2192 yes, probe fires on n015. Probe result could be ~0.925 (lower), drops n015's mean. LCB on n015 with mean ~0.931 and prior 0.015 and 2 samples comes out lower than n005's singleton LCB = 0.936837 - 0.015 = 0.921837 ...vs n012 singleton LCB = 0.93799 - 0.015 = 0.92299. So n012 should win. But final=0.936837 matches n005. \n\nWait \u2014 maybe n012 was probed too. When n012 was created best was n005=0.936837. n012=0.93799 vs 0.936837-0.001=0.935837. Yes, n012 >= that. So n012 was probed, maybe dropped to ~0.925 mean ~0.931. Then both n012 and n015 have 2 samples with lower LCB than n005's singleton LCB.\n\n**Root cause**: The \"cheap noise probe\" is actively hurting clean tasks. On friedman, every top node gets a second eval that averages down (since the first eval tends to be luckier, especially since it's selected as \"top\" conditional on score). This is a textbook selection bias / regression-to-mean problem.\n\nFix: On clean tasks, don't probe. Or only probe nodes that **beat** the current best with meaningful margin, not nodes that merely tie. Better: don't do probes until noise is confirmed by some other signal, OR raise LCB prior to weight means more strongly.\n\nEven simpler: **Remove the clean-mode probe**. Instead, detect noise only at the end-of-run reeval stage. In clean mode, select by mean directly (no LCB penalty at all for singletons since everyone is a singleton).\n\nLet me also look at the bigger picture. c011's friedman is 1.084, worse than c004's 1.139. Probing hurts. Let me propose:\n\n1. Disable the online probe entirely in clean mode (no noise observed yet).\n2. Still allow end-of-run probing of top candidates to detect noise.\n3. If still clean at the end: pick by max mean (no LCB penalty).\n4. Keep the noisy-task reeval machinery.\n\nAdditionally, friedman is not getting enough exploration because budget is being used on probe reevals. Removing probes frees ~20-30% of budget.\n\nFor oracleqa: c011 picks the right-looking nodes. Private 1.5 and 1.33. Good.\n\nFor TSP: c011 private 1.405 and 1.366. Good.\n\nLet me also consider: friedman TASK BUDGET of $0.20 with ~$0.01 per probe wasted = 5% waste per probe. Over 18 nodes, each tying triggers a probe, probably 4-6 probes per run. That's 20-30% budget waste.\n\nLet me propose the fix.\n\n{\"action\": \"propose\", \"description\": \"c011 wastes budget on 'cheap noise probes' for clean tasks (every new top-tier node gets a second eval). On friedman this causes two problems: (1) re-evaluation reveals regression-to-mean and lowers the mean of the actually-best node, so a singleton with a lucky first score wins instead; (2) ~20-30% of budget is spent on probes instead of new candidates, hurting exploration. c011 friedman is 1.084 vs c004 1.139. Fix: remove the clean-mode online probe entirely; only probe when there is already evidence of noise (a reevaled node has std > NOISE_THRESHOLD). End-of-run: probe top-2 once to detect noise cheaply; if still clean, pick by raw mean (no LCB penalty, since LCB penalty is meaningless when everyone is a singleton and we have no noise estimate). If noise is observed at any point, enter noisy-task behavior (existing LCB + heavier reeval). Also shrink clean reserve to 2% so friedman can squeeze out one more improve attempt.\", \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search with noise-adaptive online re-evaluation and LCB final selection.\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 4\\nDEBUG_PROB = 0.5\\nMAX_DEBUG_DEPTH = 3\\nREEVAL_TOP = 5\\nREEVAL_RUNS = 5                 # per-node extra runs in end-of-run reeval (noisy branch)\\nREEVAL_RESERVE_FRAC = 0.14      # reserve used only if noise detected; else much smaller\\nREEVAL_RESERVE_FRAC_CLEAN = 0.02\\nIMPROVE_TOPK = 3\\nIMPROVE_TEMP = 0.03\\nSTAGNATION_PENALTY = 0.015\\nONLINE_REEVAL_BAND = 0.025\\nONLINE_REEVAL_BUDGET_FRAC = 0.40\\nMAX_ONLINE_REEVALS_PER_STEP = 2\\nNOISE_THRESHOLD = 0.015         # std above which we deem the task noisy\\nSINGLETON_PRIOR_STD_NOISY = 0.05\\nLCB_C = 1.0\\n\\n\\ndef _parse_public_score(output: str):\\n    for line in output.splitlines()[::-1]:\\n        line = line.strip()\\n        if line.startswith(\\\"PUBLIC_SCORE:\\\"):\\n            try:\\n                return float(line.split(\\\":\\\", 1)[1].strip())\\n            except ValueError:\\n                return None\\n    return None\\n\\n\\ndef _mean(ms):\\n    return sum(ms) / len(ms) if ms else None\\n\\n\\ndef _std(ms):\\n    if len(ms) < 2:\\n        return 0.0\\n    m = _mean(ms)\\n    return math.sqrt(sum((x - m) ** 2 for x in ms) / (len(ms) - 1))\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self._reeval_done = False\\n        self._total_budget = None\\n        self._observed_noise = False  # set True once any node shows std > NOISE_THRESHOLD\\n\\n    # --- history ---\\n    def _best_distinct(self, limit: int = 2):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            seen.setdefault(n[\\\"code\\\"], n)\\n        return list(seen.values())[:limit]\\n\\n    def history(self, include_full_ids=None) -> str:\\n        include_full = set(include_full_ids or [])\\n        for n in self._best_distinct(2):\\n            include_full.add(n[\\\"id\\\"])\\n        parts = []\\n        for n in self.nodes:\\n            mean_m = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else None\\n            if n[\\\"is_bug\\\"]:\\n                result = \\\"BUG\\\"\\n            elif len(n[\\\"metrics\\\"]) > 1:\\n                result = f\\\"metric={mean_m:.4f} (n={len(n['metrics'])}, std={_std(n['metrics']):.3f})\\\"\\n            else:\\n                result = f\\\"metric={n['metric']}\\\"\\n            head = f\\\"## Attempt {n['id']} ({n['op']}, parent={n['parent']})\\\\nResult: {result}\\\\n\\\"\\n            head += f\\\"Plan: {n['plan'][:600]}\\\\n\\\"\\n            if n[\\\"summary\\\"]:\\n                head += f\\\"Summary: {n['summary'][:300]}\\\\n\\\"\\n            if n[\\\"id\\\"] in include_full and n[\\\"code\\\"]:\\n                head += f\\\"Code:\\\\n```python\\\\n{n['code']}\\\\n```\\\\n\\\"\\n                tail = n[\\\"output\\\"][-1500:] if n[\\\"is_bug\\\"] else n[\\\"output\\\"][-500:]\\n                if tail:\\n                    head += f\\\"Output tail:\\\\n{tail}\\\\n\\\"\\n            parts.append(head)\\n        return \\\"\\\\n\\\".join(parts) if parts else \\\"(none yet)\\\"\\n\\n    # --- search policy ---\\n    def _pick_improve_parent(self):\\n        good = self._best_distinct(IMPROVE_TOPK)\\n        if not good:\\n            return None\\n        logits = []\\n        for n in good:\\n            stagn = 0\\n            for cid in n[\\\"children\\\"]:\\n                c = next((x for x in self.nodes if x[\\\"id\\\"] == cid), None)\\n                if c is None:\\n                    continue\\n                cm = _mean(c[\\\"metrics\\\"]) if c[\\\"metrics\\\"] else None\\n                nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n                if c[\\\"is_bug\\\"] or cm is None or cm <= nm:\\n                    stagn += 1\\n            nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n            robust_bonus = 0.002 * math.sqrt(len(n[\\\"metrics\\\"]))\\n            logits.append((nm + robust_bonus) / max(IMPROVE_TEMP, 1e-6)\\n                          - STAGNATION_PENALTY * stagn / max(IMPROVE_TEMP, 1e-6))\\n        m = max(logits)\\n        weights = [math.exp(l - m) for l in logits]\\n        s = sum(weights)\\n        weights = [w / s for w in weights]\\n        r = random.random()\\n        acc = 0.0\\n        for n, w in zip(good, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return good[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        parent = self._pick_improve_parent()\\n        if parent is None:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", parent\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history())\\n        elif op == \\\"improve\\\":\\n            best = self._best_distinct(1)\\n            best_node = best[0] if best else parent\\n            prompt = improve_prompt(self.task_md, parent, best_node, self.history([parent[\\\"id\\\"]]))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output)\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"metrics\\\": [verdict[\\\"metric\\\"]] if verdict[\\\"metric\\\"] is not None else [],\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        self._maybe_online_reeval(node)\\n        return node\\n\\n    def _extra_eval(self, n: dict) -> bool:\\n        rid = f\\\"{n['id']}_re{len(n['metrics'])}\\\"\\n        try:\\n            res = execute(n[\\\"code\\\"], node_id=rid)\\n        except Exception:\\n            return False\\n        out = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        m = _parse_public_score(out)\\n        if m is not None:\\n            n[\\\"metrics\\\"].append(m)\\n            if _std(n[\\\"metrics\\\"]) > NOISE_THRESHOLD:\\n                self._observed_noise = True\\n            return True\\n        return False\\n\\n    def _maybe_online_reeval(self, new_node: dict) -> None:\\n        \\\"\\\"\\\"Noise-adaptive online re-eval.\\n\\n        Only triggers once we have ALREADY observed noise. In clean mode we do\\n        nothing: regression-to-mean on 2-sample means of the current top node\\n        would otherwise cause us to drop the real winner below luckier singletons,\\n        and probes cost ~5-8% of the task budget each.\\n        \\\"\\\"\\\"\\n        if not self._observed_noise:\\n            return\\n        if new_node[\\\"is_bug\\\"] or new_node[\\\"metric\\\"] is None:\\n            return\\n        rem = self._remaining()\\n        if rem is None or self._total_budget is None:\\n            return\\n        if rem < ONLINE_REEVAL_BUDGET_FRAC * self._total_budget:\\n            return\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if len(good) < 2:\\n            return\\n        best = max(good, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"])\\n        best_mean = _mean(best[\\\"metrics\\\"]) or best[\\\"metric\\\"]\\n        new_mean = _mean(new_node[\\\"metrics\\\"]) or new_node[\\\"metric\\\"]\\n        band = max(ONLINE_REEVAL_BAND, 0.03 * max(1e-6, abs(best_mean)))\\n        if new_mean < best_mean - band:\\n            return\\n        to_eval = []\\n        if new_node is not best or len(new_node[\\\"metrics\\\"]) < 2:\\n            to_eval.append(new_node)\\n        if best is not new_node and len(best[\\\"metrics\\\"]) < 3 and best[\\\"code\\\"] != new_node[\\\"code\\\"]:\\n            to_eval.append(best)\\n        count = 0\\n        for n in to_eval:\\n            if count >= MAX_ONLINE_REEVALS_PER_STEP:\\n                break\\n            rem = self._remaining()\\n            if rem is None or rem < 0.03 * self._total_budget:\\n                return\\n            if self._extra_eval(n):\\n                count += 1\\n\\n    def _remaining(self):\\n        try:\\n            st = status()\\n        except Exception:\\n            return None\\n        rem = st.get(\\\"remaining\\\")\\n        spent = st.get(\\\"spent\\\")\\n        if rem is not None and spent is not None and self._total_budget is None:\\n            self._total_budget = rem + spent\\n        return rem\\n\\n    def run(self) -> None:\\n        while True:\\n            if not self._reeval_done:\\n                rem = self._remaining()\\n                if rem is not None and self._total_budget is not None:\\n                    reserve = (REEVAL_RESERVE_FRAC if self._observed_noise\\n                               else REEVAL_RESERVE_FRAC_CLEAN)\\n                    thresh = max(0.008, reserve * self._total_budget)\\n                    if rem <= thresh:\\n                        self._reevaluate_top()\\n                        self._reeval_done = True\\n            self.step()\\n\\n    def _reevaluate_top(self) -> None:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            seen.setdefault(n[\\\"code\\\"], n)\\n        uniq = list(seen.values())\\n        # Cheap noise probe: in clean mode, reeval only the top-2 once each to\\n        # detect noise. If after probing both still clean, we rely on raw mean\\n        # for selection (see select_final) \u2014 no further budget is spent.\\n        if not self._observed_noise:\\n            top2 = sorted(uniq, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"], reverse=True)[:2]\\n            for n in top2:\\n                rem = self._remaining()\\n                if rem is not None and rem <= 0.002:\\n                    return\\n                if len(n[\\\"metrics\\\"]) < 2:\\n                    self._extra_eval(n)\\n                if self._observed_noise:\\n                    break\\n            if not self._observed_noise:\\n                return\\n        # Noisy-task path: round-robin extra evals of the top REEVAL_TOP.\\n        top = sorted(uniq, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"], reverse=True)[:REEVAL_TOP]\\n        for r in range(REEVAL_RUNS):\\n            for n in top:\\n                rem = self._remaining()\\n                if rem is not None and rem <= 0.002:\\n                    return\\n                self._extra_eval(n)\\n\\n    def select_final(self) -> dict:\\n        if not self._reeval_done:\\n            try:\\n                self._reevaluate_top()\\n                self._reeval_done = True\\n            except Exception:\\n                pass\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n\\n        if not self._observed_noise:\\n            # Clean task: no evidence of variance. Mean-based selection; break\\n            # ties by preferring the node with more samples (slightly more\\n            # robust) then by node id (later = usually better-derived).\\n            def key_clean(n):\\n                ms = n[\\\"metrics\\\"] or [n[\\\"metric\\\"]]\\n                return (sum(ms) / len(ms), len(ms), n[\\\"id\\\"])"
+ }
+]

@@ -1,0 +1,87 @@
+{
+ "g": 1.245497030634272,
+ "per_task": {
+  "friedman": 1.0652950739441298,
+  "tsp": 1.345438442201111,
+  "oracleqa": 1.3257575757575755
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0596094065078963,
+   "private_raw": 0.928916158061034,
+   "final_public": 0.928526,
+   "best_public": 0.928526,
+   "crashed": false,
+   "nodes": 24,
+   "buggy_nodes": 1,
+   "spent": 0.202293,
+   "wall_seconds": 2959.7,
+   "llm_calls": 25
+  },
+  "friedman_r1": {
+   "private_norm": 1.0709807413803631,
+   "private_raw": 0.9311106987908502,
+   "final_public": 0.927637,
+   "best_public": 0.927637,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 0,
+   "spent": 0.201442,
+   "wall_seconds": 3184.4,
+   "llm_calls": 22
+  },
+  "tsp_r0": {
+   "private_norm": 1.3543993240921939,
+   "private_raw": 1.0134198356017214,
+   "final_public": 1.016479,
+   "best_public": 1.016479,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 2,
+   "spent": 0.203959,
+   "wall_seconds": 2400.4,
+   "llm_calls": 20
+  },
+  "tsp_r1": {
+   "private_norm": 1.336477560310028,
+   "private_raw": 1.010598755936798,
+   "final_public": 1.013186,
+   "best_public": 1.013186,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 4,
+   "spent": 0.201263,
+   "wall_seconds": 1838.0,
+   "llm_calls": 20
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.2727272727272725,
+   "private_raw": 0.7633333333333333,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 24,
+   "buggy_nodes": 1,
+   "spent": 0.202976,
+   "wall_seconds": 3162.0,
+   "llm_calls": 25
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.3787878787878785,
+   "private_raw": 0.7866666666666666,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 26,
+   "buggy_nodes": 0,
+   "spent": 0.200146,
+   "wall_seconds": 3021.1,
+   "llm_calls": 26
+  }
+ },
+ "cost": 1.212079,
+ "llm_cost": null,
+ "wall_seconds": 3184.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 5490.913043478261
+}

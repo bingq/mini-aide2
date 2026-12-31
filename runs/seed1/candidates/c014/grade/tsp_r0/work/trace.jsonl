@@ -1,0 +1,18 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.984933, "summary": "public score parsed directly: 0.984933", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.999457, "summary": "public score parsed directly: 0.999457", "prompt_chars": 4938}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 1.012057, "summary": "public score parsed directly: 1.012057", "prompt_chars": 6106}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.992611, "summary": "public score parsed directly: 0.992611", "prompt_chars": 1874}
+{"id": "n004", "op": "draft", "parent": null, "is_bug": false, "metric": 0.992374, "summary": "public score parsed directly: 0.992374", "prompt_chars": 6521}
+{"id": "n005", "op": "improve", "parent": "n002", "is_bug": false, "metric": 1.005661, "summary": "public score parsed directly: 1.005661", "prompt_chars": 2342}
+{"id": "n006", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.997194, "summary": "public score parsed directly: 0.997194", "prompt_chars": 2577}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.99977, "summary": "public score parsed directly: 0.99977", "prompt_chars": 2812}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.946518, "summary": "public score parsed directly: 0.946518", "prompt_chars": 3046}
+{"id": "n009", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to inefficient 2-opt swap implementation (list slicing and concatenation) and position updates within the local search loop.", "prompt_chars": 3275}
+{"id": "n010", "op": "debug", "parent": "n009", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient implementation of the 2-opt segment reversal and position updates within the local search loop.", "prompt_chars": 5473}
+{"id": "n011", "op": "debug", "parent": "n010", "is_bug": false, "metric": 1.001388, "summary": "public score parsed directly: 1.001388", "prompt_chars": 5307}
+{"id": "n012", "op": "improve", "parent": "n001", "is_bug": false, "metric": 1.001102, "summary": "public score parsed directly: 1.001102", "prompt_chars": 4148}
+{"id": "n013", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.011106, "summary": "public score parsed directly: 1.011106", "prompt_chars": 4179}
+{"id": "n014", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.998448, "summary": "public score parsed directly: 0.998448", "prompt_chars": 4181}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": false, "metric": 1.005728, "summary": "public score parsed directly: 1.005728", "prompt_chars": 4183}
+{"id": "n016", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.971174, "summary": "public score parsed directly: 0.971174", "prompt_chars": 4183}
+{"id": "n017", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.976539, "summary": "public score parsed directly: 0.976539", "prompt_chars": 4179}

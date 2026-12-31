@@ -1,0 +1,22 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.872702, "summary": "public score parsed directly: 0.872702", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.915059, "summary": "public score parsed directly: 0.915059", "prompt_chars": 2998}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.919178, "summary": "public score parsed directly: 0.919178", "prompt_chars": 3691}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.920313, "summary": "public score parsed directly: 0.920313", "prompt_chars": 1771}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": true, "metric": null, "summary": "The code failed to execute due to an `IndentationError` on the line ` import sklearn.pipeline`. This prevented the `fit_predict` function from being defined and evaluated.", "prompt_chars": 2006}
+{"id": "n005", "op": "debug", "parent": "n004", "is_bug": false, "metric": 0.921584, "summary": "public score parsed directly: 0.921584", "prompt_chars": 3663}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.922227, "summary": "public score parsed directly: 0.922227", "prompt_chars": 2560}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.936054, "summary": "public score parsed directly: 0.936054", "prompt_chars": 2795}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.9194, "summary": "public score parsed directly: 0.9194", "prompt_chars": 3030}
+{"id": "n009", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.916095, "summary": "public score parsed directly: 0.916095", "prompt_chars": 3263}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.917772, "summary": "public score parsed directly: 0.917772", "prompt_chars": 3498}
+{"id": "n011", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.918044, "summary": "public score parsed directly: 0.918044", "prompt_chars": 3733}
+{"id": "n012", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.907978, "summary": "public score parsed directly: 0.907978", "prompt_chars": 3968}
+{"id": "n013", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.928396, "summary": "public score parsed directly: 0.928396", "prompt_chars": 3999}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.92082, "summary": "public score parsed directly: 0.92082", "prompt_chars": 4001}
+{"id": "n015", "op": "draft", "parent": null, "is_bug": false, "metric": 0.910265, "summary": "public score parsed directly: 0.910265", "prompt_chars": 6742}
+{"id": "n016", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.921462, "summary": "public score parsed directly: 0.921462", "prompt_chars": 4000}
+{"id": "n017", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.924893, "summary": "public score parsed directly: 0.924893", "prompt_chars": 3914}
+{"id": "n018", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.920852, "summary": "public score parsed directly: 0.920852", "prompt_chars": 3916}
+{"id": "n019", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.921102, "summary": "public score parsed directly: 0.921102", "prompt_chars": 3916}
+{"id": "n020", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.921019, "summary": "public score parsed directly: 0.921019", "prompt_chars": 3916}
+{"id": "n021", "op": "draft", "parent": null, "is_bug": false, "metric": 0.93262, "summary": "public score parsed directly: 0.93262", "prompt_chars": 6658}

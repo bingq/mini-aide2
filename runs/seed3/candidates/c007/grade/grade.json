@@ -1,0 +1,87 @@
+{
+ "g": 1.2124408453906268,
+ "per_task": {
+  "friedman": 1.0471058443781818,
+  "tsp": 1.3174894190664261,
+  "oracleqa": 1.2727272727272725
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0815512169997024,
+   "private_raw": 0.9331506826221536,
+   "final_public": 0.927261,
+   "best_public": 0.927261,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 1,
+   "spent": 0.209929,
+   "wall_seconds": 2308.6,
+   "llm_calls": 33
+  },
+  "friedman_r1": {
+   "private_norm": 1.0126604717566612,
+   "private_raw": 0.9198555375895944,
+   "final_public": 0.921496,
+   "best_public": 0.921496,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.209103,
+   "wall_seconds": 2020.3,
+   "llm_calls": 41
+  },
+  "tsp_r0": {
+   "private_norm": 1.2970647783617963,
+   "private_raw": 1.0043947573212786,
+   "final_public": 1.014276,
+   "best_public": 1.015126,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 0,
+   "spent": 0.208272,
+   "wall_seconds": 1910.3,
+   "llm_calls": 37
+  },
+  "tsp_r1": {
+   "private_norm": 1.3379140597710562,
+   "private_raw": 1.0108248765054784,
+   "final_public": 1.0078435,
+   "best_public": 1.012404,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 0,
+   "spent": 0.20509,
+   "wall_seconds": 2149.3,
+   "llm_calls": 35
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.4696969696969693,
+   "private_raw": 0.8066666666666666,
+   "final_public": 0.8166670000000001,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.211295,
+   "wall_seconds": 1833.6,
+   "llm_calls": 41
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.0757575757575755,
+   "private_raw": 0.72,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 0,
+   "spent": 0.202797,
+   "wall_seconds": 1663.7,
+   "llm_calls": 45
+  }
+ },
+ "cost": 1.246486,
+ "llm_cost": null,
+ "wall_seconds": 2308.6,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11787.504310344828
+}

@@ -1,0 +1,6 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.633333, "summary": "public score parsed directly: 0.633333", "prompt_chars": 1871}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.633333, "summary": "public score parsed directly: 0.633333", "prompt_chars": 5713}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 6020}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 6808}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 2798}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 7424}

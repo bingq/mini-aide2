@@ -1,0 +1,95 @@
+{
+ "task": "speed_histo",
+ "seed": 700002,
+ "budget": 0.2,
+ "wall_seconds": 624.6,
+ "llm_wait_seconds": 247.5,
+ "agent_exit": 0,
+ "agent_timed_out": false,
+ "agent_stderr_tail": "",
+ "crashed": false,
+ "private_raw": 54.97566240369541,
+ "private_error": null,
+ "private_timed_out": false,
+ "private_out": {
+  "proxy": {
+   "ok": true,
+   "speedup": 68.85007388500706
+  },
+  "downstream": [
+   {
+    "ok": true,
+    "speedup": 81.2407631423278
+   },
+   {
+    "ok": true,
+    "speedup": 149.4873893623996
+   },
+   {
+    "ok": true,
+    "speedup": 29.97554732342413
+   },
+   {
+    "ok": true,
+    "speedup": 25.092053806239246
+   }
+  ]
+ },
+ "private_norm": 3.383280836811535,
+ "final_public": 78.668638,
+ "final_node": "n032",
+ "spent": 0.201769,
+ "llm_calls": 40,
+ "exec_seconds": 5.92,
+ "tokens": {
+  "prompt": 85158,
+  "output": 52669
+ },
+ "prompt_chars": [
+  1610,
+  1874,
+  2149,
+  3415,
+  4053,
+  4137,
+  4607,
+  3532,
+  4968,
+  5500,
+  6323,
+  5762,
+  6870,
+  5185,
+  5454,
+  7691,
+  7167,
+  8245,
+  7551,
+  8799,
+  8524,
+  9347,
+  9450,
+  9727,
+  9375,
+  10281,
+  10558,
+  10516,
+  11111,
+  10843,
+  11665,
+  11301,
+  12218,
+  11855,
+  12603,
+  12880,
+  13493,
+  13433,
+  13710,
+  13981
+ ],
+ "nodes": 40,
+ "buggy_nodes": 0,
+ "best_public": 78.668638,
+ "infra_retries": 0,
+ "infra_spent": 0.0
+}

@@ -1,0 +1,87 @@
+{
+ "g": 1.1772493955602383,
+ "per_task": {
+  "friedman": 1.0624718838449634,
+  "tsp": 1.355639939199388,
+  "oracleqa": 1.1136363636363635
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0722811855999579,
+   "private_raw": 0.9313616700126779,
+   "final_public": 0.935222,
+   "best_public": 0.935222,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 2,
+   "spent": 0.200234,
+   "wall_seconds": 1808.1,
+   "llm_calls": 36
+  },
+  "friedman_r1": {
+   "private_norm": 1.0526625820899687,
+   "private_raw": 0.9275754984727796,
+   "final_public": 0.926929,
+   "best_public": 0.926929,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 1,
+   "spent": 0.202943,
+   "wall_seconds": 2279.6,
+   "llm_calls": 30
+  },
+  "tsp_r0": {
+   "private_norm": 1.3518825767079077,
+   "private_raw": 1.0130236723136736,
+   "final_public": 1.014527,
+   "best_public": 1.015417,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 1,
+   "spent": 0.206094,
+   "wall_seconds": 1730.9,
+   "llm_calls": 35
+  },
+  "tsp_r1": {
+   "private_norm": 1.3593973016908685,
+   "private_raw": 1.0142065713907176,
+   "final_public": 1.016081,
+   "best_public": 1.016604,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 1,
+   "spent": 0.2124,
+   "wall_seconds": 1277.9,
+   "llm_calls": 35
+  },
+  "oracleqa_r0": {
+   "private_norm": 0.818181818181818,
+   "private_raw": 0.6633333333333333,
+   "final_public": 0.8,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.207733,
+   "wall_seconds": 821.9,
+   "llm_calls": 41
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.409090909090909,
+   "private_raw": 0.7933333333333333,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 0,
+   "spent": 0.211683,
+   "wall_seconds": 2400.4,
+   "llm_calls": 37
+  }
+ },
+ "cost": 1.241087,
+ "llm_cost": null,
+ "wall_seconds": 2400.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11508.214953271028
+}

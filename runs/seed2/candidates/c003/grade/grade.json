@@ -1,0 +1,87 @@
+{
+ "g": 1.33280247361243,
+ "per_task": {
+  "friedman": 1.07125433466741,
+  "tsp": 1.3892742982910924,
+  "oracleqa": 1.5378787878787876
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0638407618999752,
+   "private_raw": 0.9297327624310916,
+   "final_public": 0.927834,
+   "best_public": 0.927834,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.207426,
+   "wall_seconds": 2586.4,
+   "llm_calls": 21
+  },
+  "friedman_r1": {
+   "private_norm": 1.0786679074348446,
+   "private_raw": 0.9325942360529764,
+   "final_public": 0.93243,
+   "best_public": 0.93243,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 1,
+   "spent": 0.201371,
+   "wall_seconds": 2844.1,
+   "llm_calls": 20
+  },
+  "tsp_r0": {
+   "private_norm": 1.381540399856024,
+   "private_raw": 1.017692134793483,
+   "final_public": 1.01586,
+   "best_public": 1.01586,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 1,
+   "spent": 0.200893,
+   "wall_seconds": 2877.0,
+   "llm_calls": 21
+  },
+  "tsp_r1": {
+   "private_norm": 1.3970081967261607,
+   "private_raw": 1.0201269334964396,
+   "final_public": 1.017927,
+   "best_public": 1.017927,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 0,
+   "spent": 0.206733,
+   "wall_seconds": 3726.5,
+   "llm_calls": 22
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.4242424242424239,
+   "private_raw": 0.7966666666666666,
+   "final_public": 0.8,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 26,
+   "buggy_nodes": 0,
+   "spent": 0.202596,
+   "wall_seconds": 2832.4,
+   "llm_calls": 26
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.6515151515151514,
+   "private_raw": 0.8466666666666667,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 24,
+   "buggy_nodes": 0,
+   "spent": 0.211425,
+   "wall_seconds": 2716.3,
+   "llm_calls": 24
+  }
+ },
+ "cost": 1.2304439999999999,
+ "llm_cost": null,
+ "wall_seconds": 3726.5,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 7233.94776119403
+}

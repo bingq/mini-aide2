@@ -1,0 +1,18 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.854693, "summary": "PUBLIC_SCORE=0.854693", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.911436, "summary": "PUBLIC_SCORE=0.911436", "prompt_chars": 1791}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.949603, "summary": "PUBLIC_SCORE=0.949603", "prompt_chars": 1985}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.954012, "summary": "PUBLIC_SCORE=0.954012", "prompt_chars": 3673}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 4588}
+{"id": "n005", "op": "debug", "parent": "n004", "is_bug": false, "metric": 0.953722, "summary": "PUBLIC_SCORE=0.953722", "prompt_chars": 4114}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 4886}
+{"id": "n007", "op": "debug", "parent": "n006", "is_bug": false, "metric": 0.949569, "summary": "PUBLIC_SCORE=0.949569", "prompt_chars": 3941}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": false, "metric": 0.919478, "summary": "PUBLIC_SCORE=0.919478", "prompt_chars": 2971}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": false, "metric": 0.90789, "summary": "PUBLIC_SCORE=0.90789", "prompt_chars": 3165}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.922372, "summary": "PUBLIC_SCORE=0.922372", "prompt_chars": 3358}
+{"id": "n011", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 5765}
+{"id": "n012", "op": "debug", "parent": "n011", "is_bug": false, "metric": 0.914093, "summary": "PUBLIC_SCORE=0.914093", "prompt_chars": 4291}
+{"id": "n013", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 6063}
+{"id": "n014", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.954171, "summary": "PUBLIC_SCORE=0.954171", "prompt_chars": 6167}
+{"id": "n015", "op": "improve", "parent": "n014", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 6526}
+{"id": "n016", "op": "debug", "parent": "n013", "is_bug": false, "metric": 0.899187, "summary": "PUBLIC_SCORE=0.899187", "prompt_chars": 3965}
+{"id": "n017", "op": "improve", "parent": "n014", "is_bug": true, "metric": null, "summary": "exit 1: ile \"/venv/lib/python3.12/site-packages/scipy/optimize/_minimize.py\", line 705, in minimize     bounds = _validate_bounds(bounds, x0, meth)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/venv/lib/python3.12/site-packages/scipy/optimize/_minimize.py\", line 1117, in _validate_bounds     raise ValueError(msg) from e ValueError: The number of bounds is not compatible with the length of `x0`.", "prompt_chars": 6824}

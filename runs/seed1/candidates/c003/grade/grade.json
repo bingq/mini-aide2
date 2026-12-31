@@ -1,0 +1,87 @@
+{
+ "g": 1.2808341704864028,
+ "per_task": {
+  "friedman": 1.039340605120402,
+  "tsp": 1.3410406942175948,
+  "oracleqa": 1.462121212121212
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.054326044015364,
+   "private_raw": 0.9278965280606618,
+   "final_public": 0.931319,
+   "best_public": 0.931319,
+   "crashed": false,
+   "nodes": 34,
+   "buggy_nodes": 0,
+   "spent": 0.204608,
+   "wall_seconds": 2503.5,
+   "llm_calls": 34
+  },
+  "friedman_r1": {
+   "private_norm": 1.0243551662254402,
+   "private_raw": 0.9221124831129061,
+   "final_public": 0.928064,
+   "best_public": 0.928064,
+   "crashed": false,
+   "nodes": 29,
+   "buggy_nodes": 0,
+   "spent": 0.200291,
+   "wall_seconds": 2213.4,
+   "llm_calls": 29
+  },
+  "tsp_r0": {
+   "private_norm": 1.3081591826091707,
+   "private_raw": 1.0061411366730617,
+   "final_public": 1.01092,
+   "best_public": 1.01113,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 1,
+   "spent": 0.201795,
+   "wall_seconds": 1890.4,
+   "llm_calls": 24
+  },
+  "tsp_r1": {
+   "private_norm": 1.3739222058260188,
+   "private_raw": 1.0164929485681364,
+   "final_public": 1.017261,
+   "best_public": 1.017261,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 1,
+   "spent": 0.201874,
+   "wall_seconds": 1760.6,
+   "llm_calls": 22
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.4696969696969693,
+   "private_raw": 0.8066666666666666,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 27,
+   "buggy_nodes": 0,
+   "spent": 0.204557,
+   "wall_seconds": 1869.4,
+   "llm_calls": 27
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.4545454545454544,
+   "private_raw": 0.8033333333333333,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 25,
+   "buggy_nodes": 0,
+   "spent": 0.216225,
+   "wall_seconds": 1685.5,
+   "llm_calls": 25
+  }
+ },
+ "cost": 1.22935,
+ "llm_cost": null,
+ "wall_seconds": 2503.5,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 4150.304347826087
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 9676,
+   "total_tokens": 9701,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.049005,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c008\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 10595,
+   "total_tokens": 10628,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.0538,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c008\", \"run\": \"friedman_r1\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 12738,
+   "total_tokens": 12773,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.064565,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c008\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 14792,
+   "total_tokens": 14827,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.074835,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c008\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 16836,
+   "total_tokens": 16873,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.085105,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c008\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 17003,
+   "total_tokens": 17027,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.085615,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 17522,
+   "total_tokens": 17556,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.08846,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c008\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 21766,
+   "total_tokens": 21799,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.109655,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c008\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 23299,
+   "total_tokens": 23332,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.11732,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c008\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 6211,
+   "prompt_tokens": 24828,
+   "total_tokens": 31039,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.279415,
+  "reply": "Looking at the data:\n\n**Key observations:**\n1. **No reruns ever fire in c008** - the traces show no `(n=X)` tags. The budget ($0.20) is drained fully by the main loop at 28-29 nodes. `MIN_BUDGET_FOR_INLINE_RERUN=0.03` is never met since LLM+exec calls keep remaining below that threshold near the end.\n2. **oracleqa_r1**: picked n024 (metric 0.75, singleton) despite n017 having 0.767. The singleton penalty `0.5*sigma/sqrt(k)` is applied to ALL nodes equally when all are singletons - it doesn't differentiate (same k=1), so it just reverts to argmax of raw metric.\n3. **On friedman/oracleqa with coarse noisy metrics, we should just stop early** to free budget for reruns on the top candidates. Currently nothing gates the iteration count.\n4. **oracleqa_r0**: best was n002=0.767 (chosen), but n023=0.75 was a singleton child. Private norms show the chosen singleton n002 got 1.36 - OK. But on r1 n017=0.767 was overlooked for n024=0.75.\n\n**Plan**: \n- Lower `MIN_BUDGET_FOR_INLINE_RERUN` dramatically (to 0.005 \u2014 same as final).\n- Trigger inline rerun more aggressively: always rerun if new node is within CONTENDER_DELTA OR if it matches/ties the leader (common on oracleqa with coarse metric).\n- Reserve budget: at mid-run, if remaining < some fraction, prioritize noise reduction over new LLM calls. Specifically, keep a budget reserve of ~$0.03 for reruns by stopping main loop when remaining drops below $0.04.\n- Fix the singleton penalty: it should prefer higher-k nodes among roughly-tied means; use lower confidence bound more strongly.\n\n{\"action\": \"propose\", \"description\": \"Build on c008. Root cause: in all 6 c008 traces no inline reruns actually fired (no `(n=X)` tags anywhere). `MIN_BUDGET_FOR_INLINE_RERUN=0.03` is too high \u2014 by the time a contender appears, remaining is already below that, and the main loop keeps burning budget on new LLM calls instead. Three changes: (1) Lower `MIN_BUDGET_FOR_INLINE_RERUN` to $0.004 (slightly above the final-rerun threshold) so reruns actually fire during the search. (2) Reserve budget for end-of-run reduce_noise: stop the main search loop when `remaining < 0.035` (one-sixth of per-task budget), redirecting that to high-value top-K reruns \u2014 this is especially impactful on oracleqa where improve-children often tie the leader and we need to break ties by averaging. (3) Strengthen the contender rerun trigger: fire when new_m >= best_m - CONTENDER_DELTA regardless of sign (already does), AND also opportunistically rerun the current best when a new sibling ties it (so the leader also gets its k increased, helping the UCB final selection prefer confirmed leaders). (4) Also widen CONTENDER_DELTA from 0.03 to 0.05 (oracleqa step is 1/60\u22480.0167, so ~3 steps is a plausible contender band under noise).\", \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions: draft / debug / improve.\\n\\nChanges vs c008:\\n- MIN_BUDGET_FOR_INLINE_RERUN lowered from 0.03 to 0.004 so inline reruns actually fire.\\n- RESERVE_BUDGET: main loop stops when remaining < 0.035, concentrating residual budget on\\n  end-of-run reduce_noise reruns of the top-K contenders.\\n- CONTENDER_DELTA widened from 0.03 to 0.05 (oracleqa step 1/60; noise bigger than 0.03).\\n- On a new node that ties-or-beats the leader, also opportunistically rerun the leader itself\\n  (so both get k>=2 and the UCB-style selector can distinguish them).\\n- Final selection uses k's directly: ties on mean broken by larger k.\\n\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nimport re\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 3\\nDEBUG_PROB = 0.35\\nMAX_DEBUG_DEPTH = 2\\nRERUN_TOP_K = 4\\nHISTORY_WINDOW = 12\\nPARENT_TOPK = 3\\nPARENT_TEMP = 0.02  # softmax temperature on metric differences\\nCONTENDER_DELTA = 0.05  # inline-rerun when within this of the leader\\nMIN_BUDGET_FOR_INLINE_RERUN = 0.004\\nMIN_BUDGET_FOR_FINAL_RERUN = 0.003\\nRESERVE_BUDGET = 0.035  # stop main loop when remaining drops below this\\nSCORE_RE = re.compile(r\\\"PUBLIC_SCORE:\\\\s*([-+]?\\\\d*\\\\.?\\\\d+(?:[eE][-+]?\\\\d+)?)\\\")\\n\\n\\ndef parse_score(output: str):\\n    matches = SCORE_RE.findall(output)\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self.reruns: dict[str, list[float]] = {}\\n\\n    # --- compact history ---\\n    def history(self, include_best_code: bool = True) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        shown = self.nodes[-HISTORY_WINDOW:]\\n        if len(shown) < len(self.nodes):\\n            prefix = f\\\"({len(self.nodes) - len(shown)} earlier attempts omitted)\\\\n\\\"\\n        else:\\n            prefix = \\\"\\\"\\n        lines = []\\n        for n in shown:\\n            if n[\\\"is_bug\\\"]:\\n                tag = \\\"BUG\\\"\\n            elif isinstance(n[\\\"metric\\\"], (int, float)):\\n                tag = f\\\"metric={self.mean_metric(n):.4f}\\\"\\n                extra = len(self.reruns.get(n[\\\"id\\\"], []))\\n                if extra:\\n                    tag += f\\\" (n={1+extra})\\\"\\n            else:\\n                tag = \\\"metric=?\\\"\\n            plan = (n[\\\"plan\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            summ = (n[\\\"summary\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            lines.append(f\\\"- {n['id']} ({n['op']}): {tag}. plan: {plan} | review: {summ}\\\")\\n        hist = prefix + \\\"\\\\n\\\".join(lines)\\n        if include_best_code:\\n            best = self.best_node()\\n            if best is not None:\\n                hist += (f\\\"\\\\n\\\\nBest so far ({best['id']}, metric={self.mean_metric(best):.4f}):\\\\n\\\"\\n                         f\\\"```python\\\\n{best['code']}\\\\n```\\\")\\n        return hist\\n\\n    def good_nodes(self):\\n        return [n for n in self.nodes if not n[\\\"is_bug\\\"]\\n                and isinstance(n[\\\"metric\\\"], (int, float)) and n[\\\"code\\\"]]\\n\\n    def best_node(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        return max(good, key=lambda n: self.mean_metric(n))\\n\\n    def all_metrics(self, n: dict) -> list:\\n        vals = [n[\\\"metric\\\"]] + self.reruns.get(n[\\\"id\\\"], [])\\n        return [v for v in vals if isinstance(v, (int, float))]\\n\\n    def mean_metric(self, n: dict) -> float:\\n        vals = self.all_metrics(n)\\n        return sum(vals) / len(vals) if vals else float(\\\"-inf\\\")\\n\\n    def num_runs(self, n: dict) -> int:\\n        return 1 + len(self.reruns.get(n[\\\"id\\\"], []))\\n\\n    def remaining_budget(self) -> float:\\n        try:\\n            return float(status().get(\\\"remaining\\\", 0.0))\\n        except Exception:\\n            return 0.0\\n\\n    # --- parent selection via softmax over top-K ---\\n    def pick_parent(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:PARENT_TOPK]\\n        best_m = self.mean_metric(top[0])\\n        weights = [math.exp((self.mean_metric(n) - best_m) / max(PARENT_TEMP, 1e-6)) for n in top]\\n        total = sum(weights)\\n        if total <= 0:\\n            return top[0]\\n        r = random.random() * total\\n        acc = 0.0\\n        for n, w in zip(top, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return top[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = self.good_nodes()\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        if random.random() < 0.12 and len(drafts) < NUM_DRAFTS + 3:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", self.pick_parent()\\n\\n    def _rerun_once(self, node: dict, suffix: str) -> bool:\\n        if self.remaining_budget() < MIN_BUDGET_FOR_INLINE_RERUN:\\n            return False\\n        try:\\n            res = execute(node[\\\"code\\\"], node_id=node[\\\"id\\\"] + suffix)\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            return False\\n        if res.get(\\\"exit_code\\\") != 0 or res.get(\\\"timed_out\\\"):\\n            return False\\n        m = parse_score(res[\\\"stdout\\\"])\\n        if m is None:\\n            return False\\n        self.reruns.setdefault(node[\\\"id\\\"], []).append(m)\\n        return True\\n\\n    # --- inline rerun of any contender, not only the best ---\\n    def maybe_inline_rerun(self, new_node: dict) -> None:\\n        if new_node[\\\"is_bug\\\"] or not isinstance(new_node[\\\"metric\\\"], (int, float)):\\n            return\\n        if self.num_runs(new_node) > 1:\\n            return\\n        best = self.best_node()\\n        if best is None:\\n            return\\n        best_m = self.mean_metric(best)\\n        new_m = self.mean_metric(new_node)\\n        if new_m < best_m - CONTENDER_DELTA:\\n            return\\n        self._rerun_once(new_node, \\\"_ir\\\")\\n        # If the new node ties or beats leader AND leader is a singleton, firm up leader too.\\n        if best is not new_node and self.num_runs(best) == 1 and new_m >= best_m - 1e-9:\\n            self._rerun_once(best, \\\"_ir\\\")\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history(include_best_code=True))\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history(include_best_code=False))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        direct = parse_score(res[\\\"stdout\\\"])\\n        if direct is not None and res.get(\\\"exit_code\\\") == 0 and not res.get(\\\"timed_out\\\"):\\n            metric = direct\\n            is_bug = False\\n            summary = f\\\"public score parsed directly: {metric}\\\"\\n        else:\\n            verdict = review(self.task_md, code or \\\"\\\", output)\\n            metric = verdict[\\\"metric\\\"]\\n            is_bug = verdict[\\\"is_bug\\\"]\\n            summary = verdict[\\\"summary\\\"]\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": is_bug,\\n                \\\"metric\\\": metric, \\\"summary\\\": summary, \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        try:\\n            self.maybe_inline_rerun(node)\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            # Reserve some budget for end-of-run reduce_noise.\\n            if self.remaining_budget() < RESERVE_BUDGET:\\n                return\\n            self.step()\\n\\n    # --- end-of-run noise-reduction reruns on top-K, repeated rounds ---\\n    def reduce_noise(self) -> None:\\n        good = self.good_nodes()\\n        if not good:\\n            return\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:RERUN_TOP_K]\\n        leader_m = self.mean_metric(top[0])\\n        contenders = [n for n in top if self.mean_metric(n) >= leader_m - CONTENDER_DELTA]\\n        if not contenders:\\n            return\\n        max_rounds = 30\\n        for _ in range(max_rounds):\\n            if self.remaining_budget() < MIN_BUDGET_FOR_FINAL_RERUN:\\n                return\\n            contenders.sort(key=lambda n: (self.num_runs(n), -self.mean_metric(n)))\\n            target = contenders[0]\\n            try:\\n                res = execute(target[\\\"code\\\"], node_id=target[\\\"id\\\"] + \\\"_r\\\")\\n            except BudgetExhausted:\\n                return\\n            except Exception:\\n                return\\n            if res.get(\\\"timed_out\\\"):\\n                continue\\n            if res.get(\\\"exit_code\\\") != 0:\\n                continue\\n            m = parse_score(res[\\\"stdout\\\"])\\n            if m is None:\\n                continue\\n            self.reruns.setdefault(target[\\\"id\\\"], []).append(m)\\n\\n    # --- empirical noise estimate across the fleet of top nodes ---\\n    def _fleet_sigma(self) -> float:\\n        samples = []\\n        for n in self.good_nodes():\\n            vals = self.all_metrics(n)\\n            if len(vals) >= 2:\\n                mu = sum(vals) / len(vals)\\n                for v in vals:\\n                    samples.append((v - mu) ** 2)\\n        if not samples:\\n            return 0.03\\n        var = sum(samples) / len(samples)\\n        return max(math.sqrt(var), 1e-4)\\n\\n    # --- final selection: UCB-style lower bound favoring confirmed nodes ---\\n    def select_final(self) -> dict:\\n        try:\\n            self.reduce_noise()\\n        except BudgetExhausted:\\n            pass\\n        except Exception:\\n            pass\\n        good = self.good_nodes()\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        sigma = self._fleet_sigma()\\n        def score(n):\\n            m = self.mean_metric(n)\\n            k = self.num_runs(n)\\n            # penalize singletons: effective score = mean - 0.5*sigma/sqrt(k)\\n            adj = m - 0.5 * sigma / math.sqrt(k)\\n            # tiebreakers: higher k, then higher raw mean\\n            return (adj, k, m)\\n        return max(good, key=score)\\n\"}}"
+ }
+]

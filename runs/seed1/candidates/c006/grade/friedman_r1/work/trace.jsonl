@@ -1,0 +1,33 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917932, "summary": "public score parsed directly: 0.917932", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.916974, "summary": "public score parsed directly: 0.916974", "prompt_chars": 2927}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.888495, "summary": "public score parsed directly: 0.888495", "prompt_chars": 3160}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.908973, "summary": "public score parsed directly: 0.908973", "prompt_chars": 3387}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.890748, "summary": "public score parsed directly: 0.890748", "prompt_chars": 1986}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code failed because BayesianRidge was initialized with the argument 'n_iter', which is not supported in the current scikit-learn version (it should be 'max_iter').", "prompt_chars": 3843}
+{"id": "n006", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.907959, "summary": "public score parsed directly: 0.907959", "prompt_chars": 2534}
+{"id": "n007", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.88181, "summary": "public score parsed directly: 0.88181", "prompt_chars": 2763}
+{"id": "n008", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.912042, "summary": "public score parsed directly: 0.912042", "prompt_chars": 2991}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.890569, "summary": "public score parsed directly: 0.890569", "prompt_chars": 3220}
+{"id": "n010", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.863216, "summary": "public score parsed directly: 0.863216", "prompt_chars": 3449}
+{"id": "n011", "op": "debug", "parent": "n005", "is_bug": false, "metric": 0.912391, "summary": "public score parsed directly: 0.912391", "prompt_chars": 3091}
+{"id": "n012", "op": "draft", "parent": null, "is_bug": false, "metric": 0.914332, "summary": "public score parsed directly: 0.914332", "prompt_chars": 5533}
+{"id": "n013", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.892229, "summary": "public score parsed directly: 0.892229", "prompt_chars": 3928}
+{"id": "n014", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.92222, "summary": "public score parsed directly: 0.92222", "prompt_chars": 3930}
+{"id": "n015", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.920615, "summary": "public score parsed directly: 0.920615", "prompt_chars": 3931}
+{"id": "n016", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.913779, "summary": "public score parsed directly: 0.913779", "prompt_chars": 3939}
+{"id": "n017", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.921366, "summary": "public score parsed directly: 0.921366", "prompt_chars": 3938}
+{"id": "n018", "op": "draft", "parent": null, "is_bug": false, "metric": 0.916891, "summary": "public score parsed directly: 0.916891", "prompt_chars": 6079}
+{"id": "n019", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.921976, "summary": "public score parsed directly: 0.921976", "prompt_chars": 3847}
+{"id": "n020", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.919983, "summary": "public score parsed directly: 0.919983", "prompt_chars": 3848}
+{"id": "n021", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.9211, "summary": "public score parsed directly: 0.9211", "prompt_chars": 3847}
+{"id": "n022", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.920665, "summary": "public score parsed directly: 0.920665", "prompt_chars": 3847}
+{"id": "n023", "op": "improve", "parent": "n022", "is_bug": false, "metric": 0.917046, "summary": "public score parsed directly: 0.917046", "prompt_chars": 3847}
+{"id": "n024", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.919962, "summary": "public score parsed directly: 0.919962", "prompt_chars": 3848}
+{"id": "n025", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.904671, "summary": "public score parsed directly: 0.904671", "prompt_chars": 3850}
+{"id": "n026", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.920933, "summary": "public score parsed directly: 0.920933", "prompt_chars": 3850}
+{"id": "n027", "op": "improve", "parent": "n026", "is_bug": false, "metric": 0.924792, "summary": "public score parsed directly: 0.924792", "prompt_chars": 3846}
+{"id": "n028", "op": "improve", "parent": "n019", "is_bug": false, "metric": 0.910278, "summary": "public score parsed directly: 0.910278", "prompt_chars": 3852}
+{"id": "n029", "op": "improve", "parent": "n027", "is_bug": false, "metric": 0.928686, "summary": "public score parsed directly: 0.928686", "prompt_chars": 3852}
+{"id": "n030", "op": "improve", "parent": "n029", "is_bug": true, "metric": null, "summary": "The code fails with a ModuleNotFoundError because it attempts to import RidgeCV from the non-existent module 'sklearn.linear_rule_model' instead of 'sklearn.linear_model'.", "prompt_chars": 3852}
+{"id": "n031", "op": "debug", "parent": "n030", "is_bug": false, "metric": 0.932159, "summary": "public score parsed directly: 0.932159", "prompt_chars": 4345}
+{"id": "n032", "op": "improve", "parent": "n029", "is_bug": false, "metric": 0.921382, "summary": "public score parsed directly: 0.921382", "prompt_chars": 3944}

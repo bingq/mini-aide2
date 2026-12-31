@@ -1,0 +1,22 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.871563, "summary": "PUBLIC_SCORE=0.871563", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.890577, "summary": "PUBLIC_SCORE=0.890577", "prompt_chars": 1851}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.906628, "summary": "PUBLIC_SCORE=0.906628", "prompt_chars": 2105}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.916472, "summary": "PUBLIC_SCORE=0.916472", "prompt_chars": 3595}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.929412, "summary": "PUBLIC_SCORE=0.929412", "prompt_chars": 4444}
+{"id": "n005", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.907252, "summary": "PUBLIC_SCORE=0.907252", "prompt_chars": 4700}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.929519, "summary": "PUBLIC_SCORE=0.929519", "prompt_chars": 5208}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.916042, "summary": "PUBLIC_SCORE=0.916042", "prompt_chars": 5740}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.927977, "summary": "PUBLIC_SCORE=0.927977", "prompt_chars": 5996}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.926562, "summary": "PUBLIC_SCORE=0.926562", "prompt_chars": 6252}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.88946, "summary": "PUBLIC_SCORE=0.88946", "prompt_chars": 4151}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: t call last):   File \"/task/public_eval.py\", line 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n011/solution.py\", line 27, in fit_predict     base_model = BayesianRidge(                  ^^^^^^^^^^^^^^ TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 4404}
+{"id": "n012", "op": "draft", "parent": null, "is_bug": false, "metric": 0.872422, "summary": "PUBLIC_SCORE=0.872422", "prompt_chars": 4646}
+{"id": "n013", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.929149, "summary": "PUBLIC_SCORE=0.929149", "prompt_chars": 7257}
+{"id": "n014", "op": "debug", "parent": "n011", "is_bug": false, "metric": 0.671594, "summary": "PUBLIC_SCORE=0.671594", "prompt_chars": 3915}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.918052, "summary": "PUBLIC_SCORE=0.918052", "prompt_chars": 8176}
+{"id": "n016", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.923894, "summary": "PUBLIC_SCORE=0.923894", "prompt_chars": 7833}
+{"id": "n017", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.931831, "summary": "PUBLIC_SCORE=0.931831", "prompt_chars": 7835}
+{"id": "n018", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.925127, "summary": "PUBLIC_SCORE=0.925127", "prompt_chars": 8328}
+{"id": "n019", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.929557, "summary": "PUBLIC_SCORE=0.929557", "prompt_chars": 8330}
+{"id": "n020", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.930826, "summary": "PUBLIC_SCORE=0.930826", "prompt_chars": 8330}
+{"id": "n021", "op": "improve", "parent": "n017", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8330}

@@ -1,0 +1,19 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.939844, "summary": "public score parsed directly: 0.939844", "prompt_chars": 4669}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient $O(N^2)$ distance matrix precomputation or the $O(N^2)$ 2-opt optimization loop being too slow for the given time limit in the evaluation environment.", "prompt_chars": 4902}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.840595, "summary": "public score parsed directly: 0.840595", "prompt_chars": 5221}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.979664, "summary": "public score parsed directly: 0.979664", "prompt_chars": 2179}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.993341, "summary": "public score parsed directly: 0.993341", "prompt_chars": 2409}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 1.003915, "summary": "public score parsed directly: 1.003915", "prompt_chars": 2638}
+{"id": "n007", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.980096, "summary": "public score parsed directly: 0.980096", "prompt_chars": 2872}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.993841, "summary": "public score parsed directly: 0.993841", "prompt_chars": 3102}
+{"id": "n009", "op": "debug", "parent": "n002", "is_bug": false, "metric": 0.97937, "summary": "public score parsed directly: 0.97937", "prompt_chars": 5517}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 1.005661, "summary": "public score parsed directly: 1.005661", "prompt_chars": 8543}
+{"id": "n011", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.981073, "summary": "public score parsed directly: 0.981073", "prompt_chars": 3784}
+{"id": "n012", "op": "improve", "parent": "n010", "is_bug": false, "metric": 1.004123, "summary": "public score parsed directly: 1.004123", "prompt_chars": 4019}
+{"id": "n013", "op": "improve", "parent": "n010", "is_bug": true, "metric": null, "summary": "The solution uses Iterated Local Search with 2-opt and don't-look bits. The 60s timeout in the execution output likely indicates that the local search phase (two_opt) is too slow for the given time limit, preventing the time-check in the outer loop from being reached.", "prompt_chars": 4045}
+{"id": "n014", "op": "improve", "parent": "n012", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search with 2-opt and double-bridge kicks, but the execution timed out during the evaluation process.", "prompt_chars": 4139}
+{"id": "n015", "op": "debug", "parent": "n013", "is_bug": false, "metric": 0.993703, "summary": "public score parsed directly: 0.993703", "prompt_chars": 5536}
+{"id": "n016", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.991797, "summary": "public score parsed directly: 0.991797", "prompt_chars": 5926}
+{"id": "n017", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.986464, "summary": "public score parsed directly: 0.986464", "prompt_chars": 4138}
+{"id": "n018", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.952647, "summary": "public score parsed directly: 0.952647", "prompt_chars": 4138}

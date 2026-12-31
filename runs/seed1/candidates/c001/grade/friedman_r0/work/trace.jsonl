@@ -1,0 +1,24 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.855881, "summary": "public score parsed directly: 0.855881", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.908098, "summary": "public score parsed directly: 0.908098", "prompt_chars": 3090}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.924228, "summary": "public score parsed directly: 0.924228", "prompt_chars": 3878}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.898779, "summary": "public score parsed directly: 0.898779", "prompt_chars": 4584}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.928027, "summary": "public score parsed directly: 0.928027", "prompt_chars": 2300}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.91854, "summary": "public score parsed directly: 0.91854", "prompt_chars": 2609}
+{"id": "n006", "op": "draft", "parent": null, "is_bug": false, "metric": 0.928526, "summary": "public score parsed directly: 0.928526", "prompt_chars": 5672}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.922574, "summary": "public score parsed directly: 0.922574", "prompt_chars": 3224}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.924654, "summary": "public score parsed directly: 0.924654", "prompt_chars": 3533}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.925701, "summary": "public score parsed directly: 0.925701", "prompt_chars": 3842}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.925569, "summary": "public score parsed directly: 0.925569", "prompt_chars": 4151}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.862219, "summary": "public score parsed directly: 0.862219", "prompt_chars": 7879}
+{"id": "n012", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.917897, "summary": "public score parsed directly: 0.917897", "prompt_chars": 4767}
+{"id": "n013", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.927174, "summary": "public score parsed directly: 0.927174", "prompt_chars": 5076}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "The GaussianProcessRegressor with n_restarts_optimizer=10 and a complex kernel inside a 5-fold StackingRegressor is too computationally expensive for the 60-second time limit, causing a timeout.", "prompt_chars": 5385}
+{"id": "n015", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.91785, "summary": "public score parsed directly: 0.91785", "prompt_chars": 3116}
+{"id": "n016", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.923738, "summary": "public score parsed directly: 0.923738", "prompt_chars": 6146}
+{"id": "n017", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.912291, "summary": "public score parsed directly: 0.912291", "prompt_chars": 6455}
+{"id": "n018", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.922712, "summary": "public score parsed directly: 0.922712", "prompt_chars": 6764}
+{"id": "n019", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.899045, "summary": "public score parsed directly: 0.899045", "prompt_chars": 7073}
+{"id": "n020", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.928032, "summary": "public score parsed directly: 0.928032", "prompt_chars": 7382}
+{"id": "n021", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.919665, "summary": "public score parsed directly: 0.919665", "prompt_chars": 7691}
+{"id": "n022", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.905931, "summary": "public score parsed directly: 0.905931", "prompt_chars": 8000}
+{"id": "n023", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.919259, "summary": "public score parsed directly: 0.919259", "prompt_chars": 8309}

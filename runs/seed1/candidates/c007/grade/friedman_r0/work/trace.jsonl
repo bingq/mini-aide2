@@ -1,0 +1,26 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917932, "summary": "public score parsed directly: 0.917932", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.908824, "summary": "public score parsed directly: 0.908824", "prompt_chars": 2834}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.890553, "summary": "public score parsed directly: 0.890553", "prompt_chars": 3061}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.561198, "summary": "public score parsed directly: 0.561198", "prompt_chars": 3294}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.903258, "summary": "public score parsed directly: 0.903258", "prompt_chars": 2179}
+{"id": "n005", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.92226, "summary": "public score parsed directly: 0.92226", "prompt_chars": 2408}
+{"id": "n006", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.924507, "summary": "public score parsed directly: 0.924507", "prompt_chars": 2642}
+{"id": "n007", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.927256, "summary": "public score parsed directly: 0.927256", "prompt_chars": 3009}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.925787, "summary": "public score parsed directly: 0.925787", "prompt_chars": 3106}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.929585, "summary": "public score parsed directly: 0.929585", "prompt_chars": 3335}
+{"id": "n010", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.928806, "summary": "public score parsed directly: 0.928806", "prompt_chars": 3702}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.868171, "summary": "public score parsed directly: 0.868171", "prompt_chars": 6282}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.916844, "summary": "public score parsed directly: 0.916844", "prompt_chars": 4158}
+{"id": "n013", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.922321, "summary": "public score parsed directly: 0.922321", "prompt_chars": 4045}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.928246, "summary": "public score parsed directly: 0.928246", "prompt_chars": 6536}
+{"id": "n015", "op": "draft", "parent": null, "is_bug": false, "metric": 0.911374, "summary": "public score parsed directly: 0.911374", "prompt_chars": 6542}
+{"id": "n016", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.91845, "summary": "public score parsed directly: 0.91845", "prompt_chars": 4191}
+{"id": "n017", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.925887, "summary": "public score parsed directly: 0.925887", "prompt_chars": 4052}
+{"id": "n018", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.92376, "summary": "public score parsed directly: 0.92376", "prompt_chars": 4047}
+{"id": "n019", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.924709, "summary": "public score parsed directly: 0.924709", "prompt_chars": 4184}
+{"id": "n020", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.92347, "summary": "public score parsed directly: 0.92347", "prompt_chars": 4178}
+{"id": "n021", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.922266, "summary": "public score parsed directly: 0.922266", "prompt_chars": 4333}
+{"id": "n022", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.919214, "summary": "public score parsed directly: 0.919214", "prompt_chars": 4328}
+{"id": "n023", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.918007, "summary": "public score parsed directly: 0.918007", "prompt_chars": 4328}
+{"id": "n024", "op": "improve", "parent": "n010", "is_bug": true, "metric": null, "summary": "timeout", "prompt_chars": 4486}
+{"id": "n025", "op": "debug", "parent": "n024", "is_bug": false, "metric": 0.920134, "summary": "public score parsed directly: 0.920134", "prompt_chars": 3393}

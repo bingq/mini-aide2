@@ -1,0 +1,18 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.966337, "summary": "public score parsed directly: 0.966337", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.975739, "summary": "public score parsed directly: 0.975739", "prompt_chars": 4665}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.992987, "summary": "public score parsed directly: 0.992987", "prompt_chars": 5530}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.992131, "summary": "public score parsed directly: 0.992131", "prompt_chars": 7178}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search with 2-opt and double-bridge kicks, but it timed out during execution, likely due to the overhead of the 2-opt implementation or the distance matrix precomputation for larger N.", "prompt_chars": 2403}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.951307, "summary": "public score parsed directly: 0.951307", "prompt_chars": 7966}
+{"id": "n006", "op": "improve", "parent": "n002", "is_bug": false, "metric": 1.011382, "summary": "public score parsed directly: 1.011382", "prompt_chars": 3191}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.00153, "summary": "public score parsed directly: 1.00153", "prompt_chars": 3500}
+{"id": "n008", "op": "debug", "parent": "n004", "is_bug": false, "metric": 1.005722, "summary": "public score parsed directly: 1.005722", "prompt_chars": 6183}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.988094, "summary": "public score parsed directly: 0.988094", "prompt_chars": 4115}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.975508, "summary": "public score parsed directly: 0.975508", "prompt_chars": 4424}
+{"id": "n011", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.997308, "summary": "public score parsed directly: 0.997308", "prompt_chars": 4733}
+{"id": "n012", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.002704, "summary": "public score parsed directly: 1.002704", "prompt_chars": 5042}
+{"id": "n013", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search (ILS) with 2-opt and a double-bridge kick, but it timed out during the evaluation process, likely due to the overhead of the 2-opt implementation or the number of iterations.", "prompt_chars": 5351}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.988749, "summary": "public score parsed directly: 0.988749", "prompt_chars": 10686}
+{"id": "n015", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.016479, "summary": "public score parsed directly: 1.016479", "prompt_chars": 6138}
+{"id": "n016", "op": "improve", "parent": "n015", "is_bug": false, "metric": 1.011682, "summary": "public score parsed directly: 1.011682", "prompt_chars": 6447}
+{"id": "n017", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 6756}

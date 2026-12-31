@@ -1,0 +1,32 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.746667, "summary": "public score parsed directly: 0.746667", "prompt_chars": 1325}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.74, "summary": "public score parsed directly: 0.74", "prompt_chars": 3136}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 3365}
+{"id": "n003", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.77, "summary": "public score parsed directly: 0.77", "prompt_chars": 1783}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.786667, "summary": "public score parsed directly: 0.786667", "prompt_chars": 2014}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": true, "metric": null, "summary": "The code fails because `LogisticRegression` in the environment's version of scikit-learn likely does not support the `penalty` argument in the way it was called, or more likely, there is a version mismatch/typo in the environment. However, the traceback specifically points to a `TypeError` for an unexpected keyword argument 'penalty' in `LogisticRegression.__init__`.", "prompt_chars": 2249}
+{"id": "n006", "op": "debug", "parent": "n005", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 3997}
+{"id": "n007", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 2803}
+{"id": "n008", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 3038}
+{"id": "n009", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 3269}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 5960}
+{"id": "n011", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.753333, "summary": "public score parsed directly: 0.753333", "prompt_chars": 3727}
+{"id": "n012", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "The code failed because `LogisticRegression` was instantiated with an unexpected keyword argument `penalty` in a way that triggered a `TypeError` in the specific environment, and the execution crashed before producing a score.", "prompt_chars": 3952}
+{"id": "n013", "op": "debug", "parent": "n012", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 3657}
+{"id": "n014", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.746667, "summary": "public score parsed directly: 0.746667", "prompt_chars": 4073}
+{"id": "n015", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.763333, "summary": "public score parsed directly: 0.763333", "prompt_chars": 4077}
+{"id": "n016", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.77, "summary": "public score parsed directly: 0.77", "prompt_chars": 4077}
+{"id": "n017", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.763333, "summary": "public score parsed directly: 0.763333", "prompt_chars": 4077}
+{"id": "n018", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 3987}
+{"id": "n019", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.776667, "summary": "public score parsed directly: 0.776667", "prompt_chars": 3985}
+{"id": "n020", "op": "improve", "parent": "n004", "is_bug": true, "metric": null, "summary": "The code fails with a `TypeError` because `LogisticRegression` is instantiated with an unexpected keyword argument `penalty` in a way that might conflict with the scikit-learn version or its usage, although the traceback specifically points to the initialization. More importantly, the error indicates a failure in the execution environment.", "prompt_chars": 3989}
+{"id": "n021", "op": "debug", "parent": "n020", "is_bug": false, "metric": 0.723333, "summary": "public score parsed directly: 0.723333", "prompt_chars": 3955}
+{"id": "n022", "op": "improve", "parent": "n019", "is_bug": false, "metric": 0.766667, "summary": "public score parsed directly: 0.766667", "prompt_chars": 4072}
+{"id": "n023", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 4084}
+{"id": "n024", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 4086}
+{"id": "n025", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.713333, "summary": "public score parsed directly: 0.713333", "prompt_chars": 4000}
+{"id": "n026", "op": "improve", "parent": "n019", "is_bug": true, "metric": null, "summary": "The code fails with a TypeError because LogisticRegression is called with an unexpected keyword argument 'penalty', which caused the execution to crash before producing a score.", "prompt_chars": 3996}
+{"id": "n027", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.76, "summary": "public score parsed directly: 0.76", "prompt_chars": 4084}
+{"id": "n028", "op": "debug", "parent": "n026", "is_bug": false, "metric": 0.756667, "summary": "public score parsed directly: 0.756667", "prompt_chars": 3985}
+{"id": "n029", "op": "improve", "parent": "n019", "is_bug": true, "metric": null, "summary": "The code fails because `LogisticRegressionCV` in recent scikit-learn versions does not accept the `multi_class` argument in its `__init__` method. This caused a `TypeError` during the execution of the `fit_predict` function.", "prompt_chars": 4074}
+{"id": "n030", "op": "debug", "parent": "n029", "is_bug": true, "metric": null, "summary": "The code failed because `LogisticRegressionCV` was initialized with an unexpected `penalty` keyword argument in the specific scikit-learn version used. This caused a `TypeError` during the model initialization.", "prompt_chars": 3874}
+{"id": "n031", "op": "debug", "parent": "n030", "is_bug": false, "metric": 0.713333, "summary": "public score parsed directly: 0.713333", "prompt_chars": 3791}

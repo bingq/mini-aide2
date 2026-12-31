@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+work/*
+!work/tasks/
+work/tasks/**/__pycache__/
+runs/**/work/nodes/
+.ruff_cache/
+.pytest_cache/

@@ -1,0 +1,6 @@
+{"t": 1798641405.3291738, "op": "llm", "purpose": "draft", "prompt_chars": 1288, "usage": {"prompt_tokens": 335, "completion_tokens": 453, "total_tokens": 1564, "reasoning_tokens": 776}, "cost": 0.0038545, "seconds": 10.13}
+{"t": 1798641406.463796, "op": "exec", "seconds": 1.1333649158477783}
+{"t": 1798641408.1382215, "op": "llm", "purpose": "review", "prompt_chars": 2347, "usage": {"prompt_tokens": 614, "completion_tokens": 59, "total_tokens": 673}, "cost": 0.000484, "seconds": 1.67}
+{"t": 1798641416.723519, "op": "llm", "purpose": "draft", "prompt_chars": 3287, "usage": {"prompt_tokens": 837, "completion_tokens": 611, "total_tokens": 1964, "reasoning_tokens": 516}, "cost": 0.0037995, "seconds": 8.58}
+{"t": 1798641418.1074905, "op": "exec", "seconds": 1.3828577995300293}
+{"t": 1798641614.968809, "op": "llm_error", "error": "model call failed: HTTP 429: {\"error_code\":\"REQUEST_LIMIT_EXCEEDED\",\"message\":\"REQUEST_LIMIT_EXCEEDED: Exceeded workspace output tokens per minute rate limit for databricks-gemini-3-flash. Work with your Databricks account team to request a higher rate limit.\"}"}

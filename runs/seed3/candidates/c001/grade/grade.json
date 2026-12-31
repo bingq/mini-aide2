@@ -1,0 +1,87 @@
+{
+ "g": 1.1732135463559203,
+ "per_task": {
+  "friedman": 1.068507536488306,
+  "tsp": 1.314769466215819,
+  "oracleqa": 1.1363636363636362
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.071315819319377,
+   "private_raw": 0.931175365093714,
+   "final_public": 0.929555,
+   "best_public": 0.929555,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 1,
+   "spent": 0.200781,
+   "wall_seconds": 2984.7,
+   "llm_calls": 44
+  },
+  "friedman_r1": {
+   "private_norm": 1.0656992536572354,
+   "private_raw": 0.9300914306000513,
+   "final_public": 0.924165,
+   "best_public": 0.924165,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 0,
+   "spent": 0.211632,
+   "wall_seconds": 3425.0,
+   "llm_calls": 39
+  },
+  "tsp_r0": {
+   "private_norm": 1.305050674869647,
+   "private_raw": 1.0056518238978898,
+   "final_public": 1.015113,
+   "best_public": 1.015113,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 2,
+   "spent": 0.200627,
+   "wall_seconds": 2992.5,
+   "llm_calls": 38
+  },
+  "tsp_r1": {
+   "private_norm": 1.3244882575619905,
+   "private_raw": 1.008711509871611,
+   "final_public": 1.011818,
+   "best_public": 1.011818,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 1,
+   "spent": 0.201012,
+   "wall_seconds": 2831.2,
+   "llm_calls": 39
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.0757575757575755,
+   "private_raw": 0.72,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 1,
+   "spent": 0.206306,
+   "wall_seconds": 2903.6,
+   "llm_calls": 47
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.196969696969697,
+   "private_raw": 0.7466666666666667,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 0,
+   "spent": 0.207176,
+   "wall_seconds": 3079.3,
+   "llm_calls": 45
+  }
+ },
+ "cost": 1.227534,
+ "llm_cost": null,
+ "wall_seconds": 3425.0,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 5413.527777777777
+}

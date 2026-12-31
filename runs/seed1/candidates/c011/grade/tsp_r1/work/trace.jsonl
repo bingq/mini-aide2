@@ -1,0 +1,16 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.966337, "summary": "public score parsed directly: 0.966337", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.97867, "summary": "public score parsed directly: 0.97867", "prompt_chars": 4213}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.364834, "summary": "public score parsed directly: 0.364834", "prompt_chars": 5329}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.946844, "summary": "public score parsed directly: 0.946844", "prompt_chars": 1866}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.98347, "summary": "public score parsed directly: 0.98347", "prompt_chars": 2102}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.998993, "summary": "public score parsed directly: 0.998993", "prompt_chars": 5915}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.940955, "summary": "public score parsed directly: 0.940955", "prompt_chars": 2568}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "The `two_opt` function contains a logic error in its wrap-around handling and loop range, which likely caused the 60s timeout. Specifically, the complex indexing and segment reversal for the wrap-around case are prone to errors and redundant calculations, and the `dlb` (Don't Look Bits) implementation was inefficient.", "prompt_chars": 2798}
+{"id": "n008", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.974609, "summary": "public score parsed directly: 0.974609", "prompt_chars": 3118}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": false, "metric": 0.988915, "summary": "public score parsed directly: 0.988915", "prompt_chars": 8699}
+{"id": "n010", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.972506, "summary": "public score parsed directly: 0.972506", "prompt_chars": 3586}
+{"id": "n011", "op": "improve", "parent": "n009", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search (ILS) with 2-opt and double-bridge kicks, but it timed out during execution, likely due to the overhead of the 2-opt implementation or the distance matrix precomputation for larger $n$.", "prompt_chars": 3822}
+{"id": "n012", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.988789, "summary": "public score parsed directly: 0.988789", "prompt_chars": 5257}
+{"id": "n013", "op": "debug", "parent": "n011", "is_bug": false, "metric": 1.001048, "summary": "public score parsed directly: 1.001048", "prompt_chars": 6265}
+{"id": "n014", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient implementation of the 2-opt local search and distance matrix precomputation for larger $n$ within the provided time limit.", "prompt_chars": 4173}
+{"id": "n015", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.979959, "summary": "public score parsed directly: 0.979959", "prompt_chars": 4951}

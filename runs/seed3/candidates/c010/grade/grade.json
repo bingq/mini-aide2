@@ -1,0 +1,87 @@
+{
+ "g": 1.2058615829559896,
+ "per_task": {
+  "friedman": 1.0504921676023788,
+  "tsp": 1.3095168236898327,
+  "oracleqa": 1.2575757575757573
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0499487641582985,
+   "private_raw": 0.9270517618973336,
+   "final_public": 0.928737,
+   "best_public": 0.928737,
+   "crashed": false,
+   "nodes": 22,
+   "buggy_nodes": 1,
+   "spent": 0.207611,
+   "wall_seconds": 2339.2,
+   "llm_calls": 45
+  },
+  "friedman_r1": {
+   "private_norm": 1.051035571046459,
+   "private_raw": 0.9272615034983208,
+   "final_public": 0.922317,
+   "best_public": 0.922372,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.206767,
+   "wall_seconds": 2348.3,
+   "llm_calls": 43
+  },
+  "tsp_r0": {
+   "private_norm": 1.3353957026799785,
+   "private_raw": 1.0104284598321527,
+   "final_public": 1.0114046666666667,
+   "best_public": 1.011992,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 0,
+   "spent": 0.206755,
+   "wall_seconds": 2350.5,
+   "llm_calls": 31
+  },
+  "tsp_r1": {
+   "private_norm": 1.2836379446996866,
+   "private_raw": 1.0022812283255342,
+   "final_public": 1.005406,
+   "best_public": 1.007871,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.212239,
+   "wall_seconds": 2193.5,
+   "llm_calls": 33
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.0454545454545454,
+   "private_raw": 0.7133333333333334,
+   "final_public": 0.8000000000000002,
+   "best_public": 0.8,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.201087,
+   "wall_seconds": 2119.2,
+   "llm_calls": 41
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.4696969696969693,
+   "private_raw": 0.8066666666666666,
+   "final_public": 0.866667,
+   "best_public": 0.866667,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.203218,
+   "wall_seconds": 2197.4,
+   "llm_calls": 43
+  }
+ },
+ "cost": 1.237677,
+ "llm_cost": null,
+ "wall_seconds": 2350.5,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11962.881355932202
+}

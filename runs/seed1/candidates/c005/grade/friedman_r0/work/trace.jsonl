@@ -1,0 +1,31 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.912449, "summary": "public score parsed directly: 0.912449", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.895197, "summary": "public score parsed directly: 0.895197", "prompt_chars": 2978}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.909123, "summary": "public score parsed directly: 0.909123", "prompt_chars": 3205}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.920886, "summary": "public score parsed directly: 0.920886", "prompt_chars": 3438}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.917454, "summary": "public score parsed directly: 0.917454", "prompt_chars": 2286}
+{"id": "n005", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.910916, "summary": "public score parsed directly: 0.910916", "prompt_chars": 2679}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.919289, "summary": "public score parsed directly: 0.919289", "prompt_chars": 2750}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.914953, "summary": "public score parsed directly: 0.914953", "prompt_chars": 2979}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.922021, "summary": "public score parsed directly: 0.922021", "prompt_chars": 3378}
+{"id": "n009", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.923362, "summary": "public score parsed directly: 0.923362", "prompt_chars": 3607}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.897869, "summary": "public score parsed directly: 0.897869", "prompt_chars": 6268}
+{"id": "n011", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.915726, "summary": "public score parsed directly: 0.915726", "prompt_chars": 4253}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.917697, "summary": "public score parsed directly: 0.917697", "prompt_chars": 4128}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.926221, "summary": "public score parsed directly: 0.926221", "prompt_chars": 6749}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.921964, "summary": "public score parsed directly: 0.921964", "prompt_chars": 6797}
+{"id": "n015", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.906216, "summary": "public score parsed directly: 0.906216", "prompt_chars": 4165}
+{"id": "n016", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.916318, "summary": "public score parsed directly: 0.916318", "prompt_chars": 4167}
+{"id": "n017", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.918873, "summary": "public score parsed directly: 0.918873", "prompt_chars": 4325}
+{"id": "n018", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.905586, "summary": "public score parsed directly: 0.905586", "prompt_chars": 4325}
+{"id": "n019", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.921188, "summary": "public score parsed directly: 0.921188", "prompt_chars": 4509}
+{"id": "n020", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code failed because `SplineTransformer` does not accept the `interaction_only` argument, which is a parameter of `PolynomialFeatures` but not `SplineTransformer`.", "prompt_chars": 6793}
+{"id": "n021", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.920594, "summary": "public score parsed directly: 0.920594", "prompt_chars": 4593}
+{"id": "n022", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.915062, "summary": "public score parsed directly: 0.915062", "prompt_chars": 4778}
+{"id": "n023", "op": "debug", "parent": "n020", "is_bug": false, "metric": 0.911475, "summary": "public score parsed directly: 0.911475", "prompt_chars": 4312}
+{"id": "n024", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.892451, "summary": "public score parsed directly: 0.892451", "prompt_chars": 4968}
+{"id": "n025", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.92, "summary": "public score parsed directly: 0.92", "prompt_chars": 4234}
+{"id": "n026", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code fails because `BayesianRidge` uses `max_iter` instead of `n_iter` in its constructor, leading to a `TypeError`.", "prompt_chars": 6864}
+{"id": "n027", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.877744, "summary": "public score parsed directly: 0.877744", "prompt_chars": 4462}
+{"id": "n028", "op": "debug", "parent": "n026", "is_bug": false, "metric": 0.866267, "summary": "public score parsed directly: 0.866267", "prompt_chars": 4066}
+{"id": "n029", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.886248, "summary": "public score parsed directly: 0.886248", "prompt_chars": 5220}
+{"id": "n030", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.921177, "summary": "public score parsed directly: 0.921177", "prompt_chars": 5410}

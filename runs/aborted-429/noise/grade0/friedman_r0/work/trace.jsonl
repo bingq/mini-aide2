@@ -1,0 +1,1 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.835391, "summary": "The solution uses a VotingRegressor ensemble of ExtraTrees and RidgeCV, achieving a solid R^2 score of 0.835 on the public validation set.", "prompt_chars": 1288}

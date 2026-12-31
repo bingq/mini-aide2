@@ -1,0 +1,27 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.583333, "summary": "PUBLIC_SCORE=0.583333", "prompt_chars": 2191}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.716667, "summary": "PUBLIC_SCORE=0.716667", "prompt_chars": 2434}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: back (most recent call last):   File \"/task/public_eval.py\", line 18, in <module>     ans = load_solution(sys.argv[1]).answer_all(qs, o)           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n002/solution.py\", line 21, in answer_all     distractors = {q[\"id\"]: None}                    ^ UnboundLocalError: cannot access local variable 'q' where it is not associated with a value", "prompt_chars": 2688}
+{"id": "n003", "op": "debug", "parent": "n002", "is_bug": false, "metric": 0.75, "summary": "PUBLIC_SCORE=0.75", "prompt_chars": 4789}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.616667, "summary": "PUBLIC_SCORE=0.616667", "prompt_chars": 6704}
+{"id": "n005", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.65, "summary": "PUBLIC_SCORE=0.65", "prompt_chars": 6960}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.616667, "summary": "PUBLIC_SCORE=0.616667", "prompt_chars": 7212}
+{"id": "n007", "op": "draft", "parent": null, "is_bug": false, "metric": 0.683333, "summary": "PUBLIC_SCORE=0.683333", "prompt_chars": 3944}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": false, "metric": 0.683333, "summary": "PUBLIC_SCORE=0.683333", "prompt_chars": 4198}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": false, "metric": 0.666667, "summary": "PUBLIC_SCORE=0.666667", "prompt_chars": 4452}
+{"id": "n010", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.633333, "summary": "PUBLIC_SCORE=0.633333", "prompt_chars": 8230}
+{"id": "n011", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.633333, "summary": "PUBLIC_SCORE=0.633333", "prompt_chars": 8486}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.716667, "summary": "PUBLIC_SCORE=0.716667", "prompt_chars": 8563}
+{"id": "n013", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.8, "summary": "PUBLIC_SCORE=0.8", "prompt_chars": 8998}
+{"id": "n014", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.8, "summary": "PUBLIC_SCORE=0.8", "prompt_chars": 10248}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.766667, "summary": "PUBLIC_SCORE=0.766667", "prompt_chars": 10499}
+{"id": "n016", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.65, "summary": "PUBLIC_SCORE=0.65", "prompt_chars": 10565}
+{"id": "n017", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.8, "summary": "PUBLIC_SCORE=0.8", "prompt_chars": 10563}
+{"id": "n018", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.783333, "summary": "PUBLIC_SCORE=0.783333", "prompt_chars": 10560}
+{"id": "n019", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.566667, "summary": "PUBLIC_SCORE=0.566667", "prompt_chars": 10566}
+{"id": "n020", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.666667, "summary": "PUBLIC_SCORE=0.666667", "prompt_chars": 10566}
+{"id": "n021", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.45, "summary": "PUBLIC_SCORE=0.45", "prompt_chars": 10570}
+{"id": "n022", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.566667, "summary": "PUBLIC_SCORE=0.566667", "prompt_chars": 10909}
+{"id": "n023", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.6, "summary": "PUBLIC_SCORE=0.6", "prompt_chars": 10568}
+{"id": "n024", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.65, "summary": "PUBLIC_SCORE=0.65", "prompt_chars": 11005}
+{"id": "n025", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.716667, "summary": "PUBLIC_SCORE=0.716667", "prompt_chars": 10563}
+{"id": "n026", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.566667, "summary": "PUBLIC_SCORE=0.566667", "prompt_chars": 10049}

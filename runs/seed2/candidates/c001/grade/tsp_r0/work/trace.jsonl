@@ -1,0 +1,22 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.974053, "summary": "ran, PUBLIC_SCORE=0.974053", "prompt_chars": 1693}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.988863, "summary": "ran, PUBLIC_SCORE=0.988863", "prompt_chars": 1753}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.623446, "summary": "ran, PUBLIC_SCORE=0.623446", "prompt_chars": 1824}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.988805, "summary": "ran, PUBLIC_SCORE=0.988805", "prompt_chars": 4071}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.974419, "summary": "ran, PUBLIC_SCORE=0.974419", "prompt_chars": 4509}
+{"id": "n005", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.983463, "summary": "ran, PUBLIC_SCORE=0.983463", "prompt_chars": 4217}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.013257, "summary": "ran, PUBLIC_SCORE=1.01326", "prompt_chars": 4813}
+{"id": "n007", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.445916, "summary": "ran, PUBLIC_SCORE=0.445916", "prompt_chars": 4362}
+{"id": "n008", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.986531, "summary": "ran, PUBLIC_SCORE=0.986531", "prompt_chars": 4958}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.936193, "summary": "ran, PUBLIC_SCORE=0.936193", "prompt_chars": 5715}
+{"id": "n010", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.971286, "summary": "ran, PUBLIC_SCORE=0.971286", "prompt_chars": 4581}
+{"id": "n011", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.995241, "summary": "ran, PUBLIC_SCORE=0.995241", "prompt_chars": 4654}
+{"id": "n012", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.319782, "summary": "ran, PUBLIC_SCORE=0.319782", "prompt_chars": 5934}
+{"id": "n013", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.817938, "summary": "ran, PUBLIC_SCORE=0.817938", "prompt_chars": 5481}
+{"id": "n014", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.008249, "summary": "ran, PUBLIC_SCORE=1.00825", "prompt_chars": 6042}
+{"id": "n015", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.990043, "summary": "ran, PUBLIC_SCORE=0.990043", "prompt_chars": 5517}
+{"id": "n016", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.008621, "summary": "ran, PUBLIC_SCORE=1.00862", "prompt_chars": 6045}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.99989, "summary": "ran, PUBLIC_SCORE=0.99989", "prompt_chars": 6629}
+{"id": "n018", "op": "improve", "parent": "n016", "is_bug": false, "metric": 1.008658, "summary": "ran, PUBLIC_SCORE=1.00866", "prompt_chars": 6628}
+{"id": "n019", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.127063, "summary": "ran, PUBLIC_SCORE=0.127063", "prompt_chars": 6042}
+{"id": "n020", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "The 2-opt implementation is incomplete and the execution timed out during the evaluation process.", "prompt_chars": 6042}
+{"id": "n021", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.0, "summary": "ran, PUBLIC_SCORE=0", "prompt_chars": 6103}

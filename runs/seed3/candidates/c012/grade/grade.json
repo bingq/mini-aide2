@@ -1,0 +1,87 @@
+{
+ "g": 1.2007051431363156,
+ "per_task": {
+  "friedman": 1.0449462183187919,
+  "tsp": 1.3601995141204584,
+  "oracleqa": 1.1969696969696968
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0230666988756727,
+   "private_raw": 0.9218638232932969,
+   "final_public": 0.92735,
+   "best_public": 0.92735,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 1,
+   "spent": 0.200264,
+   "wall_seconds": 1426.9,
+   "llm_calls": 30
+  },
+  "friedman_r1": {
+   "private_norm": 1.0668257377619108,
+   "private_raw": 0.9303088294610404,
+   "final_public": 0.933918,
+   "best_public": 0.933918,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 1,
+   "spent": 0.212127,
+   "wall_seconds": 2294.8,
+   "llm_calls": 35
+  },
+  "tsp_r0": {
+   "private_norm": 1.3557339282921297,
+   "private_raw": 1.013629916753048,
+   "final_public": 1.0143434999999998,
+   "best_public": 1.015127,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 0,
+   "spent": 0.205873,
+   "wall_seconds": 1636.3,
+   "llm_calls": 35
+  },
+  "tsp_r1": {
+   "private_norm": 1.3646650999487873,
+   "private_raw": 1.0150357798729275,
+   "final_public": 1.0157065,
+   "best_public": 1.016755,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.210358,
+   "wall_seconds": 1555.3,
+   "llm_calls": 33
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.0757575757575755,
+   "private_raw": 0.72,
+   "final_public": 0.733333,
+   "best_public": 0.733333,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.20871,
+   "wall_seconds": 533.5,
+   "llm_calls": 43
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.318181818181818,
+   "private_raw": 0.7733333333333333,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.203122,
+   "wall_seconds": 1482.9,
+   "llm_calls": 41
+  }
+ },
+ "cost": 1.240454,
+ "llm_cost": null,
+ "wall_seconds": 2294.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11755.930875576038
+}

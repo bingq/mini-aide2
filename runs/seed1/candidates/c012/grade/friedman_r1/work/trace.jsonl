@@ -1,0 +1,26 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.892238, "summary": "public score parsed directly: 0.892238", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.908929, "summary": "public score parsed directly: 0.908929", "prompt_chars": 3174}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917978, "summary": "public score parsed directly: 0.917978", "prompt_chars": 3845}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.922579, "summary": "public score parsed directly: 0.922579", "prompt_chars": 1922}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.921421, "summary": "public score parsed directly: 0.921421", "prompt_chars": 2170}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.918591, "summary": "public score parsed directly: 0.918591", "prompt_chars": 5022}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.928422, "summary": "public score parsed directly: 0.928422", "prompt_chars": 2664}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.899739, "summary": "public score parsed directly: 0.899739", "prompt_chars": 2912}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "The code fails because `StackingRegressor` does not support `RepeatedKFold` as its `cv` strategy, as `cross_val_predict` requires a simple partition of the data. Replacing `RepeatedKFold` with a standard `KFold` or an integer would resolve the `ValueError`.", "prompt_chars": 3160}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.921969, "summary": "public score parsed directly: 0.921969", "prompt_chars": 3481}
+{"id": "n010", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.920739, "summary": "public score parsed directly: 0.920739", "prompt_chars": 3729}
+{"id": "n011", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.920305, "summary": "public score parsed directly: 0.920305", "prompt_chars": 3977}
+{"id": "n012", "op": "debug", "parent": "n008", "is_bug": false, "metric": 0.92278, "summary": "public score parsed directly: 0.92278", "prompt_chars": 5531}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.926657, "summary": "public score parsed directly: 0.926657", "prompt_chars": 6803}
+{"id": "n014", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.921654, "summary": "public score parsed directly: 0.921654", "prompt_chars": 4253}
+{"id": "n015", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.920755, "summary": "public score parsed directly: 0.920755", "prompt_chars": 4255}
+{"id": "n016", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.923853, "summary": "public score parsed directly: 0.923853", "prompt_chars": 4255}
+{"id": "n017", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.916586, "summary": "public score parsed directly: 0.916586", "prompt_chars": 4255}
+{"id": "n018", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.908319, "summary": "public score parsed directly: 0.908319", "prompt_chars": 4257}
+{"id": "n019", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.917667, "summary": "public score parsed directly: 0.917667", "prompt_chars": 4257}
+{"id": "n020", "op": "draft", "parent": null, "is_bug": false, "metric": 0.918991, "summary": "public score parsed directly: 0.918991", "prompt_chars": 6807}
+{"id": "n021", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.917119, "summary": "public score parsed directly: 0.917119", "prompt_chars": 4182}
+{"id": "n022", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.928758, "summary": "public score parsed directly: 0.928758", "prompt_chars": 4183}
+{"id": "n023", "op": "improve", "parent": "n022", "is_bug": false, "metric": 0.925377, "summary": "public score parsed directly: 0.925377", "prompt_chars": 4183}
+{"id": "n024", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.923397, "summary": "public score parsed directly: 0.923397", "prompt_chars": 4164}
+{"id": "n025", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.922085, "summary": "public score parsed directly: 0.922085", "prompt_chars": 4148}

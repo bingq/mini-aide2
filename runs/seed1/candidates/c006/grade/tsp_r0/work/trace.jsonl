@@ -1,0 +1,21 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.979508, "summary": "public score parsed directly: 0.979508", "prompt_chars": 4236}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.845973, "summary": "public score parsed directly: 0.845973", "prompt_chars": 5501}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.378879, "summary": "public score parsed directly: 0.378879", "prompt_chars": 5734}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": true, "metric": null, "summary": "The execution timed out, likely due to the inefficient 2-opt implementation and distance matrix precomputation for larger $n$, or an issue in the public evaluator environment.", "prompt_chars": 2088}
+{"id": "n005", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.991179, "summary": "public score parsed directly: 0.991179", "prompt_chars": 2409}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.979223, "summary": "public score parsed directly: 0.979223", "prompt_chars": 2638}
+{"id": "n007", "op": "debug", "parent": "n004", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient O(n) index lookup within the 2-opt neighbor search and the tour rotation logic. It implements an Iterated Local Search (ILS) with 2-opt and double-bridge moves, but the neighbor search implementation is too slow for the given time limit.", "prompt_chars": 4845}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.996054, "summary": "public score parsed directly: 0.996054", "prompt_chars": 3192}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.997746, "summary": "public score parsed directly: 0.997746", "prompt_chars": 3421}
+{"id": "n010", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.957305, "summary": "public score parsed directly: 0.957305", "prompt_chars": 3650}
+{"id": "n011", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.983096, "summary": "public score parsed directly: 0.983096", "prompt_chars": 3885}
+{"id": "n012", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.983829, "summary": "public score parsed directly: 0.983829", "prompt_chars": 5246}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 1.009585, "summary": "public score parsed directly: 1.009585", "prompt_chars": 8960}
+{"id": "n014", "op": "draft", "parent": null, "is_bug": false, "metric": 0.989455, "summary": "public score parsed directly: 0.989455", "prompt_chars": 9292}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.976976, "summary": "public score parsed directly: 0.976976", "prompt_chars": 4144}
+{"id": "n016", "op": "improve", "parent": "n008", "is_bug": false, "metric": 1.005419, "summary": "public score parsed directly: 1.005419", "prompt_chars": 4146}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": false, "metric": 1.012566, "summary": "public score parsed directly: 1.012566", "prompt_chars": 4054}
+{"id": "n018", "op": "improve", "parent": "n017", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 4054}
+{"id": "n019", "op": "improve", "parent": "n008", "is_bug": false, "metric": 1.013653, "summary": "public score parsed directly: 1.013653", "prompt_chars": 4049}
+{"id": "n020", "op": "improve", "parent": "n017", "is_bug": false, "metric": 1.013684, "summary": "public score parsed directly: 1.013684", "prompt_chars": 3959}

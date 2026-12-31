@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 7682,
+   "total_tokens": 7707,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.039035,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c003\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 8607,
+   "total_tokens": 8640,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04386,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 11117,
+   "total_tokens": 11152,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05646,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 13094,
+   "total_tokens": 13127,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.066295,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 14865,
+   "total_tokens": 14889,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.074925,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 15384,
+   "total_tokens": 15418,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.07777,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 19071,
+   "total_tokens": 19096,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.09598,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c006\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 19989,
+   "total_tokens": 20014,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.10057,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c004\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 20907,
+   "total_tokens": 20941,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.105385,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c004\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 25175,
+   "total_tokens": 25210,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.12675,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 27014,
+   "total_tokens": 27051,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.135995,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 5983,
+   "prompt_tokens": 27069,
+   "total_tokens": 33052,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.28492,
+  "reply": "{\"action\": \"propose\",\n \"description\": \"Build on c003. Key observations: (1) The improve branch is often bottlenecked by a noisy public metric band (friedman ~0.92, oracleqa 0.65-0.78); c003 reaches strong private scores (1.28 g) but produces many near-redundant siblings around one parent. (2) The reviewer costs a model call that is essentially never used because exit_code==0 and PUBLIC_SCORE is almost always present; when PUBLIC_SCORE is missing, a syntax-level check (traceback keywords) is enough, saving budget for more candidates. (3) Draft prompts carry full task_md + starter + history + best code (up to ~8k chars); best code often repeats. (4) oracleqa traces show that once the improve tree converges, the parent softmax keeps sampling the same best node and produces noisy children; forcing a DIVERSE improve (different child branch than the most-sampled sibling line) uncovers the n014 or n023 jumps. Changes: (a) Skip the reviewer when PUBLIC_SCORE is absent but the output looks clean (treat as bug w/o a model call); keep the reviewer only when we actually can't tell (nonzero exit without obvious traceback). (b) Add light sibling diversity: when picking an improve parent, if the top parent already has >=4 children, slightly down-weight it so secondary branches get explored. (c) Add a per-parent sibling summary to the improve prompt so the model is told what children of this parent already exist and their metrics, reducing duplicate ideas. (d) Keep the end-of-run reduce_noise and the shrink-based selection from c003. (e) Fix an occasional selection pathology: when a top node has only one run but there's a 2+run node within 0.3% of its mean, prefer the more-confirmed one (deterministic tie-break).\",\n \"files\": {\n  \"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions: draft / debug / improve.\\n\\nBuild on c003:\\n- Skip reviewer LLM call when a direct PUBLIC_SCORE is present (already done), and also when\\n  the output is empty/clearly a traceback; this saves budget vs c003 on buggy nodes.\\n- Add per-parent sibling summaries to improve prompts.\\n- Slight down-weight of over-explored parents in softmax, so secondary branches get tried.\\n- Tighter near-tie tie-break at final selection (prefer more-confirmed node within 0.3%).\\n\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nimport re\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 4\\nDEBUG_PROB = 0.35\\nMAX_DEBUG_DEPTH = 2\\nRERUN_TOP_K = 3\\nHISTORY_WINDOW = 12\\nPARENT_TOPK = 4\\nPARENT_TEMP = 0.03\\nINLINE_RERUN_PROB = 0.3\\nSIBLING_PENALTY = 0.004  # per extra child beyond 3; applied in softmax scoring\\nTIE_TOL = 0.003          # relative near-tie tolerance in select_final\\nSCORE_RE = re.compile(r\\\"PUBLIC_SCORE:\\\\s*([-+]?\\\\d*\\\\.?\\\\d+(?:[eE][-+]?\\\\d+)?)\\\")\\nTRACEBACK_RE = re.compile(r\\\"(Traceback \\\\(most recent call last\\\\)|SyntaxError|NameError|\\\"\\n                          r\\\"TypeError|ValueError|ImportError|AttributeError|IndexError|\\\"\\n                          r\\\"KeyError|RuntimeError|ZeroDivisionError|MemoryError|\\\"\\n                          r\\\"FileNotFoundError|AssertionError)\\\")\\n\\n\\ndef parse_score(output: str):\\n    matches = SCORE_RE.findall(output)\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self.reruns: dict[str, list[float]] = {}\\n\\n    # --- compact history ---\\n    def history(self, include_best_code: bool = True) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        shown = self.nodes[-HISTORY_WINDOW:]\\n        if len(shown) < len(self.nodes):\\n            prefix = f\\\"({len(self.nodes) - len(shown)} earlier attempts omitted)\\\\n\\\"\\n        else:\\n            prefix = \\\"\\\"\\n        lines = []\\n        for n in shown:\\n            if n[\\\"is_bug\\\"]:\\n                tag = \\\"BUG\\\"\\n            elif isinstance(n[\\\"metric\\\"], (int, float)):\\n                tag = f\\\"metric={self.mean_metric(n):.4f}\\\"\\n                extra = len(self.reruns.get(n[\\\"id\\\"], []))\\n                if extra:\\n                    tag += f\\\" (n={1+extra})\\\"\\n            else:\\n                tag = \\\"metric=?\\\"\\n            plan = (n[\\\"plan\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            summ = (n[\\\"summary\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            lines.append(f\\\"- {n['id']} ({n['op']}): {tag}. plan: {plan} | review: {summ}\\\")\\n        hist = prefix + \\\"\\\\n\\\".join(lines)\\n        if include_best_code:\\n            best = self.best_node()\\n            if best is not None:\\n                hist += (f\\\"\\\\n\\\\nBest so far ({best['id']}, metric={self.mean_metric(best):.4f}):\\\\n\\\"\\n                         f\\\"```python\\\\n{best['code']}\\\\n```\\\")\\n        return hist\\n\\n    def siblings_summary(self, parent) -> str:\\n        if parent is None or not parent.get(\\\"children\\\"):\\n            return \\\"(no siblings yet)\\\"\\n        lines = []\\n        for cid in parent[\\\"children\\\"][-8:]:\\n            c = self._by_id(cid)\\n            if c is None:\\n                continue\\n            if c[\\\"is_bug\\\"]:\\n                tag = \\\"BUG\\\"\\n            elif isinstance(c[\\\"metric\\\"], (int, float)):\\n                tag = f\\\"metric={self.mean_metric(c):.4f}\\\"\\n            else:\\n                tag = \\\"metric=?\\\"\\n            plan = (c[\\\"plan\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:120]\\n            lines.append(f\\\"- child {c['id']}: {tag}. plan: {plan}\\\")\\n        return \\\"\\\\n\\\".join(lines) if lines else \\\"(no siblings yet)\\\"\\n\\n    def _by_id(self, nid):\\n        for n in self.nodes:\\n            if n[\\\"id\\\"] == nid:\\n                return n\\n        return None\\n\\n    def good_nodes(self):\\n        return [n for n in self.nodes if not n[\\\"is_bug\\\"]\\n                and isinstance(n[\\\"metric\\\"], (int, float)) and n[\\\"code\\\"]]\\n\\n    def best_node(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        return max(good, key=lambda n: self.mean_metric(n))\\n\\n    def mean_metric(self, n: dict) -> float:\\n        vals = [n[\\\"metric\\\"]] + self.reruns.get(n[\\\"id\\\"], [])\\n        vals = [v for v in vals if isinstance(v, (int, float))]\\n        return sum(vals) / len(vals) if vals else float(\\\"-inf\\\")\\n\\n    def num_runs(self, n: dict) -> int:\\n        return 1 + len(self.reruns.get(n[\\\"id\\\"], []))\\n\\n    # --- parent selection via softmax over top-K, with mild sibling penalty ---\\n    def pick_parent(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:PARENT_TOPK]\\n        scores = []\\n        for n in top:\\n            m = self.mean_metric(n)\\n            # down-weight parents that already have many children, to diversify.\\n            penalty = SIBLING_PENALTY * max(0, len(n.get(\\\"children\\\", [])) - 3)\\n            scores.append(m - penalty)\\n        best_s = max(scores)\\n        weights = [math.exp((s - best_s) / max(PARENT_TEMP, 1e-6)) for s in scores]\\n        total = sum(weights)\\n        if total <= 0:\\n            return top[0]\\n        r = random.random() * total\\n        acc = 0.0\\n        for n, w in zip(top, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return top[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = self.good_nodes()\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        if random.random() < 0.15 and len(drafts) < NUM_DRAFTS + 3:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", self.pick_parent()\\n\\n    # --- optionally rerun the current best to firm up its estimate ---\\n    def maybe_inline_rerun(self) -> None:\\n        best = self.best_node()\\n        if best is None:\\n            return\\n        if self.num_runs(best) > 1:\\n            return\\n        if random.random() > INLINE_RERUN_PROB:\\n            return\\n        try:\\n            remaining = status().get(\\\"remaining\\\", 0.0)\\n        except Exception:\\n            return\\n        if remaining < 0.02:\\n            return\\n        try:\\n            res = execute(best[\\\"code\\\"], node_id=best[\\\"id\\\"] + \\\"_ir\\\")\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            return\\n        if res.get(\\\"exit_code\\\") != 0 or res.get(\\\"timed_out\\\"):\\n            return\\n        m = parse_score(res[\\\"stdout\\\"])\\n        if m is not None:\\n            self.reruns.setdefault(best[\\\"id\\\"], []).append(m)\\n\\n    def _classify_without_review(self, res):\\n        \\\"\\\"\\\"Return (metric, is_bug, summary) or None if we should fall back to the reviewer.\\\"\\\"\\\"\\n        stdout = res.get(\\\"stdout\\\", \\\"\\\") or \\\"\\\"\\n        stderr = res.get(\\\"stderr\\\", \\\"\\\") or \\\"\\\"\\n        timed_out = res.get(\\\"timed_out\\\", False)\\n        exit_code = res.get(\\\"exit_code\\\", 1)\\n        direct = parse_score(stdout)\\n        if direct is not None and exit_code == 0 and not timed_out:\\n            return direct, False, f\\\"public score parsed directly: {direct}\\\"\\n        if timed_out:\\n            return None, True, \\\"timeout\\\"\\n        if exit_code != 0 and (TRACEBACK_RE.search(stderr) or TRACEBACK_RE.search(stdout)):\\n            # take last traceback line as summary\\n            tb = (stderr or stdout).strip().splitlines()\\n            last = tb[-1][:200] if tb else \\\"error\\\"\\n            return None, True, f\\\"error: {last}\\\"\\n        if exit_code != 0 and not stderr.strip() and not stdout.strip():\\n            return None, True, \\\"non-zero exit, empty output\\\"\\n        return None  # defer to reviewer\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history(include_best_code=True))\\n        elif op == \\\"improve\\\":\\n            base = improve_prompt(self.task_md, parent, self.history(include_best_code=False))\\n            sib = self.siblings_summary(parent)\\n            prompt = (base + f\\\"\\\\n\\\\n# Siblings (previous children of {parent['id']})\\\\n{sib}\\\\n\\\"\\n                      f\\\"# Additional guidance\\\\nMake a change that is DIFFERENT from the siblings \\\"\\n                      f\\\"above; do not repeat an approach already tried on this parent.\\\")\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        classified = self._classify_without_review(res)\\n        if classified is not None:\\n            metric, is_bug, summary = classified\\n        else:\\n            verdict = review(self.task_md, code or \\\"\\\", output)\\n            metric = verdict[\\\"metric\\\"]\\n            is_bug = verdict[\\\"is_bug\\\"]\\n            summary = verdict[\\\"summary\\\"]\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": is_bug,\\n                \\\"metric\\\": metric, \\\"summary\\\": summary, \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        try:\\n            self.maybe_inline_rerun()\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- end-of-run noise-reduction reruns on top-K ---\\n    def reduce_noise(self) -> None:\\n        good = self.good_nodes()\\n        if not good:\\n            return\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:RERUN_TOP_K]\\n        top.sort(key=lambda n: self.num_runs(n))\\n        for n in top:\\n            try:\\n                remaining = status().get(\\\"remaining\\\", 0.0)\\n            except Exception:\\n                remaining = 0.0\\n            if remaining < 0.005:\\n                return\\n            try:\\n                res = execute(n[\\\"code\\\"], node_id=n[\\\"id\\\"] + \\\"_r\\\")\\n            except Exception:\\n                return\\n            if res.get(\\\"exit_code\\\") != 0 or res.get(\\\"timed_out\\\"):\\n                continue\\n            m = parse_score(res[\\\"stdout\\\"])\\n            if m is None:\\n                continue\\n            self.reruns.setdefault(n[\\\"id\\\"], []).append(m)\\n\\n    # --- final selection: within near-tie, prefer more-confirmed node ---\\n    def select_final(self) -> dict:\\n        try:\\n            self.reduce_noise()\\n        except BudgetExhausted:\\n            pass\\n        except Exception:\\n            pass\\n        good = self.good_nodes()\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top_mean = self.mean_metric(good[0])\\n        tol = TIE_TOL * max(abs(top_mean), 1e-6)\\n        tied = [n for n in good if self.mean_metric(n) >= top_mean - tol]\\n        tied.sort(key=lambda n: (self.num_runs(n), self.mean_metric(n)), reverse=True)\\n        return tied[0]\\n\"\n }\n}"
+ }
+]

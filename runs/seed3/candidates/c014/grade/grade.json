@@ -1,0 +1,87 @@
+{
+ "g": 1.2755135240710829,
+ "per_task": {
+  "friedman": 1.1076253411529278,
+  "tsp": 1.3325515946966846,
+  "oracleqa": 1.3863636363636362
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.1396132264947674,
+   "private_raw": 0.9443560025006854,
+   "final_public": 0.942692,
+   "best_public": 0.942692,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 2,
+   "spent": 0.200984,
+   "wall_seconds": 1565.6,
+   "llm_calls": 37
+  },
+  "friedman_r1": {
+   "private_norm": 1.075637455811088,
+   "private_raw": 0.9320093927084915,
+   "final_public": 0.92921,
+   "best_public": 0.92921,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 7,
+   "spent": 0.20067,
+   "wall_seconds": 1729.0,
+   "llm_calls": 36
+  },
+  "tsp_r0": {
+   "private_norm": 1.2928259084269569,
+   "private_raw": 1.0037275132977115,
+   "final_public": 1.006387,
+   "best_public": 1.006786,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 0,
+   "spent": 0.209652,
+   "wall_seconds": 869.8,
+   "llm_calls": 35
+  },
+  "tsp_r1": {
+   "private_norm": 1.3722772809664123,
+   "private_raw": 1.0162340195850204,
+   "final_public": 1.019014,
+   "best_public": 1.019014,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 1,
+   "spent": 0.201084,
+   "wall_seconds": 864.4,
+   "llm_calls": 36
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.2575757575757573,
+   "private_raw": 0.76,
+   "final_public": 0.866667,
+   "best_public": 0.866667,
+   "crashed": false,
+   "nodes": 18,
+   "buggy_nodes": 0,
+   "spent": 0.201108,
+   "wall_seconds": 1252.8,
+   "llm_calls": 37
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.515151515151515,
+   "private_raw": 0.8166666666666667,
+   "final_public": 0.866667,
+   "best_public": 0.866667,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.20621,
+   "wall_seconds": 2222.4,
+   "llm_calls": 41
+  }
+ },
+ "cost": 1.219708,
+ "llm_cost": null,
+ "wall_seconds": 2222.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 11279.405405405405
+}

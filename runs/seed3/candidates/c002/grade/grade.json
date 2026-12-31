@@ -1,0 +1,87 @@
+{
+ "g": 1.189800032644061,
+ "per_task": {
+  "friedman": 1.0267944104723108,
+  "tsp": 1.383514778368963,
+  "oracleqa": 1.159090909090909
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.054945653487579,
+   "private_raw": 0.9280161057741498,
+   "final_public": 0.925682,
+   "best_public": 0.925682,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 6,
+   "spent": 0.215265,
+   "wall_seconds": 2468.8,
+   "llm_calls": 31
+  },
+  "friedman_r1": {
+   "private_norm": 0.9986431674570426,
+   "private_raw": 0.917150354288536,
+   "final_public": 0.921024,
+   "best_public": 0.921024,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 0,
+   "spent": 0.214447,
+   "wall_seconds": 1857.2,
+   "llm_calls": 35
+  },
+  "tsp_r0": {
+   "private_norm": 1.3709077797857554,
+   "private_raw": 1.0160184452710856,
+   "final_public": 1.01850175,
+   "best_public": 1.01871,
+   "crashed": false,
+   "nodes": 14,
+   "buggy_nodes": 0,
+   "spent": 0.216664,
+   "wall_seconds": 2664.3,
+   "llm_calls": 29
+  },
+  "tsp_r1": {
+   "private_norm": 1.3961217769521705,
+   "private_raw": 1.0199874014264165,
+   "final_public": 1.017618,
+   "best_public": 1.018545,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 0,
+   "spent": 0.216335,
+   "wall_seconds": 1928.8,
+   "llm_calls": 31
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.303030303030303,
+   "private_raw": 0.77,
+   "final_public": 0.783333,
+   "best_public": 0.783333,
+   "crashed": false,
+   "nodes": 14,
+   "buggy_nodes": 0,
+   "spent": 0.207489,
+   "wall_seconds": 1974.3,
+   "llm_calls": 29
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.015151515151515,
+   "private_raw": 0.7066666666666667,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.205335,
+   "wall_seconds": 1826.3,
+   "llm_calls": 33
+  }
+ },
+ "cost": 1.275535,
+ "llm_cost": null,
+ "wall_seconds": 2664.3,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 20962.191489361703
+}

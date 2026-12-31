@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 7848,
+   "total_tokens": 7873,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.039865,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c003\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 8773,
+   "total_tokens": 8806,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04469,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 11283,
+   "total_tokens": 11318,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05729,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 13260,
+   "total_tokens": 13293,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.067125,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 15031,
+   "total_tokens": 15068,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.07608,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c003\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 15198,
+   "total_tokens": 15222,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.07659,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 15717,
+   "total_tokens": 15751,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.079435,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 36,
+   "prompt_tokens": 19404,
+   "total_tokens": 19440,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.09792,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"prompts.py\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 20099,
+   "total_tokens": 20134,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.10137,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 21938,
+   "total_tokens": 21971,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.110515,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r1\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 24079,
+   "total_tokens": 24101,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.120945,
+  "reply": "{\"action\": \"read_task\", \"task\": \"friedman\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 5573,
+   "prompt_tokens": 24119,
+   "total_tokens": 29692,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.25992,
+  "reply": "{\"action\": \"propose\", \"description\": \"Build on c003. Key observations from traces: (1) noise is substantial on oracleqa (\u00b10.05-0.10 per run) and friedman (\u00b10.01-0.02), yet c003 only occasionally inline-reruns the best (25% prob) and the end-of-run reduce_noise only gets 1-2 reruns before budget runs out. Singleton-shrink final selection still picks the noisy argmax when the gap exceeds 0.15*(fleet mean \u2212 best), which is almost always, so shrinkage barely changes the final choice. (2) On oracleqa_r0 the final pick was n014=0.783 (1 run) but n023=0.75 was equally plausible; private was 0.80 \u2014 selection matters a lot here. (3) History-induced prompts stay ~4k chars which is fine. (4) The reviewer wastes a call per non-buggy node because direct parse already succeeds; traces show virtually all nodes parse directly, so the reviewer code path is only hit on crashes \u2014 good. \\n\\nChanges: (a) During search, after getting a new candidate whose parsed metric is within 0.03 of the current best (or is the new best), rerun it inline once to reduce noise (bounded by cost and only if budget>0.03). This builds up multi-run estimates on the leading band rather than only the single best. (b) End-of-run reduce_noise: iterate in rounds (not one pass), always rerunning the top-K node with the fewest runs and a mean within DELTA of the leader, until budget<0.005. (c) Final selection uses a stronger penalty on singletons: score = mean \u2212 bonus where bonus = 0.5*sigma_est/sqrt(k), using an empirical sigma across the fleet (fallback 0.03). This favors confirmed nodes even on narrow gaps. (d) Reduce PARENT_TOPK to 3 and tighten PARENT_TEMP to 0.02 so the softmax parent choice concentrates on genuinely strong parents, but still breaks fixation. (e) Cap NUM_DRAFTS at 3 (instead of 4) since 4th draft on friedman/oracleqa rarely helped and consumed budget needed for reruns.\",\n \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions: draft / debug / improve.\\n\\nChanges vs c003:\\n- More aggressive inline reruns: whenever a new node's metric is close to the leader\\n  (or beats it), rerun it once to firm up its estimate while the budget allows.\\n- End-of-run reduce_noise iterates in rounds until budget is exhausted, always picking\\n  the top-K node with fewest runs.\\n- Final selection penalizes singletons by sigma/sqrt(k), using an empirical fleet sigma.\\n- Slightly tighter parent softmax and fewer required drafts, freeing budget for reruns.\\n\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nimport re\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 3\\nDEBUG_PROB = 0.35\\nMAX_DEBUG_DEPTH = 2\\nRERUN_TOP_K = 4\\nHISTORY_WINDOW = 12\\nPARENT_TOPK = 3\\nPARENT_TEMP = 0.02  # softmax temperature on metric differences\\nCONTENDER_DELTA = 0.03  # inline-rerun when within this of the leader\\nMIN_BUDGET_FOR_INLINE_RERUN = 0.03\\nMIN_BUDGET_FOR_FINAL_RERUN = 0.005\\nSCORE_RE = re.compile(r\\\"PUBLIC_SCORE:\\\\s*([-+]?\\\\d*\\\\.?\\\\d+(?:[eE][-+]?\\\\d+)?)\\\")\\n\\n\\ndef parse_score(output: str):\\n    matches = SCORE_RE.findall(output)\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self.reruns: dict[str, list[float]] = {}\\n\\n    # --- compact history ---\\n    def history(self, include_best_code: bool = True) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        shown = self.nodes[-HISTORY_WINDOW:]\\n        if len(shown) < len(self.nodes):\\n            prefix = f\\\"({len(self.nodes) - len(shown)} earlier attempts omitted)\\\\n\\\"\\n        else:\\n            prefix = \\\"\\\"\\n        lines = []\\n        for n in shown:\\n            if n[\\\"is_bug\\\"]:\\n                tag = \\\"BUG\\\"\\n            elif isinstance(n[\\\"metric\\\"], (int, float)):\\n                tag = f\\\"metric={self.mean_metric(n):.4f}\\\"\\n                extra = len(self.reruns.get(n[\\\"id\\\"], []))\\n                if extra:\\n                    tag += f\\\" (n={1+extra})\\\"\\n            else:\\n                tag = \\\"metric=?\\\"\\n            plan = (n[\\\"plan\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            summ = (n[\\\"summary\\\"] or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:140]\\n            lines.append(f\\\"- {n['id']} ({n['op']}): {tag}. plan: {plan} | review: {summ}\\\")\\n        hist = prefix + \\\"\\\\n\\\".join(lines)\\n        if include_best_code:\\n            best = self.best_node()\\n            if best is not None:\\n                hist += (f\\\"\\\\n\\\\nBest so far ({best['id']}, metric={self.mean_metric(best):.4f}):\\\\n\\\"\\n                         f\\\"```python\\\\n{best['code']}\\\\n```\\\")\\n        return hist\\n\\n    def good_nodes(self):\\n        return [n for n in self.nodes if not n[\\\"is_bug\\\"]\\n                and isinstance(n[\\\"metric\\\"], (int, float)) and n[\\\"code\\\"]]\\n\\n    def best_node(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        return max(good, key=lambda n: self.mean_metric(n))\\n\\n    def all_metrics(self, n: dict) -> list:\\n        vals = [n[\\\"metric\\\"]] + self.reruns.get(n[\\\"id\\\"], [])\\n        return [v for v in vals if isinstance(v, (int, float))]\\n\\n    def mean_metric(self, n: dict) -> float:\\n        vals = self.all_metrics(n)\\n        return sum(vals) / len(vals) if vals else float(\\\"-inf\\\")\\n\\n    def num_runs(self, n: dict) -> int:\\n        return 1 + len(self.reruns.get(n[\\\"id\\\"], []))\\n\\n    def remaining_budget(self) -> float:\\n        try:\\n            return float(status().get(\\\"remaining\\\", 0.0))\\n        except Exception:\\n            return 0.0\\n\\n    # --- parent selection via softmax over top-K ---\\n    def pick_parent(self):\\n        good = self.good_nodes()\\n        if not good:\\n            return None\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:PARENT_TOPK]\\n        best_m = self.mean_metric(top[0])\\n        weights = [math.exp((self.mean_metric(n) - best_m) / max(PARENT_TEMP, 1e-6)) for n in top]\\n        total = sum(weights)\\n        if total <= 0:\\n            return top[0]\\n        r = random.random() * total\\n        acc = 0.0\\n        for n, w in zip(top, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return top[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = self.good_nodes()\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        if random.random() < 0.12 and len(drafts) < NUM_DRAFTS + 3:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", self.pick_parent()\\n\\n    # --- inline rerun of any contender, not only the best ---\\n    def maybe_inline_rerun(self, new_node: dict) -> None:\\n        if new_node[\\\"is_bug\\\"] or not isinstance(new_node[\\\"metric\\\"], (int, float)):\\n            return\\n        if self.num_runs(new_node) > 1:\\n            return\\n        best = self.best_node()\\n        if best is None:\\n            return\\n        best_m = self.mean_metric(best)\\n        new_m = self.mean_metric(new_node)\\n        # Only rerun if the new node is a plausible contender.\\n        if new_m < best_m - CONTENDER_DELTA:\\n            return\\n        if self.remaining_budget() < MIN_BUDGET_FOR_INLINE_RERUN:\\n            return\\n        try:\\n            res = execute(new_node[\\\"code\\\"], node_id=new_node[\\\"id\\\"] + \\\"_ir\\\")\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            return\\n        if res.get(\\\"exit_code\\\") != 0 or res.get(\\\"timed_out\\\"):\\n            return\\n        m = parse_score(res[\\\"stdout\\\"])\\n        if m is not None:\\n            self.reruns.setdefault(new_node[\\\"id\\\"], []).append(m)\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history(include_best_code=True))\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history(include_best_code=False))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        direct = parse_score(res[\\\"stdout\\\"])\\n        if direct is not None and res.get(\\\"exit_code\\\") == 0 and not res.get(\\\"timed_out\\\"):\\n            metric = direct\\n            is_bug = False\\n            summary = f\\\"public score parsed directly: {metric}\\\"\\n        else:\\n            verdict = review(self.task_md, code or \\\"\\\", output)\\n            metric = verdict[\\\"metric\\\"]\\n            is_bug = verdict[\\\"is_bug\\\"]\\n            summary = verdict[\\\"summary\\\"]\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": is_bug,\\n                \\\"metric\\\": metric, \\\"summary\\\": summary, \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        # opportunistic rerun of the new candidate if it's a contender\\n        try:\\n            self.maybe_inline_rerun(node)\\n        except BudgetExhausted:\\n            raise\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- end-of-run noise-reduction reruns on top-K, repeated rounds ---\\n    def reduce_noise(self) -> None:\\n        good = self.good_nodes()\\n        if not good:\\n            return\\n        good.sort(key=lambda n: self.mean_metric(n), reverse=True)\\n        top = good[:RERUN_TOP_K]\\n        leader_m = self.mean_metric(top[0])\\n        # only keep contenders close to the leader\\n        contenders = [n for n in top if self.mean_metric(n) >= leader_m - CONTENDER_DELTA]\\n        if not contenders:\\n            return\\n        # iterate rounds: each round pick the contender with the fewest runs\\n        max_rounds = 20\\n        for _ in range(max_rounds):\\n            if self.remaining_budget() < MIN_BUDGET_FOR_FINAL_RERUN:\\n                return\\n            contenders.sort(key=lambda n: (self.num_runs(n), -self.mean_metric(n)))\\n            target = contenders[0]\\n            try:\\n                res = execute(target[\\\"code\\\"], node_id=target[\\\"id\\\"] + \\\"_r\\\")\\n            except BudgetExhausted:\\n                return\\n            except Exception:\\n                return\\n            if res.get(\\\"timed_out\\\"):\\n                continue\\n            if res.get(\\\"exit_code\\\") != 0:\\n                continue\\n            m = parse_score(res[\\\"stdout\\\"])\\n            if m is None:\\n                continue\\n            self.reruns.setdefault(target[\\\"id\\\"], []).append(m)\\n\\n    # --- empirical noise estimate across the fleet of top nodes ---\\n    def _fleet_sigma(self) -> float:\\n        samples = []\\n        for n in self.good_nodes():\\n            vals = self.all_metrics(n)\\n            if len(vals) >= 2:\\n                mu = sum(vals) / len(vals)\\n                for v in vals:\\n                    samples.append((v - mu) ** 2)\\n        if not samples:\\n            return 0.03  # reasonable default across our tasks\\n        var = sum(samples) / len(samples)\\n        return max(math.sqrt(var), 1e-4)\\n\\n    # --- final selection: UCB-style lower bound favoring confirmed nodes ---\\n    def select_final(self) -> dict:\\n        try:\\n            self.reduce_noise()\\n        except BudgetExhausted:\\n            pass\\n        except Exception:\\n            pass\\n        good = self.good_nodes()\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        sigma = self._fleet_sigma()\\n        def score(n):\\n            m = self.mean_metric(n)\\n            k = self.num_runs(n)\\n            # penalize singletons: effective score = mean - 0.5*sigma/sqrt(k)\\n            adj = m - 0.5 * sigma / math.sqrt(k)\\n            return (adj, k, m)\\n        return max(good, key=score)\\n\"}}"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "friedman": {
+  "starter": 0.7244233675173071,
+  "reference": 0.9174122078274964
+ },
+ "tsp": {
+  "starter": 0.8002227174037433,
+  "reference": 0.9576335447761481
+ },
+ "oracleqa": {
+  "starter": 0.48333333333333334,
+  "reference": 0.7033333333333334
+ },
+ "classif": {
+  "starter": 0.6856666666666666,
+  "reference": 0.7926666666666666
+ },
+ "binpack": {
+  "starter": 0.9377651396721852,
+  "reference": 0.9847043002965412
+ },
+ "ode": {
+  "starter": 1.1200828915588115,
+  "reference": 5.804342749159554
+ },
+ "speed_pairdist": {
+  "starter": 1.0053301046141447,
+  "reference": 17.072694819651083
+ },
+ "speed_softmax": {
+  "starter": 1.075172809776656,
+  "reference": 6.3390118826387996
+ },
+ "speed_histo": {
+  "starter": 1.0014359228819962,
+  "reference": 16.95465680054337
+ },
+ "speed_runmean": {
+  "starter": 0.9981618991336312,
+  "reference": 295.5597677535061
+ }
+}

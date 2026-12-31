@@ -1,0 +1,1 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.908946, "summary": "The solution implements an ensemble of Polynomial Ridge Regression and Gradient Boosting, which effectively captures both linear interactions and non-linear patterns in the data.", "prompt_chars": 1288}

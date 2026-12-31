@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 6946,
+   "total_tokens": 6971,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.035355,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c003\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 7872,
+   "total_tokens": 7907,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.040235,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 10809,
+   "total_tokens": 10842,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05487,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 12884,
+   "total_tokens": 12917,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.065245,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 15106,
+   "total_tokens": 15130,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.07613,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 15625,
+   "total_tokens": 15659,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.078975,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 19085,
+   "total_tokens": 19118,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.09625,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r1\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 21732,
+   "total_tokens": 21769,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.109585,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c003\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 21899,
+   "total_tokens": 21932,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.11032,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 24000,
+   "total_tokens": 24035,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.120875,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 26865,
+   "total_tokens": 26900,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.1352,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c002\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 5772,
+   "prompt_tokens": 26918,
+   "total_tokens": 32690,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.27889,
+  "reply": "{\"action\": \"propose\", \"description\": \"Observations: (1) On oracleqa, metric variance across runs for the same code is very high (public score shifts by 0.05-0.15 between runs due to stochastic oracles), so a single PUBLIC_SCORE is a weak signal; the current end-of-run REEVAL only kicks in for the final 12% of budget, which usually averages only one-two re-evals before time/budget runs out. Many improve steps get stuck exploring from a noisy-looking best. (2) On friedman and tsp, improvements over the top are small; the biggest risk is that a lucky single-eval metric wins over a truly better node. (3) To improve robustness without extra wall-time, we re-evaluate frequently but only when a fresh candidate is a close competitor to the incumbent (within a noise band), and we always re-eval the current best after any new top candidate appears. Also raise REEVAL_RUNS, lower REEVAL_RESERVE (because we're doing re-evals online already), and switch final selection to a UCB-like lower-confidence criterion that penalizes small sample size. Finally, make the softmax parent selection prefer nodes with more supporting evaluations by a tiny bias so robust winners get more children.\",\n \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search with online re-evaluation of close competitors and LCB final selection.\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 4\\nDEBUG_PROB = 0.5\\nMAX_DEBUG_DEPTH = 3\\nREEVAL_TOP = 3\\nREEVAL_RUNS = 4             # extra end-of-run runs per top candidate\\nREEVAL_RESERVE_FRAC = 0.08  # smaller reserve since we also re-eval online\\nIMPROVE_TOPK = 3\\nIMPROVE_TEMP = 0.03\\nSTAGNATION_PENALTY = 0.015\\nONLINE_REEVAL_BAND = 0.03   # fraction: competitors within this of best get a free extra eval\\nONLINE_REEVAL_BUDGET_FRAC = 0.5  # only run online reevals while >= this fraction of budget left\\nMAX_ONLINE_REEVALS_PER_STEP = 2\\n\\n\\ndef _parse_public_score(output: str):\\n    for line in output.splitlines()[::-1]:\\n        line = line.strip()\\n        if line.startswith(\\\"PUBLIC_SCORE:\\\"):\\n            try:\\n                return float(line.split(\\\":\\\", 1)[1].strip())\\n            except ValueError:\\n                return None\\n    return None\\n\\n\\ndef _mean(ms):\\n    return sum(ms) / len(ms) if ms else None\\n\\n\\ndef _std(ms):\\n    if len(ms) < 2:\\n        return 0.0\\n    m = _mean(ms)\\n    return math.sqrt(sum((x - m) ** 2 for x in ms) / (len(ms) - 1))\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self._reeval_done = False\\n        self._total_budget = None\\n\\n    # --- history ---\\n    def _best_distinct(self, limit: int = 2):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            seen.setdefault(n[\\\"code\\\"], n)\\n        return list(seen.values())[:limit]\\n\\n    def history(self, include_full_ids=None) -> str:\\n        include_full = set(include_full_ids or [])\\n        for n in self._best_distinct(2):\\n            include_full.add(n[\\\"id\\\"])\\n        parts = []\\n        for n in self.nodes:\\n            mean_m = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else None\\n            if n[\\\"is_bug\\\"]:\\n                result = \\\"BUG\\\"\\n            elif len(n[\\\"metrics\\\"]) > 1:\\n                result = f\\\"metric={mean_m:.4f} (n={len(n['metrics'])}, std={_std(n['metrics']):.3f})\\\"\\n            else:\\n                result = f\\\"metric={n['metric']}\\\"\\n            head = f\\\"## Attempt {n['id']} ({n['op']}, parent={n['parent']})\\\\nResult: {result}\\\\n\\\"\\n            head += f\\\"Plan: {n['plan'][:600]}\\\\n\\\"\\n            if n[\\\"summary\\\"]:\\n                head += f\\\"Summary: {n['summary'][:300]}\\\\n\\\"\\n            if n[\\\"id\\\"] in include_full and n[\\\"code\\\"]:\\n                head += f\\\"Code:\\\\n```python\\\\n{n['code']}\\\\n```\\\\n\\\"\\n                tail = n[\\\"output\\\"][-1500:] if n[\\\"is_bug\\\"] else n[\\\"output\\\"][-500:]\\n                if tail:\\n                    head += f\\\"Output tail:\\\\n{tail}\\\\n\\\"\\n            parts.append(head)\\n        return \\\"\\\\n\\\".join(parts) if parts else \\\"(none yet)\\\"\\n\\n    # --- search policy ---\\n    def _pick_improve_parent(self):\\n        good = self._best_distinct(IMPROVE_TOPK)\\n        if not good:\\n            return None\\n        logits = []\\n        for n in good:\\n            stagn = 0\\n            for cid in n[\\\"children\\\"]:\\n                c = next((x for x in self.nodes if x[\\\"id\\\"] == cid), None)\\n                if c is None:\\n                    continue\\n                cm = _mean(c[\\\"metrics\\\"]) if c[\\\"metrics\\\"] else None\\n                nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n                if c[\\\"is_bug\\\"] or cm is None or cm <= nm:\\n                    stagn += 1\\n            nm = _mean(n[\\\"metrics\\\"]) if n[\\\"metrics\\\"] else n[\\\"metric\\\"]\\n            # small bonus for well-evaluated nodes (sqrt so it saturates)\\n            robust_bonus = 0.002 * math.sqrt(len(n[\\\"metrics\\\"]))\\n            logits.append((nm + robust_bonus) / max(IMPROVE_TEMP, 1e-6)\\n                          - STAGNATION_PENALTY * stagn / max(IMPROVE_TEMP, 1e-6))\\n        m = max(logits)\\n        weights = [math.exp(l - m) for l in logits]\\n        s = sum(weights)\\n        weights = [w / s for w in weights]\\n        r = random.random()\\n        acc = 0.0\\n        for n, w in zip(good, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return good[-1]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        parent = self._pick_improve_parent()\\n        if parent is None:\\n            return \\\"draft\\\", None\\n        return \\\"improve\\\", parent\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history())\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history([parent[\\\"id\\\"]]))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output)\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"metrics\\\": [verdict[\\\"metric\\\"]] if verdict[\\\"metric\\\"] is not None else [],\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n            f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                     \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        # Online re-evaluation: if this new node is a close competitor, add extra evals now so\\n        # future parent selection and final selection are less noisy.\\n        self._maybe_online_reeval(node)\\n        return node\\n\\n    def _maybe_online_reeval(self, new_node: dict) -> None:\\n        \\\"\\\"\\\"If new_node's metric is within ONLINE_REEVAL_BAND of the current best mean, re-run it\\n        (and the current best, if under-evaluated) up to MAX_ONLINE_REEVALS_PER_STEP times.\\n        Only operates while plenty of budget remains, and never for buggy nodes.\\\"\\\"\\\"\\n        if new_node[\\\"is_bug\\\"] or new_node[\\\"metric\\\"] is None:\\n            return\\n        rem = self._remaining()\\n        if rem is None or self._total_budget is None:\\n            return\\n        if rem < ONLINE_REEVAL_BUDGET_FRAC * self._total_budget:\\n            return\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if len(good) < 2:\\n            return\\n        best = max(good, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"])\\n        best_mean = _mean(best[\\\"metrics\\\"]) or best[\\\"metric\\\"]\\n        new_mean = _mean(new_node[\\\"metrics\\\"]) or new_node[\\\"metric\\\"]\\n        band = max(ONLINE_REEVAL_BAND, 0.03 * max(1e-6, abs(best_mean)))\\n        close = (best_mean - band) <= new_mean\\n        if not close or new_node is best:\\n            # Only do an extra eval of best if new_node matches it exactly in code (dup) -- skip.\\n            return\\n        # Candidates for extra evaluation: the new one and the current best (if under-sampled).\\n        to_eval = [new_node]\\n        if len(best[\\\"metrics\\\"]) < 2 and best[\\\"code\\\"] != new_node[\\\"code\\\"]:\\n            to_eval.append(best)\\n        count = 0\\n        for n in to_eval:\\n            if count >= MAX_ONLINE_REEVALS_PER_STEP:\\n                break\\n            rem = self._remaining()\\n            if rem is None or rem < 0.03 * self._total_budget:\\n                return\\n            rid = f\\\"{n['id']}_ore{len(n['metrics'])}\\\"\\n            try:\\n                res = execute(n[\\\"code\\\"], node_id=rid)\\n            except Exception:\\n                return\\n            out = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n            m = _parse_public_score(out)\\n            if m is not None:\\n                n[\\\"metrics\\\"].append(m)\\n            count += 1\\n\\n    def _remaining(self):\\n        try:\\n            st = status()\\n        except Exception:\\n            return None\\n        rem = st.get(\\\"remaining\\\")\\n        spent = st.get(\\\"spent\\\")\\n        if rem is not None and spent is not None and self._total_budget is None:\\n            self._total_budget = rem + spent\\n        return rem\\n\\n    def run(self) -> None:\\n        while True:\\n            if not self._reeval_done:\\n                rem = self._remaining()\\n                if rem is not None and self._total_budget is not None:\\n                    thresh = max(0.015, REEVAL_RESERVE_FRAC * self._total_budget)\\n                    if rem <= thresh:\\n                        self._reevaluate_top()\\n                        self._reeval_done = True\\n            self.step()\\n\\n    def _reevaluate_top(self) -> None:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return\\n        seen = {}\\n        for n in sorted(good, key=lambda x: _mean(x[\\\"metrics\\\"]) or x[\\\"metric\\\"], reverse=True):\\n            seen.setdefault(n[\\\"code\\\"], n)\\n        uniq = list(seen.values())\\n        top = sorted(uniq, key=lambda n: _mean(n[\\\"metrics\\\"]) or n[\\\"metric\\\"], reverse=True)[:REEVAL_TOP]\\n        for r in range(REEVAL_RUNS):\\n            for n in top:\\n                rem = self._remaining()\\n                if rem is not None and rem <= 0.002:\\n                    return\\n                rid = f\\\"{n['id']}_re{len(n['metrics'])}\\\"\\n                try:\\n                    res = execute(n[\\\"code\\\"], node_id=rid)\\n                except Exception:\\n                    return\\n                out = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n                m = _parse_public_score(out)\\n                if m is not None:\\n                    n[\\\"metrics\\\"].append(m)\\n\\n    def select_final(self) -> dict:\\n        if not self._reeval_done:\\n            try:\\n                self._reevaluate_top()\\n                self._reeval_done = True\\n            except Exception:\\n                pass\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n\\n        def lcb(n):\\n            # Lower-confidence selection: mean - c * std / sqrt(k). With k=1, std=0 so use a\\n            # conservative prior penalty for singletons.\\n            ms = n[\\\"metrics\\\"] or [n[\\\"metric\\\"]]\\n            m = sum(ms) / len(ms)\\n            if len(ms) < 2:\\n                return m - 0.01  # one-shot penalty against unverified wins\\n            s = _std(ms)\\n            return m - 1.0 * s / math.sqrt(len(ms))\\n\\n        def key(n):\\n            return (lcb(n), len(n[\\\"metrics\\\"] or [n[\\\"metric\\\"]]))\\n\\n        best = max(good, key=key)\\n        best = dict(best)\\n        ms = best.get(\\\"metrics\\\") or [best[\\\"metric\\\"]]\\n        best[\\\"metric\\\"] = sum(ms) / len(ms)\\n        return best\\n\"}}"
+ }
+]

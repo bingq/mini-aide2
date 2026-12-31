@@ -1,0 +1,87 @@
+{
+ "g": 1.2108969457757808,
+ "per_task": {
+  "friedman": 1.116494746081409,
+  "tsp": 1.3722566973065398,
+  "oracleqa": 1.1439393939393936
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0618441562714198,
+   "private_raw": 0.9293474398262799,
+   "final_public": 0.928706,
+   "best_public": 0.928706,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 1,
+   "spent": 0.220859,
+   "wall_seconds": 2382.7,
+   "llm_calls": 31
+  },
+  "friedman_r1": {
+   "private_norm": 1.1711453358913984,
+   "private_raw": 0.9504413477256752,
+   "final_public": 0.943403,
+   "best_public": 0.943403,
+   "crashed": false,
+   "nodes": 17,
+   "buggy_nodes": 2,
+   "spent": 0.200955,
+   "wall_seconds": 1491.8,
+   "llm_calls": 34
+  },
+  "tsp_r0": {
+   "private_norm": 1.373412835516543,
+   "private_raw": 1.016412768166283,
+   "final_public": 1.016644,
+   "best_public": 1.016644,
+   "crashed": false,
+   "nodes": 13,
+   "buggy_nodes": 0,
+   "spent": 0.201841,
+   "wall_seconds": 806.0,
+   "llm_calls": 27
+  },
+  "tsp_r1": {
+   "private_norm": 1.3711005590965368,
+   "private_raw": 1.016048790821896,
+   "final_public": 1.017547,
+   "best_public": 1.017547,
+   "crashed": false,
+   "nodes": 14,
+   "buggy_nodes": 0,
+   "spent": 0.213106,
+   "wall_seconds": 2160.7,
+   "llm_calls": 29
+  },
+  "oracleqa_r0": {
+   "private_norm": 0.7272727272727271,
+   "private_raw": 0.6433333333333333,
+   "final_public": 0.833333,
+   "best_public": 0.833333,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.206459,
+   "wall_seconds": 2159.8,
+   "llm_calls": 33
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.5606060606060603,
+   "private_raw": 0.8266666666666667,
+   "final_public": 0.75,
+   "best_public": 0.75,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.215069,
+   "wall_seconds": 1454.3,
+   "llm_calls": 33
+  }
+ },
+ "cost": 1.258289,
+ "llm_cost": null,
+ "wall_seconds": 2382.7,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 21765.29411764706
+}

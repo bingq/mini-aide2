@@ -1,0 +1,17 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.985921, "summary": "public score parsed directly: 0.985921", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.992336, "summary": "public score parsed directly: 0.992336", "prompt_chars": 4703}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.847354, "summary": "public score parsed directly: 0.847354", "prompt_chars": 7474}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.984668, "summary": "public score parsed directly: 0.984668", "prompt_chars": 7701}
+{"id": "n004", "op": "draft", "parent": null, "is_bug": false, "metric": 0.99024, "summary": "public score parsed directly: 0.99024", "prompt_chars": 7928}
+{"id": "n005", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.991582, "summary": "public score parsed directly: 0.991582", "prompt_chars": 2315}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": true, "metric": null, "summary": "The execution timed out, likely due to the local search implementation's efficiency or the main loop's time management. The 2-opt swap and position updates within the local search are relatively slow for Python.", "prompt_chars": 2544}
+{"id": "n007", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.994832, "summary": "public score parsed directly: 0.994832", "prompt_chars": 2870}
+{"id": "n008", "op": "debug", "parent": "n006", "is_bug": false, "metric": 0.996028, "summary": "public score parsed directly: 0.996028", "prompt_chars": 5900}
+{"id": "n009", "op": "improve", "parent": "n001", "is_bug": false, "metric": 1.000795, "summary": "public score parsed directly: 1.000795", "prompt_chars": 3327}
+{"id": "n010", "op": "improve", "parent": "n001", "is_bug": true, "metric": null, "summary": "The 2-opt implementation contains a logic error in the segment reversal for the wrap-around case and lacks an efficient position update mechanism, leading to a timeout.", "prompt_chars": 3562}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 1.005177, "summary": "public score parsed directly: 1.005177", "prompt_chars": 9138}
+{"id": "n012", "op": "improve", "parent": "n011", "is_bug": false, "metric": 1.010178, "summary": "public score parsed directly: 1.010178", "prompt_chars": 4110}
+{"id": "n013", "op": "debug", "parent": "n010", "is_bug": false, "metric": 0.994955, "summary": "public score parsed directly: 0.994955", "prompt_chars": 6022}
+{"id": "n014", "op": "improve", "parent": "n012", "is_bug": false, "metric": 1.010825, "summary": "public score parsed directly: 1.010825", "prompt_chars": 4135}
+{"id": "n015", "op": "improve", "parent": "n014", "is_bug": false, "metric": 0.843989, "summary": "public score parsed directly: 0.843989", "prompt_chars": 4143}
+{"id": "n016", "op": "improve", "parent": "n012", "is_bug": false, "metric": 1.005924, "summary": "public score parsed directly: 1.005924", "prompt_chars": 4151}

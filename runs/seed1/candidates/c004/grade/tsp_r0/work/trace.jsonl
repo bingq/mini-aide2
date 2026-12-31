@@ -1,0 +1,19 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.955631, "summary": "public score parsed directly: 0.955631", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.986018, "summary": "public score parsed directly: 0.986018", "prompt_chars": 5138}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 1.011247, "summary": "public score parsed directly: 1.011247", "prompt_chars": 6233}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 6787}
+{"id": "n004", "op": "draft", "parent": null, "is_bug": false, "metric": 1.012075, "summary": "public score parsed directly: 1.012075", "prompt_chars": 7009}
+{"id": "n005", "op": "improve", "parent": "n002", "is_bug": false, "metric": 1.004588, "summary": "public score parsed directly: 1.004588", "prompt_chars": 2317}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 1.003769, "summary": "public score parsed directly: 1.003769", "prompt_chars": 2546}
+{"id": "n007", "op": "improve", "parent": "n002", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient O(n^2) distance matrix precomputation or the nested loops in the 2-opt local search for the given problem size and time limit.", "prompt_chars": 2775}
+{"id": "n008", "op": "improve", "parent": "n006", "is_bug": false, "metric": 0.98939, "summary": "public score parsed directly: 0.98939", "prompt_chars": 3096}
+{"id": "n009", "op": "debug", "parent": "n007", "is_bug": false, "metric": 1.006893, "summary": "public score parsed directly: 1.006893", "prompt_chars": 4585}
+{"id": "n010", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.009353, "summary": "public score parsed directly: 1.009353", "prompt_chars": 3557}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 1.005327, "summary": "public score parsed directly: 1.005327", "prompt_chars": 9017}
+{"id": "n012", "op": "improve", "parent": "n009", "is_bug": true, "metric": null, "summary": "The execution timed out, likely due to the complexity of the local search and the 1.0s time limit not being strictly adhered to within the nested loops of the provided code.", "prompt_chars": 4019}
+{"id": "n013", "op": "improve", "parent": "n009", "is_bug": false, "metric": 0.95819, "summary": "public score parsed directly: 0.95819", "prompt_chars": 4142}
+{"id": "n014", "op": "improve", "parent": "n009", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient O(n^2) 2-opt implementation and distance matrix precomputation for larger n. The 2-opt logic also contains a slicing error for the wrap-around case.", "prompt_chars": 4143}
+{"id": "n015", "op": "debug", "parent": "n012", "is_bug": false, "metric": 0.995593, "summary": "public score parsed directly: 0.995593", "prompt_chars": 6453}
+{"id": "n016", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.947267, "summary": "public score parsed directly: 0.947267", "prompt_chars": 4236}
+{"id": "n017", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.959582, "summary": "public score parsed directly: 0.959582", "prompt_chars": 4513}
+{"id": "n018", "op": "draft", "parent": null, "is_bug": false, "metric": 1.010372, "summary": "public score parsed directly: 1.010372", "prompt_chars": 9455}

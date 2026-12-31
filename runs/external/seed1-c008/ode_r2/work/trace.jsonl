@@ -1,0 +1,25 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 5.512633, "summary": "public score parsed directly: 5.512633", "prompt_chars": 1457}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 2856}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 5.309699, "summary": "public score parsed directly: 5.309699", "prompt_chars": 3078}
+{"id": "n003", "op": "improve", "parent": "n000", "is_bug": true, "metric": null, "summary": "The code fails with a NameError because it uses `numpy.ndarray` in the type hints without importing `numpy` as `numpy` (it was imported as `np`).", "prompt_chars": 1813}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 5.512633, "summary": "public score parsed directly: 5.512633", "prompt_chars": 2134}
+{"id": "n005", "op": "improve", "parent": "n000", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 2369}
+{"id": "n006", "op": "debug", "parent": "n003", "is_bug": false, "metric": 6.42222, "summary": "public score parsed directly: 6.42222", "prompt_chars": 3009}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 2836}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.0041, "summary": "public score parsed directly: 0.0041", "prompt_chars": 3071}
+{"id": "n009", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 3298}
+{"id": "n010", "op": "improve", "parent": "n007", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3522}
+{"id": "n011", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3757}
+{"id": "n012", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.700688, "summary": "public score parsed directly: 1.700688", "prompt_chars": 3992}
+{"id": "n013", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 4017}
+{"id": "n014", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.070981, "summary": "public score parsed directly: 0.070981", "prompt_chars": 4030}
+{"id": "n015", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 4032}
+{"id": "n016", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.0, "summary": "public score parsed directly: 0.0", "prompt_chars": 3946}
+{"id": "n017", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3935}
+{"id": "n018", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3935}
+{"id": "n019", "op": "improve", "parent": "n010", "is_bug": false, "metric": 5.779332, "summary": "public score parsed directly: 5.779332", "prompt_chars": 3938}
+{"id": "n020", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3932}
+{"id": "n021", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3940}
+{"id": "n022", "op": "draft", "parent": null, "is_bug": false, "metric": 4.816903, "summary": "public score parsed directly: 4.816903", "prompt_chars": 6247}
+{"id": "n023", "op": "improve", "parent": "n005", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3938}
+{"id": "n024", "op": "improve", "parent": "n007", "is_bug": false, "metric": 6.432328, "summary": "public score parsed directly: 6.432328", "prompt_chars": 3932}

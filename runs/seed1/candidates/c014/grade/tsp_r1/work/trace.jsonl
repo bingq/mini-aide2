@@ -1,0 +1,17 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.980771, "summary": "public score parsed directly: 0.980771", "prompt_chars": 3928}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 1.011578, "summary": "public score parsed directly: 1.011578", "prompt_chars": 5358}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.986853, "summary": "public score parsed directly: 0.986853", "prompt_chars": 1873}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.976648, "summary": "public score parsed directly: 0.976648", "prompt_chars": 2108}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.996138, "summary": "public score parsed directly: 0.996138", "prompt_chars": 7277}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.99276, "summary": "public score parsed directly: 0.99276", "prompt_chars": 2570}
+{"id": "n007", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.976294, "summary": "public score parsed directly: 0.976294", "prompt_chars": 2804}
+{"id": "n008", "op": "improve", "parent": "n002", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient `tour.index(node_j)` call inside the 2-opt local search loop, which makes the complexity $O(n^2)$ per iteration in a Python loop.", "prompt_chars": 3033}
+{"id": "n009", "op": "improve", "parent": "n002", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient implementation of the 2-opt local search and the farthest insertion heuristic for the given constraints.", "prompt_chars": 3354}
+{"id": "n010", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.010343, "summary": "public score parsed directly: 1.010343", "prompt_chars": 3674}
+{"id": "n011", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.998285, "summary": "public score parsed directly: 0.998285", "prompt_chars": 3910}
+{"id": "n012", "op": "debug", "parent": "n008", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search with 2-opt and a double-bridge kick, but it timed out during execution, likely due to the overhead of the 2-opt implementation or the distance matrix precomputation for the given constraints.", "prompt_chars": 6578}
+{"id": "n013", "op": "debug", "parent": "n009", "is_bug": false, "metric": 0.990723, "summary": "public score parsed directly: 0.990723", "prompt_chars": 6223}
+{"id": "n014", "op": "improve", "parent": "n010", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient implementation of the 2-opt local search and position updates within the main loop.", "prompt_chars": 4261}
+{"id": "n015", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.992669, "summary": "public score parsed directly: 0.992669", "prompt_chars": 4349}
+{"id": "n016", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.989556, "summary": "public score parsed directly: 0.989556", "prompt_chars": 6086}

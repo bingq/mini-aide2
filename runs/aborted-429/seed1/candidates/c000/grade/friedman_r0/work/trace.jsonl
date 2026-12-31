@@ -1,0 +1,1 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.867582, "summary": "The solution implements a voting ensemble of RidgeCV, ExtraTrees, and HistGradientBoosting models with standard scaling, achieving a strong R^2 score on the public dataset.", "prompt_chars": 1288}

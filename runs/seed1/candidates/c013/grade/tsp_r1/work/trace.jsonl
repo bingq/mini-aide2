@@ -1,0 +1,15 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.975402, "summary": "public score parsed directly: 0.975402", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 1.001326, "summary": "public score parsed directly: 1.001326", "prompt_chars": 4751}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 1.002838, "summary": "public score parsed directly: 1.002838", "prompt_chars": 6372}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.991617, "summary": "public score parsed directly: 0.991617", "prompt_chars": 1874}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.004427, "summary": "public score parsed directly: 1.004427", "prompt_chars": 2109}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the complexity of the local search or the precomputation steps on larger instances. The 2-opt implementation with list slicing and `pop/insert` operations is inefficient for Python.", "prompt_chars": 7256}
+{"id": "n006", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.950318, "summary": "public score parsed directly: 0.950318", "prompt_chars": 2663}
+{"id": "n007", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.984338, "summary": "public score parsed directly: 0.984338", "prompt_chars": 2892}
+{"id": "n008", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.985666, "summary": "public score parsed directly: 0.985666", "prompt_chars": 3127}
+{"id": "n009", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.998264, "summary": "public score parsed directly: 0.998264", "prompt_chars": 3362}
+{"id": "n010", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.723043, "summary": "public score parsed directly: 0.723043", "prompt_chars": 3597}
+{"id": "n011", "op": "debug", "parent": "n005", "is_bug": false, "metric": 0.991667, "summary": "public score parsed directly: 0.991667", "prompt_chars": 7088}
+{"id": "n012", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the complexity of the 2-opt implementation or the number of iterations in the ILS loop relative to the 1.0s time limit.", "prompt_chars": 8971}
+{"id": "n013", "op": "improve", "parent": "n001", "is_bug": true, "metric": null, "summary": "The code implements an Iterated Local Search (ILS) with 2-opt, but the 2-opt implementation is inefficient ($O(n^2)$ per pass) and the timeout in the execution output suggests it may be too slow or stuck for the given constraints.", "prompt_chars": 4174}
+{"id": "n014", "op": "debug", "parent": "n013", "is_bug": false, "metric": 0.991642, "summary": "public score parsed directly: 0.991642", "prompt_chars": 5131}

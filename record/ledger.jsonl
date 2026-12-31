@@ -1,0 +1,612 @@
+{"t": 1798639399.3635416, "kind": "inner", "usd": 0.63865, "run": "smoke1"}
+{"t": 1798640046.4140918, "kind": "inner", "usd": 1.25983, "run": "smoke-rsi", "candidate": "c000"}
+{"t": 1798640062.6053622, "kind": "outer", "usd": 0.022785, "run": "smoke-rsi", "k": 1, "step": 0}
+{"t": 1798640063.698078, "kind": "outer", "usd": 0.027345, "run": "smoke-rsi", "k": 1, "step": 1}
+{"t": 1798640064.7981253, "kind": "outer", "usd": 0.02989, "run": "smoke-rsi", "k": 1, "step": 2}
+{"t": 1798640065.8131967, "kind": "outer", "usd": 0.031385, "run": "smoke-rsi", "k": 1, "step": 3}
+{"t": 1798640067.145877, "kind": "outer", "usd": 0.033075, "run": "smoke-rsi", "k": 1, "step": 4}
+{"t": 1798640068.5308378, "kind": "outer", "usd": 0.042965, "run": "smoke-rsi", "k": 1, "step": 5}
+{"t": 1798640069.858748, "kind": "outer", "usd": 0.052975, "run": "smoke-rsi", "k": 1, "step": 6}
+{"t": 1798640071.6204438, "kind": "outer", "usd": 0.06191, "run": "smoke-rsi", "k": 1, "step": 7}
+{"t": 1798640072.8987696, "kind": "outer", "usd": 0.06269, "run": "smoke-rsi", "k": 1, "step": 8}
+{"t": 1798640074.3109856, "kind": "outer", "usd": 0.06314, "run": "smoke-rsi", "k": 1, "step": 9}
+{"t": 1798640075.975155, "kind": "outer", "usd": 0.07359, "run": "smoke-rsi", "k": 1, "step": 10}
+{"t": 1798640121.4766269, "kind": "outer", "usd": 0.21192, "run": "smoke-rsi", "k": 1, "step": 11}
+{"t": 1798641099.75382, "kind": "inner", "usd": 1.23632, "run": "smoke-rsi", "candidate": "c001"}
+{"t": 1798641918.9188042, "kind": "inner", "usd": 0.008931, "run": "hk_smoke"}
+{"t": 1798642045.545061, "kind": "inner", "usd": 1.115871, "run": "aborted-429", "note": "partial grades stopped by HTTP 429 fix"}
+{"t": 1798644160.499571, "kind": "inner", "usd": 1.242958, "run": "seed2", "candidate": "c000"}
+{"t": 1798644175.3935254, "kind": "outer", "usd": 0.022785, "run": "seed2", "k": 1, "step": 0}
+{"t": 1798644176.5989778, "kind": "outer", "usd": 0.027345, "run": "seed2", "k": 1, "step": 1}
+{"t": 1798644177.9280334, "kind": "outer", "usd": 0.03029, "run": "seed2", "k": 1, "step": 2}
+{"t": 1798644179.0233157, "kind": "outer", "usd": 0.030385, "run": "seed2", "k": 1, "step": 3}
+{"t": 1798644180.0760577, "kind": "outer", "usd": 0.03188, "run": "seed2", "k": 1, "step": 4}
+{"t": 1798644181.3805714, "kind": "outer", "usd": 0.03357, "run": "seed2", "k": 1, "step": 5}
+{"t": 1798644182.8205028, "kind": "outer", "usd": 0.04413, "run": "seed2", "k": 1, "step": 6}
+{"t": 1798644184.2204807, "kind": "outer", "usd": 0.05459, "run": "seed2", "k": 1, "step": 7}
+{"t": 1798644185.744956, "kind": "outer", "usd": 0.0645, "run": "seed2", "k": 1, "step": 8}
+{"t": 1798644187.0878506, "kind": "outer", "usd": 0.0653, "run": "seed2", "k": 1, "step": 9}
+{"t": 1798644188.3110871, "kind": "outer", "usd": 0.065795, "run": "seed2", "k": 1, "step": 10}
+{"t": 1798644199.8032758, "kind": "inner", "usd": 1.24756, "run": "seed1", "candidate": "c000"}
+{"t": 1798644210.3624618, "kind": "inner", "usd": 1.258421, "run": "noise", "i": 0}
+{"t": 1798644214.8977802, "kind": "outer", "usd": 0.022785, "run": "seed1", "k": 1, "step": 0}
+{"t": 1798644216.028853, "kind": "outer", "usd": 0.027365, "run": "seed1", "k": 1, "step": 1}
+{"t": 1798644217.3776217, "kind": "outer", "usd": 0.03031, "run": "seed1", "k": 1, "step": 2}
+{"t": 1798644218.5786521, "kind": "outer", "usd": 0.03073, "run": "seed1", "k": 1, "step": 3}
+{"t": 1798644220.0370564, "kind": "outer", "usd": 0.0422, "run": "seed1", "k": 1, "step": 4}
+{"t": 1798644221.5437682, "kind": "outer", "usd": 0.05359, "run": "seed1", "k": 1, "step": 5}
+{"t": 1798644222.9402084, "kind": "outer", "usd": 0.063185, "run": "seed1", "k": 1, "step": 6}
+{"t": 1798644224.2792466, "kind": "outer", "usd": 0.063645, "run": "seed1", "k": 1, "step": 7}
+{"t": 1798644225.405965, "kind": "outer", "usd": 0.06501, "run": "seed1", "k": 1, "step": 8}
+{"t": 1798644226.6416986, "kind": "outer", "usd": 0.06683, "run": "seed1", "k": 1, "step": 9}
+{"t": 1798644228.2276938, "kind": "outer", "usd": 0.0786, "run": "seed1", "k": 1, "step": 10}
+{"t": 1798644231.4610152, "kind": "outer", "usd": 0.189385, "run": "seed2", "k": 1, "step": 11}
+{"t": 1798644260.057938, "kind": "outer", "usd": 0.16883, "run": "seed1", "k": 1, "step": 11}
+{"t": 1798644282.3004487, "kind": "inner", "usd": 1.262221, "run": "seed3", "candidate": "c000"}
+{"t": 1798644296.0425482, "kind": "outer", "usd": 0.022785, "run": "seed3", "k": 1, "step": 0}
+{"t": 1798644297.3011832, "kind": "outer", "usd": 0.02736, "run": "seed3", "k": 1, "step": 1}
+{"t": 1798644298.5201676, "kind": "outer", "usd": 0.030305, "run": "seed3", "k": 1, "step": 2}
+{"t": 1798644299.5702932, "kind": "outer", "usd": 0.0304, "run": "seed3", "k": 1, "step": 3}
+{"t": 1798644300.6021845, "kind": "outer", "usd": 0.031895, "run": "seed3", "k": 1, "step": 4}
+{"t": 1798644301.8252997, "kind": "outer", "usd": 0.033585, "run": "seed3", "k": 1, "step": 5}
+{"t": 1798644303.227831, "kind": "outer", "usd": 0.045085, "run": "seed3", "k": 1, "step": 6}
+{"t": 1798644304.5404263, "kind": "outer", "usd": 0.055025, "run": "seed3", "k": 1, "step": 7}
+{"t": 1798644306.1650705, "kind": "outer", "usd": 0.0656, "run": "seed3", "k": 1, "step": 8}
+{"t": 1798644345.9510796, "kind": "outer", "usd": 0.17821, "run": "seed3", "k": 1, "step": 9}
+{"t": 1798647019.9060578, "kind": "inner", "usd": 1.239568, "run": "noise", "i": 1}
+{"t": 1798647221.543444, "kind": "inner", "usd": 3.328105, "run": "restart-2", "note": "partial grades stopped to apply client-timeout fix"}
+{"t": 1798650328.2232647, "kind": "inner", "usd": 1.235754, "run": "noise", "i": 2}
+{"t": 1798650394.2923338, "kind": "inner", "usd": 1.221278, "run": "seed2", "candidate": "c001"}
+{"t": 1798650408.8733642, "kind": "outer", "usd": 0.023565, "run": "seed2", "k": 2, "step": 0}
+{"t": 1798650410.0101464, "kind": "outer", "usd": 0.028125, "run": "seed2", "k": 2, "step": 1}
+{"t": 1798650411.4144678, "kind": "outer", "usd": 0.03122, "run": "seed2", "k": 2, "step": 2}
+{"t": 1798650412.737157, "kind": "outer", "usd": 0.03132, "run": "seed2", "k": 2, "step": 3}
+{"t": 1798650413.9456267, "kind": "outer", "usd": 0.031955, "run": "seed2", "k": 2, "step": 4}
+{"t": 1798650415.4747937, "kind": "outer", "usd": 0.043215, "run": "seed2", "k": 2, "step": 5}
+{"t": 1798650417.0326543, "kind": "outer", "usd": 0.053775, "run": "seed2", "k": 2, "step": 6}
+{"t": 1798650418.2967567, "kind": "outer", "usd": 0.05456, "run": "seed2", "k": 2, "step": 7}
+{"t": 1798650419.8441362, "kind": "outer", "usd": 0.065705, "run": "seed2", "k": 2, "step": 8}
+{"t": 1798650421.2234097, "kind": "outer", "usd": 0.073325, "run": "seed2", "k": 2, "step": 9}
+{"t": 1798650422.6767414, "kind": "outer", "usd": 0.079785, "run": "seed2", "k": 2, "step": 10}
+{"t": 1798650469.5818386, "kind": "outer", "usd": 0.23111, "run": "seed2", "k": 2, "step": 11}
+{"t": 1798650513.2995515, "kind": "inner", "usd": 1.212079, "run": "seed1", "candidate": "c001"}
+{"t": 1798650527.3905623, "kind": "outer", "usd": 0.030055, "run": "seed1", "k": 2, "step": 0}
+{"t": 1798650528.6692376, "kind": "outer", "usd": 0.034625, "run": "seed1", "k": 2, "step": 1}
+{"t": 1798650530.0124838, "kind": "outer", "usd": 0.03757, "run": "seed1", "k": 2, "step": 2}
+{"t": 1798650531.2810388, "kind": "outer", "usd": 0.037665, "run": "seed1", "k": 2, "step": 3}
+{"t": 1798650532.476313, "kind": "outer", "usd": 0.03916, "run": "seed1", "k": 2, "step": 4}
+{"t": 1798650533.7933714, "kind": "outer", "usd": 0.0408, "run": "seed1", "k": 2, "step": 5}
+{"t": 1798650535.0557325, "kind": "outer", "usd": 0.04997, "run": "seed1", "k": 2, "step": 6}
+{"t": 1798650536.5585756, "kind": "outer", "usd": 0.057265, "run": "seed1", "k": 2, "step": 7}
+{"t": 1798650538.1573443, "kind": "outer", "usd": 0.06639, "run": "seed1", "k": 2, "step": 8}
+{"t": 1798650594.1352527, "kind": "outer", "usd": 0.23485, "run": "seed1", "k": 2, "step": 9}
+{"t": 1798650708.1868773, "kind": "inner", "usd": 1.227534, "run": "seed3", "candidate": "c001"}
+{"t": 1798650722.2089705, "kind": "outer", "usd": 0.023545, "run": "seed3", "k": 2, "step": 0}
+{"t": 1798650723.3910625, "kind": "outer", "usd": 0.02812, "run": "seed3", "k": 2, "step": 1}
+{"t": 1798650724.4624207, "kind": "outer", "usd": 0.030665, "run": "seed3", "k": 2, "step": 2}
+{"t": 1798650725.5267396, "kind": "outer", "usd": 0.03216, "run": "seed3", "k": 2, "step": 3}
+{"t": 1798650726.6886926, "kind": "outer", "usd": 0.0338, "run": "seed3", "k": 2, "step": 4}
+{"t": 1798650728.2535813, "kind": "outer", "usd": 0.044325, "run": "seed3", "k": 2, "step": 5}
+{"t": 1798650729.9749525, "kind": "outer", "usd": 0.05519, "run": "seed3", "k": 2, "step": 6}
+{"t": 1798650731.5258105, "kind": "outer", "usd": 0.0644, "run": "seed3", "k": 2, "step": 7}
+{"t": 1798650732.907752, "kind": "outer", "usd": 0.06516, "run": "seed3", "k": 2, "step": 8}
+{"t": 1798650734.3819726, "kind": "outer", "usd": 0.080525, "run": "seed3", "k": 2, "step": 9}
+{"t": 1798650735.760238, "kind": "outer", "usd": 0.085305, "run": "seed3", "k": 2, "step": 10}
+{"t": 1798650759.7523167, "kind": "outer", "usd": 0.160385, "run": "seed3", "k": 2, "step": 11}
+{"t": 1798652769.2158856, "kind": "inner", "usd": 1.258289, "run": "noise", "i": 3}
+{"t": 1798653206.210912, "kind": "inner", "usd": 1.112432, "run": "seed2", "candidate": "c002"}
+{"t": 1798653217.1988332, "kind": "outer", "usd": 0.02438, "run": "seed2", "k": 3, "step": 0}
+{"t": 1798653218.466585, "kind": "outer", "usd": 0.02894, "run": "seed2", "k": 3, "step": 1}
+{"t": 1798653219.8958385, "kind": "outer", "usd": 0.031885, "run": "seed2", "k": 3, "step": 2}
+{"t": 1798653220.9988654, "kind": "outer", "usd": 0.03198, "run": "seed2", "k": 3, "step": 3}
+{"t": 1798653222.1074417, "kind": "outer", "usd": 0.033345, "run": "seed2", "k": 3, "step": 4}
+{"t": 1798653223.3567932, "kind": "outer", "usd": 0.035165, "run": "seed2", "k": 3, "step": 5}
+{"t": 1798653224.983739, "kind": "outer", "usd": 0.045725, "run": "seed2", "k": 3, "step": 6}
+{"t": 1798653226.773176, "kind": "outer", "usd": 0.056185, "run": "seed2", "k": 3, "step": 7}
+{"t": 1798653228.5513854, "kind": "outer", "usd": 0.066145, "run": "seed2", "k": 3, "step": 8}
+{"t": 1798653230.0306163, "kind": "outer", "usd": 0.06698, "run": "seed2", "k": 3, "step": 9}
+{"t": 1798653231.608214, "kind": "outer", "usd": 0.067765, "run": "seed2", "k": 3, "step": 10}
+{"t": 1798653281.78718, "kind": "outer", "usd": 0.21333, "run": "seed2", "k": 3, "step": 11}
+{"t": 1798653435.1050246, "kind": "inner", "usd": 1.275535, "run": "seed3", "candidate": "c002"}
+{"t": 1798653445.8393698, "kind": "outer", "usd": 0.029235, "run": "seed3", "k": 3, "step": 0}
+{"t": 1798653447.0457156, "kind": "outer", "usd": 0.03374, "run": "seed3", "k": 3, "step": 1}
+{"t": 1798653448.089941, "kind": "outer", "usd": 0.035105, "run": "seed3", "k": 3, "step": 2}
+{"t": 1798653449.4129288, "kind": "outer", "usd": 0.03665, "run": "seed3", "k": 3, "step": 3}
+{"t": 1798653450.6547542, "kind": "outer", "usd": 0.03947, "run": "seed3", "k": 3, "step": 4}
+{"t": 1798653451.9012706, "kind": "outer", "usd": 0.04912, "run": "seed3", "k": 3, "step": 5}
+{"t": 1798653453.462499, "kind": "outer", "usd": 0.059585, "run": "seed3", "k": 3, "step": 6}
+{"t": 1798653455.063513, "kind": "outer", "usd": 0.06998, "run": "seed3", "k": 3, "step": 7}
+{"t": 1798653456.4403663, "kind": "outer", "usd": 0.070805, "run": "seed3", "k": 3, "step": 8}
+{"t": 1798653457.838839, "kind": "outer", "usd": 0.07163, "run": "seed3", "k": 3, "step": 9}
+{"t": 1798653459.2566457, "kind": "outer", "usd": 0.081355, "run": "seed3", "k": 3, "step": 10}
+{"t": 1798653498.7532828, "kind": "outer", "usd": 0.19717, "run": "seed3", "k": 3, "step": 11}
+{"t": 1798654200.1380982, "kind": "inner", "usd": 1.225859, "run": "seed1", "candidate": "c002"}
+{"t": 1798654210.8856518, "kind": "outer", "usd": 0.03078, "run": "seed1", "k": 3, "step": 0}
+{"t": 1798654211.9363844, "kind": "outer", "usd": 0.0353, "run": "seed1", "k": 3, "step": 1}
+{"t": 1798654213.08856, "kind": "outer", "usd": 0.036715, "run": "seed1", "k": 3, "step": 2}
+{"t": 1798654214.2280262, "kind": "outer", "usd": 0.03926, "run": "seed1", "k": 3, "step": 3}
+{"t": 1798654215.413793, "kind": "outer", "usd": 0.04103, "run": "seed1", "k": 3, "step": 4}
+{"t": 1798654216.6323578, "kind": "outer", "usd": 0.05025, "run": "seed1", "k": 3, "step": 5}
+{"t": 1798654217.916897, "kind": "outer", "usd": 0.059275, "run": "seed1", "k": 3, "step": 6}
+{"t": 1798654219.3119297, "kind": "outer", "usd": 0.06629, "run": "seed1", "k": 3, "step": 7}
+{"t": 1798654220.7233114, "kind": "outer", "usd": 0.06677, "run": "seed1", "k": 3, "step": 8}
+{"t": 1798654238.8171434, "kind": "outer", "usd": 0.098595, "run": "seed1", "k": 3, "step": 9}
+{"t": 1798654240.1785297, "kind": "outer", "usd": 0.07457, "run": "seed1", "k": 3, "step": 10}
+{"t": 1798654273.9734561, "kind": "outer", "usd": 0.18365, "run": "seed1", "k": 3, "step": 11}
+{"t": 1798654618.5972228, "kind": "inner", "usd": 2.491052, "run": "restart-3", "note": "partial grades stopped to apply wall-clock fix"}
+{"t": 1798657242.9854777, "kind": "inner", "usd": 1.240504, "run": "noise", "i": 4}
+{"t": 1798657543.3767893, "kind": "inner", "usd": 1.240604, "run": "seed1", "candidate": "c002"}
+{"t": 1798657557.6362844, "kind": "outer", "usd": 0.03078, "run": "seed1", "k": 3, "step": 0}
+{"t": 1798657558.852449, "kind": "outer", "usd": 0.03535, "run": "seed1", "k": 3, "step": 1}
+{"t": 1798657560.1402202, "kind": "outer", "usd": 0.038295, "run": "seed1", "k": 3, "step": 2}
+{"t": 1798657560.6883273, "kind": "inner", "usd": 1.237631, "run": "seed3", "candidate": "c003"}
+{"t": 1798657561.5124218, "kind": "outer", "usd": 0.038715, "run": "seed1", "k": 3, "step": 3}
+{"t": 1798657564.8407013, "kind": "outer", "usd": 0.051925, "run": "seed1", "k": 3, "step": 4}
+{"t": 1798657566.1845288, "kind": "outer", "usd": 0.058095, "run": "seed1", "k": 3, "step": 5}
+{"t": 1798657567.7023222, "kind": "outer", "usd": 0.06544, "run": "seed1", "k": 3, "step": 6}
+{"t": 1798657574.2228646, "kind": "outer", "usd": 0.035355, "run": "seed3", "k": 4, "step": 0}
+{"t": 1798657575.6160727, "kind": "outer", "usd": 0.040235, "run": "seed3", "k": 4, "step": 1}
+{"t": 1798657577.3495076, "kind": "outer", "usd": 0.05487, "run": "seed3", "k": 4, "step": 2}
+{"t": 1798657579.036865, "kind": "outer", "usd": 0.065245, "run": "seed3", "k": 4, "step": 3}
+{"t": 1798657580.739702, "kind": "outer", "usd": 0.07613, "run": "seed3", "k": 4, "step": 4}
+{"t": 1798657582.3674648, "kind": "outer", "usd": 0.078975, "run": "seed3", "k": 4, "step": 5}
+{"t": 1798657584.208781, "kind": "outer", "usd": 0.09625, "run": "seed3", "k": 4, "step": 6}
+{"t": 1798657586.0283005, "kind": "outer", "usd": 0.109585, "run": "seed3", "k": 4, "step": 7}
+{"t": 1798657587.6995854, "kind": "outer", "usd": 0.11032, "run": "seed3", "k": 4, "step": 8}
+{"t": 1798657589.6439362, "kind": "outer", "usd": 0.120875, "run": "seed3", "k": 4, "step": 9}
+{"t": 1798657591.8055856, "kind": "outer", "usd": 0.1352, "run": "seed3", "k": 4, "step": 10}
+{"t": 1798657618.9183452, "kind": "outer", "usd": 0.207275, "run": "seed1", "k": 3, "step": 7}
+{"t": 1798657637.53513, "kind": "outer", "usd": 0.27889, "run": "seed3", "k": 4, "step": 11}
+{"t": 1798658370.8423843, "kind": "inner", "usd": 1.230444, "run": "seed2", "candidate": "c003"}
+{"t": 1798658385.1980956, "kind": "outer", "usd": 0.033095, "run": "seed2", "k": 4, "step": 0}
+{"t": 1798658386.287231, "kind": "outer", "usd": 0.03763, "run": "seed2", "k": 4, "step": 1}
+{"t": 1798658387.3165498, "kind": "outer", "usd": 0.038995, "run": "seed2", "k": 4, "step": 2}
+{"t": 1798658388.3723335, "kind": "outer", "usd": 0.04054, "run": "seed2", "k": 4, "step": 3}
+{"t": 1798658389.5597913, "kind": "outer", "usd": 0.04341, "run": "seed2", "k": 4, "step": 4}
+{"t": 1798658390.839971, "kind": "outer", "usd": 0.04389, "run": "seed2", "k": 4, "step": 5}
+{"t": 1798658392.110301, "kind": "outer", "usd": 0.053, "run": "seed2", "k": 4, "step": 6}
+{"t": 1798658393.3331203, "kind": "outer", "usd": 0.06111, "run": "seed2", "k": 4, "step": 7}
+{"t": 1798658394.7685037, "kind": "outer", "usd": 0.069245, "run": "seed2", "k": 4, "step": 8}
+{"t": 1798658396.128316, "kind": "outer", "usd": 0.070005, "run": "seed2", "k": 4, "step": 9}
+{"t": 1798658397.4045897, "kind": "outer", "usd": 0.07724, "run": "seed2", "k": 4, "step": 10}
+{"t": 1798658429.676208, "kind": "outer", "usd": 0.17276, "run": "seed2", "k": 4, "step": 11}
+{"t": 1798660132.6812742, "kind": "inner", "usd": 1.22935, "run": "seed1", "candidate": "c003"}
+{"t": 1798660143.9170995, "kind": "outer", "usd": 0.0365, "run": "seed1", "k": 4, "step": 0}
+{"t": 1798660145.0007885, "kind": "outer", "usd": 0.04105, "run": "seed1", "k": 4, "step": 1}
+{"t": 1798660146.1918375, "kind": "outer", "usd": 0.042465, "run": "seed1", "k": 4, "step": 2}
+{"t": 1798660147.1940124, "kind": "outer", "usd": 0.04501, "run": "seed1", "k": 4, "step": 3}
+{"t": 1798660148.4386728, "kind": "outer", "usd": 0.04678, "run": "seed1", "k": 4, "step": 4}
+{"t": 1798660150.0507722, "kind": "outer", "usd": 0.05933, "run": "seed1", "k": 4, "step": 5}
+{"t": 1798660151.635202, "kind": "inner", "usd": 1.227133, "run": "seed3", "candidate": "c004"}
+{"t": 1798660151.7360601, "kind": "outer", "usd": 0.070085, "run": "seed1", "k": 4, "step": 6}
+{"t": 1798660152.9882326, "kind": "outer", "usd": 0.07992, "run": "seed1", "k": 4, "step": 7}
+{"t": 1798660154.36432, "kind": "outer", "usd": 0.08806, "run": "seed1", "k": 4, "step": 8}
+{"t": 1798660155.960235, "kind": "outer", "usd": 0.09151, "run": "seed1", "k": 4, "step": 9}
+{"t": 1798660157.497954, "kind": "outer", "usd": 0.10068, "run": "seed1", "k": 4, "step": 10}
+{"t": 1798660162.1675313, "kind": "outer", "usd": 0.04205, "run": "seed3", "k": 5, "step": 0}
+{"t": 1798660163.4810462, "kind": "outer", "usd": 0.04687, "run": "seed3", "k": 5, "step": 1}
+{"t": 1798660165.1730494, "kind": "outer", "usd": 0.05777, "run": "seed3", "k": 5, "step": 2}
+{"t": 1798660166.9099443, "kind": "outer", "usd": 0.07064, "run": "seed3", "k": 5, "step": 3}
+{"t": 1798660168.5388541, "kind": "outer", "usd": 0.081205, "run": "seed3", "k": 5, "step": 4}
+{"t": 1798660169.9318893, "kind": "outer", "usd": 0.08375, "run": "seed3", "k": 5, "step": 5}
+{"t": 1798660171.363853, "kind": "outer", "usd": 0.085115, "run": "seed3", "k": 5, "step": 6}
+{"t": 1798660172.9638262, "kind": "outer", "usd": 0.086985, "run": "seed3", "k": 5, "step": 7}
+{"t": 1798660174.6154642, "kind": "outer", "usd": 0.087745, "run": "seed3", "k": 5, "step": 8}
+{"t": 1798660176.4926295, "kind": "outer", "usd": 0.11093, "run": "seed3", "k": 5, "step": 9}
+{"t": 1798660178.1895528, "kind": "outer", "usd": 0.11433, "run": "seed3", "k": 5, "step": 10}
+{"t": 1798660201.2340353, "kind": "outer", "usd": 0.23634, "run": "seed1", "k": 4, "step": 11}
+{"t": 1798660233.4366775, "kind": "outer", "usd": 0.296385, "run": "seed3", "k": 5, "step": 11}
+{"t": 1798660585.6829448, "kind": "inner", "usd": 1.233804, "run": "seed2", "candidate": "c004"}
+{"t": 1798660596.8719168, "kind": "outer", "usd": 0.034015, "run": "seed2", "k": 5, "step": 0}
+{"t": 1798660597.9859142, "kind": "outer", "usd": 0.03855, "run": "seed2", "k": 5, "step": 1}
+{"t": 1798660599.0091465, "kind": "outer", "usd": 0.039915, "run": "seed2", "k": 5, "step": 2}
+{"t": 1798660600.1315093, "kind": "outer", "usd": 0.04146, "run": "seed2", "k": 5, "step": 3}
+{"t": 1798660601.3416038, "kind": "outer", "usd": 0.04433, "run": "seed2", "k": 5, "step": 4}
+{"t": 1798660602.6318614, "kind": "outer", "usd": 0.05344, "run": "seed2", "k": 5, "step": 5}
+{"t": 1798660603.8201435, "kind": "outer", "usd": 0.06155, "run": "seed2", "k": 5, "step": 6}
+{"t": 1798660605.1140747, "kind": "outer", "usd": 0.06966, "run": "seed2", "k": 5, "step": 7}
+{"t": 1798660606.6491456, "kind": "outer", "usd": 0.07387, "run": "seed2", "k": 5, "step": 8}
+{"t": 1798660607.9569511, "kind": "outer", "usd": 0.07463, "run": "seed2", "k": 5, "step": 9}
+{"t": 1798660609.3186426, "kind": "outer", "usd": 0.082175, "run": "seed2", "k": 5, "step": 10}
+{"t": 1798660648.0845888, "kind": "outer", "usd": 0.20458, "run": "seed2", "k": 5, "step": 11}
+{"t": 1798662610.8676145, "kind": "inner", "usd": 1.225852, "run": "seed1", "candidate": "c004"}
+{"t": 1798662622.4183354, "kind": "outer", "usd": 0.0374, "run": "seed1", "k": 5, "step": 0}
+{"t": 1798662623.5893805, "kind": "outer", "usd": 0.042225, "run": "seed1", "k": 5, "step": 1}
+{"t": 1798662625.0748048, "kind": "outer", "usd": 0.054825, "run": "seed1", "k": 5, "step": 2}
+{"t": 1798662626.3620336, "kind": "outer", "usd": 0.06466, "run": "seed1", "k": 5, "step": 3}
+{"t": 1798662627.7358494, "kind": "outer", "usd": 0.0725, "run": "seed1", "k": 5, "step": 4}
+{"t": 1798662629.248214, "kind": "outer", "usd": 0.07542, "run": "seed1", "k": 5, "step": 5}
+{"t": 1798662630.6635635, "kind": "outer", "usd": 0.076205, "run": "seed1", "k": 5, "step": 6}
+{"t": 1798662632.0767107, "kind": "outer", "usd": 0.08639, "run": "seed1", "k": 5, "step": 7}
+{"t": 1798662633.7609138, "kind": "outer", "usd": 0.10743, "run": "seed1", "k": 5, "step": 8}
+{"t": 1798662635.0374537, "kind": "outer", "usd": 0.108795, "run": "seed1", "k": 5, "step": 9}
+{"t": 1798662636.5677116, "kind": "outer", "usd": 0.11064, "run": "seed1", "k": 5, "step": 10}
+{"t": 1798662638.0406246, "kind": "outer", "usd": 0.11091, "run": "seed1", "k": 5, "step": 11}
+{"t": 1798662692.6242628, "kind": "outer", "usd": 0.284655, "run": "seed1", "k": 5, "step": 12}
+{"t": 1798662774.1594956, "kind": "inner", "usd": 1.257094, "run": "seed3", "candidate": "c005"}
+{"t": 1798662784.6529644, "kind": "outer", "usd": 0.04282, "run": "seed3", "k": 6, "step": 0}
+{"t": 1798662785.7504451, "kind": "outer", "usd": 0.047365, "run": "seed3", "k": 6, "step": 1}
+{"t": 1798662787.0867162, "kind": "outer", "usd": 0.04873, "run": "seed3", "k": 6, "step": 2}
+{"t": 1798662788.108848, "kind": "outer", "usd": 0.050275, "run": "seed3", "k": 6, "step": 3}
+{"t": 1798662789.3585083, "kind": "outer", "usd": 0.053145, "run": "seed3", "k": 6, "step": 4}
+{"t": 1798662790.8643346, "kind": "outer", "usd": 0.06469, "run": "seed3", "k": 6, "step": 5}
+{"t": 1798662792.4758768, "kind": "outer", "usd": 0.07554, "run": "seed3", "k": 6, "step": 6}
+{"t": 1798662794.2788308, "kind": "outer", "usd": 0.08638, "run": "seed3", "k": 6, "step": 7}
+{"t": 1798662796.031925, "kind": "outer", "usd": 0.09935, "run": "seed3", "k": 6, "step": 8}
+{"t": 1798662797.5647993, "kind": "outer", "usd": 0.100085, "run": "seed3", "k": 6, "step": 9}
+{"t": 1798662798.927101, "kind": "outer", "usd": 0.10836, "run": "seed3", "k": 6, "step": 10}
+{"t": 1798662844.569761, "kind": "inner", "usd": 1.219353, "run": "seed2", "candidate": "c005"}
+{"t": 1798662855.294321, "kind": "outer", "usd": 0.03826, "run": "seed2", "k": 6, "step": 0}
+{"t": 1798662856.383422, "kind": "outer", "usd": 0.042815, "run": "seed2", "k": 6, "step": 1}
+{"t": 1798662857.5859852, "kind": "outer", "usd": 0.04418, "run": "seed2", "k": 6, "step": 2}
+{"t": 1798662858.7234225, "kind": "outer", "usd": 0.045725, "run": "seed2", "k": 6, "step": 3}
+{"t": 1798662860.0197895, "kind": "outer", "usd": 0.048595, "run": "seed2", "k": 6, "step": 4}
+{"t": 1798662861.2157164, "kind": "outer", "usd": 0.04937, "run": "seed2", "k": 6, "step": 5}
+{"t": 1798662861.3256507, "kind": "outer", "usd": 0.305425, "run": "seed3", "k": 6, "step": 11}
+{"t": 1798662862.803196, "kind": "outer", "usd": 0.059805, "run": "seed2", "k": 6, "step": 6}
+{"t": 1798662864.0253887, "kind": "outer", "usd": 0.068725, "run": "seed2", "k": 6, "step": 7}
+{"t": 1798662865.2795248, "kind": "outer", "usd": 0.078295, "run": "seed2", "k": 6, "step": 8}
+{"t": 1798662866.661213, "kind": "outer", "usd": 0.086315, "run": "seed2", "k": 6, "step": 9}
+{"t": 1798662867.9178448, "kind": "outer", "usd": 0.08677, "run": "seed2", "k": 6, "step": 10}
+{"t": 1798662897.3951702, "kind": "outer", "usd": 0.18193, "run": "seed2", "k": 6, "step": 11}
+{"t": 1798665173.357172, "kind": "inner", "usd": 1.226622, "run": "seed2", "candidate": "c006"}
+{"t": 1798665185.5201201, "kind": "outer", "usd": 0.039155, "run": "seed2", "k": 7, "step": 0}
+{"t": 1798665186.7532644, "kind": "outer", "usd": 0.04371, "run": "seed2", "k": 7, "step": 1}
+{"t": 1798665188.0090475, "kind": "outer", "usd": 0.045125, "run": "seed2", "k": 7, "step": 2}
+{"t": 1798665189.208628, "kind": "outer", "usd": 0.04767, "run": "seed2", "k": 7, "step": 3}
+{"t": 1798665190.5767982, "kind": "outer", "usd": 0.04949, "run": "seed2", "k": 7, "step": 4}
+{"t": 1798665191.8395817, "kind": "outer", "usd": 0.050265, "run": "seed2", "k": 7, "step": 5}
+{"t": 1798665193.5818713, "kind": "outer", "usd": 0.0607, "run": "seed2", "k": 7, "step": 6}
+{"t": 1798665195.0276585, "kind": "outer", "usd": 0.06848, "run": "seed2", "k": 7, "step": 7}
+{"t": 1798665196.4195662, "kind": "outer", "usd": 0.0765, "run": "seed2", "k": 7, "step": 8}
+{"t": 1798665198.1271968, "kind": "outer", "usd": 0.084905, "run": "seed2", "k": 7, "step": 9}
+{"t": 1798665199.891509, "kind": "outer", "usd": 0.099005, "run": "seed2", "k": 7, "step": 10}
+{"t": 1798665233.1274626, "kind": "outer", "usd": 0.20592, "run": "seed2", "k": 7, "step": 11}
+{"t": 1798665427.7940707, "kind": "inner", "usd": 1.243218, "run": "seed3", "candidate": "c006"}
+{"t": 1798665438.4563985, "kind": "outer", "usd": 0.043595, "run": "seed3", "k": 7, "step": 0}
+{"t": 1798665439.617934, "kind": "outer", "usd": 0.04821, "run": "seed3", "k": 7, "step": 1}
+{"t": 1798665441.3290775, "kind": "outer", "usd": 0.05283, "run": "seed3", "k": 7, "step": 2}
+{"t": 1798665442.621047, "kind": "outer", "usd": 0.05771, "run": "seed3", "k": 7, "step": 3}
+{"t": 1798665444.2683554, "kind": "outer", "usd": 0.069255, "run": "seed3", "k": 7, "step": 4}
+{"t": 1798665445.8791766, "kind": "outer", "usd": 0.080105, "run": "seed3", "k": 7, "step": 5}
+{"t": 1798665447.6871767, "kind": "outer", "usd": 0.090945, "run": "seed3", "k": 7, "step": 6}
+{"t": 1798665449.552741, "kind": "outer", "usd": 0.10519, "run": "seed3", "k": 7, "step": 7}
+{"t": 1798665451.100147, "kind": "outer", "usd": 0.113055, "run": "seed3", "k": 7, "step": 8}
+{"t": 1798665453.4299345, "kind": "outer", "usd": 0.136165, "run": "seed3", "k": 7, "step": 9}
+{"t": 1798665455.7269874, "kind": "outer", "usd": 0.147325, "run": "seed3", "k": 7, "step": 10}
+{"t": 1798665513.3739624, "kind": "outer", "usd": 0.32521, "run": "seed3", "k": 7, "step": 11}
+{"t": 1798665823.8449013, "kind": "inner", "usd": 1.246838, "run": "seed1", "candidate": "c005"}
+{"t": 1798665834.7348692, "kind": "outer", "usd": 0.03823, "run": "seed1", "k": 6, "step": 0}
+{"t": 1798665835.9180455, "kind": "outer", "usd": 0.043055, "run": "seed1", "k": 6, "step": 1}
+{"t": 1798665837.4650173, "kind": "outer", "usd": 0.055655, "run": "seed1", "k": 6, "step": 2}
+{"t": 1798665838.7754245, "kind": "outer", "usd": 0.06549, "run": "seed1", "k": 6, "step": 3}
+{"t": 1798665840.3091893, "kind": "outer", "usd": 0.073605, "run": "seed1", "k": 6, "step": 4}
+{"t": 1798665841.9157937, "kind": "outer", "usd": 0.074085, "run": "seed1", "k": 6, "step": 5}
+{"t": 1798665843.1959617, "kind": "outer", "usd": 0.074635, "run": "seed1", "k": 6, "step": 6}
+{"t": 1798665844.6130853, "kind": "outer", "usd": 0.07748, "run": "seed1", "k": 6, "step": 7}
+{"t": 1798665846.42945, "kind": "outer", "usd": 0.077975, "run": "seed1", "k": 6, "step": 8}
+{"t": 1798665847.856668, "kind": "outer", "usd": 0.08717, "run": "seed1", "k": 6, "step": 9}
+{"t": 1798665849.4943798, "kind": "outer", "usd": 0.097355, "run": "seed1", "k": 6, "step": 10}
+{"t": 1798665888.695234, "kind": "outer", "usd": 0.223615, "run": "seed1", "k": 6, "step": 11}
+{"t": 1798667834.5360522, "kind": "inner", "usd": 1.228543, "run": "seed2", "candidate": "c007"}
+{"t": 1798667846.3816772, "kind": "outer", "usd": 0.03995, "run": "seed2", "k": 8, "step": 0}
+{"t": 1798667847.714927, "kind": "outer", "usd": 0.044505, "run": "seed2", "k": 8, "step": 1}
+{"t": 1798667848.9276, "kind": "outer", "usd": 0.04592, "run": "seed2", "k": 8, "step": 2}
+{"t": 1798667850.0825996, "kind": "outer", "usd": 0.048465, "run": "seed2", "k": 8, "step": 3}
+{"t": 1798667851.4220922, "kind": "outer", "usd": 0.050235, "run": "seed2", "k": 8, "step": 4}
+{"t": 1798667853.2884116, "kind": "outer", "usd": 0.06072, "run": "seed2", "k": 8, "step": 5}
+{"t": 1798667854.7452118, "kind": "outer", "usd": 0.06869, "run": "seed2", "k": 8, "step": 6}
+{"t": 1798667856.3461227, "kind": "outer", "usd": 0.07647, "run": "seed2", "k": 8, "step": 7}
+{"t": 1798667857.8356462, "kind": "outer", "usd": 0.08465, "run": "seed2", "k": 8, "step": 8}
+{"t": 1798667859.5877845, "kind": "outer", "usd": 0.08945, "run": "seed2", "k": 8, "step": 9}
+{"t": 1798667861.5159438, "kind": "outer", "usd": 0.09983, "run": "seed2", "k": 8, "step": 10}
+{"t": 1798667867.719385, "kind": "inner", "usd": 1.224959, "run": "seed1", "candidate": "c006"}
+{"t": 1798667874.4135642, "kind": "inner", "usd": 1.246486, "run": "seed3", "candidate": "c007"}
+{"t": 1798667878.0274258, "kind": "outer", "usd": 0.039035, "run": "seed1", "k": 7, "step": 0}
+{"t": 1798667879.296691, "kind": "outer", "usd": 0.04386, "run": "seed1", "k": 7, "step": 1}
+{"t": 1798667881.0031152, "kind": "outer", "usd": 0.05646, "run": "seed1", "k": 7, "step": 2}
+{"t": 1798667882.251912, "kind": "outer", "usd": 0.066295, "run": "seed1", "k": 7, "step": 3}
+{"t": 1798667883.646828, "kind": "outer", "usd": 0.074925, "run": "seed1", "k": 7, "step": 4}
+{"t": 1798667884.4922504, "kind": "outer", "usd": 0.044455, "run": "seed3", "k": 8, "step": 0}
+{"t": 1798667885.2375338, "kind": "outer", "usd": 0.07777, "run": "seed1", "k": 7, "step": 5}
+{"t": 1798667885.7749875, "kind": "outer", "usd": 0.04905, "run": "seed3", "k": 8, "step": 1}
+{"t": 1798667886.8936412, "kind": "outer", "usd": 0.09598, "run": "seed1", "k": 7, "step": 6}
+{"t": 1798667887.0050967, "kind": "outer", "usd": 0.051895, "run": "seed3", "k": 8, "step": 2}
+{"t": 1798667888.16894, "kind": "outer", "usd": 0.10057, "run": "seed1", "k": 7, "step": 7}
+{"t": 1798667888.5981874, "kind": "outer", "usd": 0.075055, "run": "seed3", "k": 8, "step": 3}
+{"t": 1798667889.567156, "kind": "outer", "usd": 0.105385, "run": "seed1", "k": 7, "step": 8}
+{"t": 1798667890.239831, "kind": "outer", "usd": 0.087975, "run": "seed3", "k": 8, "step": 4}
+{"t": 1798667891.423097, "kind": "outer", "usd": 0.12675, "run": "seed1", "k": 7, "step": 9}
+{"t": 1798667891.8864124, "kind": "outer", "usd": 0.09957, "run": "seed3", "k": 8, "step": 5}
+{"t": 1798667893.1195242, "kind": "outer", "usd": 0.135995, "run": "seed1", "k": 7, "step": 10}
+{"t": 1798667893.4302275, "kind": "outer", "usd": 0.113695, "run": "seed3", "k": 8, "step": 6}
+{"t": 1798667894.8544507, "kind": "outer", "usd": 0.11856, "run": "seed3", "k": 8, "step": 7}
+{"t": 1798667896.6156971, "kind": "outer", "usd": 0.132835, "run": "seed3", "k": 8, "step": 8}
+{"t": 1798667897.0264173, "kind": "outer", "usd": 0.20668, "run": "seed2", "k": 8, "step": 11}
+{"t": 1798667898.5902405, "kind": "outer", "usd": 0.143785, "run": "seed3", "k": 8, "step": 9}
+{"t": 1798667900.118858, "kind": "outer", "usd": 0.14457, "run": "seed3", "k": 8, "step": 10}
+{"t": 1798667941.170781, "kind": "outer", "usd": 0.28492, "run": "seed1", "k": 7, "step": 11}
+{"t": 1798667953.1330209, "kind": "outer", "usd": 0.31626, "run": "seed3", "k": 8, "step": 11}
+{"t": 1798670435.674685, "kind": "inner", "usd": 1.219381, "run": "seed1", "candidate": "c007"}
+{"t": 1798670446.7123418, "kind": "outer", "usd": 0.039865, "run": "seed1", "k": 8, "step": 0}
+{"t": 1798670447.8483646, "kind": "outer", "usd": 0.04469, "run": "seed1", "k": 8, "step": 1}
+{"t": 1798670449.3410962, "kind": "outer", "usd": 0.05729, "run": "seed1", "k": 8, "step": 2}
+{"t": 1798670450.6281168, "kind": "outer", "usd": 0.067125, "run": "seed1", "k": 8, "step": 3}
+{"t": 1798670452.16456, "kind": "outer", "usd": 0.07608, "run": "seed1", "k": 8, "step": 4}
+{"t": 1798670453.5070128, "kind": "outer", "usd": 0.07659, "run": "seed1", "k": 8, "step": 5}
+{"t": 1798670454.932398, "kind": "outer", "usd": 0.079435, "run": "seed1", "k": 8, "step": 6}
+{"t": 1798670456.6015255, "kind": "outer", "usd": 0.09792, "run": "seed1", "k": 8, "step": 7}
+{"t": 1798670458.1741405, "kind": "outer", "usd": 0.10137, "run": "seed1", "k": 8, "step": 8}
+{"t": 1798670459.587234, "kind": "outer", "usd": 0.110515, "run": "seed1", "k": 8, "step": 9}
+{"t": 1798670461.2300417, "kind": "outer", "usd": 0.120945, "run": "seed1", "k": 8, "step": 10}
+{"t": 1798670506.6617854, "kind": "outer", "usd": 0.25992, "run": "seed1", "k": 8, "step": 11}
+{"t": 1798670511.8396933, "kind": "inner", "usd": 1.243451, "run": "seed2", "candidate": "c008"}
+{"t": 1798670522.254612, "kind": "outer", "usd": 0.040895, "run": "seed2", "k": 9, "step": 0}
+{"t": 1798670523.3590603, "kind": "outer", "usd": 0.04545, "run": "seed2", "k": 9, "step": 1}
+{"t": 1798670524.563373, "kind": "outer", "usd": 0.046815, "run": "seed2", "k": 9, "step": 2}
+{"t": 1798670525.728528, "kind": "outer", "usd": 0.04836, "run": "seed2", "k": 9, "step": 3}
+{"t": 1798670526.9972944, "kind": "outer", "usd": 0.05123, "run": "seed2", "k": 9, "step": 4}
+{"t": 1798670528.2830794, "kind": "outer", "usd": 0.0592, "run": "seed2", "k": 9, "step": 5}
+{"t": 1798670529.816293, "kind": "outer", "usd": 0.069635, "run": "seed2", "k": 9, "step": 6}
+{"t": 1798670531.1484482, "kind": "outer", "usd": 0.077365, "run": "seed2", "k": 9, "step": 7}
+{"t": 1798670532.637589, "kind": "outer", "usd": 0.0871, "run": "seed2", "k": 9, "step": 8}
+{"t": 1798670534.0718975, "kind": "outer", "usd": 0.095505, "run": "seed2", "k": 9, "step": 9}
+{"t": 1798670535.8226051, "kind": "outer", "usd": 0.109855, "run": "seed2", "k": 9, "step": 10}
+{"t": 1798670564.1742513, "kind": "inner", "usd": 1.250859, "run": "seed3", "candidate": "c008"}
+{"t": 1798670570.6878319, "kind": "outer", "usd": 0.218495, "run": "seed2", "k": 9, "step": 11}
+{"t": 1798670575.2846594, "kind": "outer", "usd": 0.04533, "run": "seed3", "k": 9, "step": 0}
+{"t": 1798670576.642278, "kind": "outer", "usd": 0.0502, "run": "seed3", "k": 9, "step": 1}
+{"t": 1798670578.4076574, "kind": "outer", "usd": 0.06312, "run": "seed3", "k": 9, "step": 2}
+{"t": 1798670580.1717446, "kind": "outer", "usd": 0.074665, "run": "seed3", "k": 9, "step": 3}
+{"t": 1798670581.9296718, "kind": "outer", "usd": 0.085515, "run": "seed3", "k": 9, "step": 4}
+{"t": 1798670583.6261263, "kind": "outer", "usd": 0.09608, "run": "seed3", "k": 9, "step": 5}
+{"t": 1798670585.2417924, "kind": "outer", "usd": 0.098925, "run": "seed3", "k": 9, "step": 6}
+{"t": 1798670587.1655025, "kind": "outer", "usd": 0.12176, "run": "seed3", "k": 9, "step": 7}
+{"t": 1798670588.92075, "kind": "outer", "usd": 0.123125, "run": "seed3", "k": 9, "step": 8}
+{"t": 1798670590.887711, "kind": "outer", "usd": 0.124995, "run": "seed3", "k": 9, "step": 9}
+{"t": 1798670592.6087008, "kind": "outer", "usd": 0.12578, "run": "seed3", "k": 9, "step": 10}
+{"t": 1798670647.1112473, "kind": "outer", "usd": 0.29937, "run": "seed3", "k": 9, "step": 11}
+{"t": 1798673007.56695, "kind": "inner", "usd": 1.241957, "run": "seed1", "candidate": "c008"}
+{"t": 1798673018.761204, "kind": "outer", "usd": 0.04357, "run": "seed1", "k": 9, "step": 0}
+{"t": 1798673020.023813, "kind": "outer", "usd": 0.048365, "run": "seed1", "k": 9, "step": 1}
+{"t": 1798673021.778149, "kind": "outer", "usd": 0.05913, "run": "seed1", "k": 9, "step": 2}
+{"t": 1798673023.224951, "kind": "outer", "usd": 0.0694, "run": "seed1", "k": 9, "step": 3}
+{"t": 1798673024.607743, "kind": "outer", "usd": 0.07957, "run": "seed1", "k": 9, "step": 4}
+{"t": 1798673026.0547354, "kind": "outer", "usd": 0.087335, "run": "seed1", "k": 9, "step": 5}
+{"t": 1798673027.3369703, "kind": "outer", "usd": 0.087845, "run": "seed1", "k": 9, "step": 6}
+{"t": 1798673028.7931123, "kind": "outer", "usd": 0.09069, "run": "seed1", "k": 9, "step": 7}
+{"t": 1798673038.19193, "kind": "inner", "usd": 1.218417, "run": "seed2", "candidate": "c009"}
+{"t": 1798673048.8200202, "kind": "outer", "usd": 0.04223, "run": "seed2", "k": 10, "step": 0}
+{"t": 1798673050.0146592, "kind": "outer", "usd": 0.04702, "run": "seed2", "k": 10, "step": 1}
+{"t": 1798673051.202482, "kind": "outer", "usd": 0.05566, "run": "seed2", "k": 10, "step": 2}
+{"t": 1798673052.439221, "kind": "outer", "usd": 0.06474, "run": "seed2", "k": 10, "step": 3}
+{"t": 1798673053.8318355, "kind": "outer", "usd": 0.072825, "run": "seed2", "k": 10, "step": 4}
+{"t": 1798673055.2504847, "kind": "outer", "usd": 0.08252, "run": "seed2", "k": 10, "step": 5}
+{"t": 1798673056.7801995, "kind": "outer", "usd": 0.085365, "run": "seed2", "k": 10, "step": 6}
+{"t": 1798673058.6895258, "kind": "outer", "usd": 0.100455, "run": "seed2", "k": 10, "step": 7}
+{"t": 1798673084.2408032, "kind": "outer", "usd": 0.279485, "run": "seed1", "k": 9, "step": 8}
+{"t": 1798673096.2688537, "kind": "outer", "usd": 0.218215, "run": "seed2", "k": 10, "step": 8}
+{"t": 1798673152.923222, "kind": "inner", "usd": 1.249789, "run": "seed3", "candidate": "c009"}
+{"t": 1798673163.3981223, "kind": "outer", "usd": 0.047255, "run": "seed3", "k": 10, "step": 0}
+{"t": 1798673164.4873145, "kind": "outer", "usd": 0.05188, "run": "seed3", "k": 10, "step": 1}
+{"t": 1798673165.6625588, "kind": "outer", "usd": 0.0565, "run": "seed3", "k": 10, "step": 2}
+{"t": 1798673166.9099085, "kind": "outer", "usd": 0.06133, "run": "seed3", "k": 10, "step": 3}
+{"t": 1798673168.1469266, "kind": "outer", "usd": 0.069825, "run": "seed3", "k": 10, "step": 4}
+{"t": 1798673169.9138892, "kind": "outer", "usd": 0.082365, "run": "seed3", "k": 10, "step": 5}
+{"t": 1798673171.5060298, "kind": "outer", "usd": 0.095935, "run": "seed3", "k": 10, "step": 6}
+{"t": 1798673173.0514443, "kind": "outer", "usd": 0.10663, "run": "seed3", "k": 10, "step": 7}
+{"t": 1798673174.6355267, "kind": "outer", "usd": 0.10716, "run": "seed3", "k": 10, "step": 8}
+{"t": 1798673176.0365329, "kind": "outer", "usd": 0.10767, "run": "seed3", "k": 10, "step": 9}
+{"t": 1798673177.383818, "kind": "outer", "usd": 0.110515, "run": "seed3", "k": 10, "step": 10}
+{"t": 1798673226.262546, "kind": "outer", "usd": 0.269525, "run": "seed3", "k": 10, "step": 11}
+{"t": 1798675506.6691313, "kind": "inner", "usd": 1.219494, "run": "seed1", "candidate": "c009"}
+{"t": 1798675517.7370343, "kind": "outer", "usd": 0.044445, "run": "seed1", "k": 10, "step": 0}
+{"t": 1798675518.9584045, "kind": "outer", "usd": 0.04924, "run": "seed1", "k": 10, "step": 1}
+{"t": 1798675520.597356, "kind": "outer", "usd": 0.060005, "run": "seed1", "k": 10, "step": 2}
+{"t": 1798675522.027276, "kind": "outer", "usd": 0.070225, "run": "seed1", "k": 10, "step": 3}
+{"t": 1798675523.5181658, "kind": "outer", "usd": 0.080445, "run": "seed1", "k": 10, "step": 4}
+{"t": 1798675525.0782466, "kind": "outer", "usd": 0.08819, "run": "seed1", "k": 10, "step": 5}
+{"t": 1798675526.435537, "kind": "outer", "usd": 0.08895, "run": "seed1", "k": 10, "step": 6}
+{"t": 1798675528.0086896, "kind": "outer", "usd": 0.10992, "run": "seed1", "k": 10, "step": 7}
+{"t": 1798675529.5443177, "kind": "outer", "usd": 0.11274, "run": "seed1", "k": 10, "step": 8}
+{"t": 1798675531.0303109, "kind": "outer", "usd": 0.120405, "run": "seed1", "k": 10, "step": 9}
+{"t": 1798675544.1071606, "kind": "outer", "usd": 0.149815, "run": "seed1", "k": 10, "step": 10}
+{"t": 1798675588.7248802, "kind": "inner", "usd": 1.237677, "run": "seed3", "candidate": "c010"}
+{"t": 1798675596.1612852, "kind": "outer", "usd": 0.298015, "run": "seed1", "k": 10, "step": 11}
+{"t": 1798675599.2917762, "kind": "outer", "usd": 0.048105, "run": "seed3", "k": 11, "step": 0}
+{"t": 1798675600.4699466, "kind": "outer", "usd": 0.052655, "run": "seed3", "k": 11, "step": 1}
+{"t": 1798675601.695222, "kind": "outer", "usd": 0.054295, "run": "seed3", "k": 11, "step": 2}
+{"t": 1798675603.060444, "kind": "outer", "usd": 0.06279, "run": "seed3", "k": 11, "step": 3}
+{"t": 1798675604.6375918, "kind": "outer", "usd": 0.07533, "run": "seed3", "k": 11, "step": 4}
+{"t": 1798675606.2088425, "kind": "outer", "usd": 0.0889, "run": "seed3", "k": 11, "step": 5}
+{"t": 1798675607.8110845, "kind": "outer", "usd": 0.099595, "run": "seed3", "k": 11, "step": 6}
+{"t": 1798675609.2163525, "kind": "outer", "usd": 0.10037, "run": "seed3", "k": 11, "step": 7}
+{"t": 1798675610.5975327, "kind": "outer", "usd": 0.10868, "run": "seed3", "k": 11, "step": 8}
+{"t": 1798675612.3387196, "kind": "outer", "usd": 0.135705, "run": "seed3", "k": 11, "step": 9}
+{"t": 1798675614.3600676, "kind": "outer", "usd": 0.16036, "run": "seed3", "k": 11, "step": 10}
+{"t": 1798675661.8401644, "kind": "outer", "usd": 0.32, "run": "seed3", "k": 11, "step": 11}
+{"t": 1798675728.8226686, "kind": "inner", "usd": 1.22175, "run": "seed2", "candidate": "c010"}
+{"t": 1798675739.938766, "kind": "outer", "usd": 0.04317, "run": "seed2", "k": 11, "step": 0}
+{"t": 1798675741.2780917, "kind": "outer", "usd": 0.04796, "run": "seed2", "k": 11, "step": 1}
+{"t": 1798675742.5147452, "kind": "outer", "usd": 0.0566, "run": "seed2", "k": 11, "step": 2}
+{"t": 1798675744.014733, "kind": "outer", "usd": 0.06652, "run": "seed2", "k": 11, "step": 3}
+{"t": 1798675745.7268476, "kind": "outer", "usd": 0.07433, "run": "seed2", "k": 11, "step": 4}
+{"t": 1798675747.2485125, "kind": "outer", "usd": 0.083185, "run": "seed2", "k": 11, "step": 5}
+{"t": 1798675748.8915064, "kind": "outer", "usd": 0.08603, "run": "seed2", "k": 11, "step": 6}
+{"t": 1798675750.8129776, "kind": "outer", "usd": 0.10112, "run": "seed2", "k": 11, "step": 7}
+{"t": 1798675752.5954056, "kind": "outer", "usd": 0.101855, "run": "seed2", "k": 11, "step": 8}
+{"t": 1798675754.1324577, "kind": "outer", "usd": 0.111755, "run": "seed2", "k": 11, "step": 9}
+{"t": 1798675755.79398, "kind": "outer", "usd": 0.119865, "run": "seed2", "k": 11, "step": 10}
+{"t": 1798675783.1704152, "kind": "outer", "usd": 0.04534, "run": "seed1", "k": 11, "step": 0}
+{"t": 1798675784.414446, "kind": "outer", "usd": 0.050185, "run": "seed1", "k": 11, "step": 1}
+{"t": 1798675785.9503493, "kind": "outer", "usd": 0.060355, "run": "seed1", "k": 11, "step": 2}
+{"t": 1798675787.54654, "kind": "outer", "usd": 0.07107, "run": "seed1", "k": 11, "step": 3}
+{"t": 1798675789.004367, "kind": "outer", "usd": 0.078835, "run": "seed1", "k": 11, "step": 4}
+{"t": 1798675790.3392718, "kind": "outer", "usd": 0.07962, "run": "seed1", "k": 11, "step": 5}
+{"t": 1798675791.8417237, "kind": "outer", "usd": 0.089615, "run": "seed1", "k": 11, "step": 6}
+{"t": 1798675793.432011, "kind": "outer", "usd": 0.09246, "run": "seed1", "k": 11, "step": 7}
+{"t": 1798675795.1197164, "kind": "outer", "usd": 0.113655, "run": "seed1", "k": 11, "step": 8}
+{"t": 1798675796.5200481, "kind": "outer", "usd": 0.121025, "run": "seed1", "k": 11, "step": 9}
+{"t": 1798675797.887762, "kind": "outer", "usd": 0.122665, "run": "seed1", "k": 11, "step": 10}
+{"t": 1798675800.0925658, "kind": "outer", "usd": 0.254335, "run": "seed2", "k": 11, "step": 11}
+{"t": 1798675848.5376828, "kind": "outer", "usd": 0.28122, "run": "seed1", "k": 11, "step": 11}
+{"t": 1798677752.7400846, "kind": "inner", "usd": 1.240217, "run": "seed3", "candidate": "c011"}
+{"t": 1798677763.3161747, "kind": "outer", "usd": 0.05158, "run": "seed3", "k": 12, "step": 0}
+{"t": 1798677764.737484, "kind": "outer", "usd": 0.05643, "run": "seed3", "k": 12, "step": 1}
+{"t": 1798677766.5464041, "kind": "outer", "usd": 0.068205, "run": "seed3", "k": 12, "step": 2}
+{"t": 1798677768.2829127, "kind": "outer", "usd": 0.081495, "run": "seed3", "k": 12, "step": 3}
+{"t": 1798677770.2882168, "kind": "outer", "usd": 0.092335, "run": "seed3", "k": 12, "step": 4}
+{"t": 1798677772.148323, "kind": "outer", "usd": 0.10584, "run": "seed3", "k": 12, "step": 5}
+{"t": 1798677773.7052078, "kind": "outer", "usd": 0.106615, "run": "seed3", "k": 12, "step": 6}
+{"t": 1798677775.5079556, "kind": "outer", "usd": 0.119005, "run": "seed3", "k": 12, "step": 7}
+{"t": 1798677777.401274, "kind": "outer", "usd": 0.129945, "run": "seed3", "k": 12, "step": 8}
+{"t": 1798677779.4274812, "kind": "outer", "usd": 0.15592, "run": "seed3", "k": 12, "step": 9}
+{"t": 1798677781.326286, "kind": "outer", "usd": 0.160045, "run": "seed3", "k": 12, "step": 10}
+{"t": 1798677838.8345091, "kind": "outer", "usd": 0.34295, "run": "seed3", "k": 12, "step": 11}
+{"t": 1798678305.5280914, "kind": "inner", "usd": 1.23474, "run": "seed2", "candidate": "c011"}
+{"t": 1798678316.0374072, "kind": "outer", "usd": 0.043985, "run": "seed2", "k": 12, "step": 0}
+{"t": 1798678317.1170464, "kind": "outer", "usd": 0.0485, "run": "seed2", "k": 12, "step": 1}
+{"t": 1798678318.1750686, "kind": "outer", "usd": 0.049865, "run": "seed2", "k": 12, "step": 2}
+{"t": 1798678319.194619, "kind": "outer", "usd": 0.05141, "run": "seed2", "k": 12, "step": 3}
+{"t": 1798678320.3483737, "kind": "outer", "usd": 0.05428, "run": "seed2", "k": 12, "step": 4}
+{"t": 1798678321.6121614, "kind": "outer", "usd": 0.05476, "run": "seed2", "k": 12, "step": 5}
+{"t": 1798678322.806108, "kind": "outer", "usd": 0.06468, "run": "seed2", "k": 12, "step": 6}
+{"t": 1798678324.0473764, "kind": "outer", "usd": 0.07327, "run": "seed2", "k": 12, "step": 7}
+{"t": 1798678325.6078303, "kind": "outer", "usd": 0.08113, "run": "seed2", "k": 12, "step": 8}
+{"t": 1798678326.9979656, "kind": "outer", "usd": 0.081915, "run": "seed2", "k": 12, "step": 9}
+{"t": 1798678328.4296598, "kind": "outer", "usd": 0.082715, "run": "seed2", "k": 12, "step": 10}
+{"t": 1798678362.1835828, "kind": "outer", "usd": 0.188325, "run": "seed2", "k": 12, "step": 11}
+{"t": 1798678667.586067, "kind": "inner", "usd": 1.155367, "run": "seed1", "candidate": "c011"}
+{"t": 1798678679.2284427, "kind": "outer", "usd": 0.04628, "run": "seed1", "k": 12, "step": 0}
+{"t": 1798678680.510061, "kind": "outer", "usd": 0.051075, "run": "seed1", "k": 12, "step": 1}
+{"t": 1798678682.2689679, "kind": "outer", "usd": 0.06184, "run": "seed1", "k": 12, "step": 2}
+{"t": 1798678683.884938, "kind": "outer", "usd": 0.07211, "run": "seed1", "k": 12, "step": 3}
+{"t": 1798678685.7396204, "kind": "outer", "usd": 0.08228, "run": "seed1", "k": 12, "step": 4}
+{"t": 1798678687.3556247, "kind": "outer", "usd": 0.09002, "run": "seed1", "k": 12, "step": 5}
+{"t": 1798678688.8644278, "kind": "outer", "usd": 0.093195, "run": "seed1", "k": 12, "step": 6}
+{"t": 1798678690.2682137, "kind": "outer", "usd": 0.09574, "run": "seed1", "k": 12, "step": 7}
+{"t": 1798678691.6606207, "kind": "outer", "usd": 0.097105, "run": "seed1", "k": 12, "step": 8}
+{"t": 1798678693.2619126, "kind": "outer", "usd": 0.098975, "run": "seed1", "k": 12, "step": 9}
+{"t": 1798678694.8597233, "kind": "outer", "usd": 0.09976, "run": "seed1", "k": 12, "step": 10}
+{"t": 1798678748.9968355, "kind": "outer", "usd": 0.2723, "run": "seed1", "k": 12, "step": 11}
+{"t": 1798680211.6660326, "kind": "inner", "usd": 1.240454, "run": "seed3", "candidate": "c012"}
+{"t": 1798680222.8981035, "kind": "outer", "usd": 0.052485, "run": "seed3", "k": 13, "step": 0}
+{"t": 1798680224.3190722, "kind": "outer", "usd": 0.057335, "run": "seed3", "k": 13, "step": 1}
+{"t": 1798680226.0945551, "kind": "outer", "usd": 0.069775, "run": "seed3", "k": 13, "step": 2}
+{"t": 1798680227.801733, "kind": "outer", "usd": 0.083065, "run": "seed3", "k": 13, "step": 3}
+{"t": 1798680229.6961684, "kind": "outer", "usd": 0.09403, "run": "seed3", "k": 13, "step": 4}
+{"t": 1798680231.9882426, "kind": "outer", "usd": 0.107485, "run": "seed3", "k": 13, "step": 5}
+{"t": 1798680233.6836293, "kind": "outer", "usd": 0.11921, "run": "seed3", "k": 13, "step": 6}
+{"t": 1798680235.5169156, "kind": "outer", "usd": 0.130025, "run": "seed3", "k": 13, "step": 7}
+{"t": 1798680237.3249147, "kind": "outer", "usd": 0.156, "run": "seed3", "k": 13, "step": 8}
+{"t": 1798680239.1724355, "kind": "outer", "usd": 0.160175, "run": "seed3", "k": 13, "step": 9}
+{"t": 1798680240.6679366, "kind": "outer", "usd": 0.160675, "run": "seed3", "k": 13, "step": 10}
+{"t": 1798680300.6968474, "kind": "outer", "usd": 0.35855, "run": "seed3", "k": 13, "step": 11}
+{"t": 1798680572.8983893, "kind": "inner", "usd": 1.236092, "run": "seed2", "candidate": "c012"}
+{"t": 1798680583.6886902, "kind": "outer", "usd": 0.044755, "run": "seed2", "k": 13, "step": 0}
+{"t": 1798680584.9134545, "kind": "outer", "usd": 0.04927, "run": "seed2", "k": 13, "step": 1}
+{"t": 1798680585.9870918, "kind": "outer", "usd": 0.050685, "run": "seed2", "k": 13, "step": 2}
+{"t": 1798680587.0406313, "kind": "outer", "usd": 0.05323, "run": "seed2", "k": 13, "step": 3}
+{"t": 1798680588.3153317, "kind": "outer", "usd": 0.055, "run": "seed2", "k": 13, "step": 4}
+{"t": 1798680589.6544363, "kind": "outer", "usd": 0.06364, "run": "seed2", "k": 13, "step": 5}
+{"t": 1798680590.9999835, "kind": "outer", "usd": 0.07356, "run": "seed2", "k": 13, "step": 6}
+{"t": 1798680592.3295796, "kind": "outer", "usd": 0.08137, "run": "seed2", "k": 13, "step": 7}
+{"t": 1798680593.6617832, "kind": "outer", "usd": 0.0905, "run": "seed2", "k": 13, "step": 8}
+{"t": 1798680595.0573044, "kind": "outer", "usd": 0.09972, "run": "seed2", "k": 13, "step": 9}
+{"t": 1798680596.4953468, "kind": "outer", "usd": 0.10048, "run": "seed2", "k": 13, "step": 10}
+{"t": 1798680631.9562232, "kind": "outer", "usd": 0.211965, "run": "seed2", "k": 13, "step": 11}
+{"t": 1798681009.8647654, "kind": "inner", "usd": 1.22778, "run": "seed1", "candidate": "c012"}
+{"t": 1798681020.3362613, "kind": "outer", "usd": 0.047175, "run": "seed1", "k": 13, "step": 0}
+{"t": 1798681021.5621018, "kind": "outer", "usd": 0.05197, "run": "seed1", "k": 13, "step": 1}
+{"t": 1798681023.1072013, "kind": "outer", "usd": 0.062735, "run": "seed1", "k": 13, "step": 2}
+{"t": 1798681024.5119715, "kind": "outer", "usd": 0.072955, "run": "seed1", "k": 13, "step": 3}
+{"t": 1798681025.9809039, "kind": "outer", "usd": 0.083175, "run": "seed1", "k": 13, "step": 4}
+{"t": 1798681027.5023954, "kind": "outer", "usd": 0.09094, "run": "seed1", "k": 13, "step": 5}
+{"t": 1798681028.7745032, "kind": "outer", "usd": 0.09145, "run": "seed1", "k": 13, "step": 6}
+{"t": 1798681030.1751587, "kind": "outer", "usd": 0.094295, "run": "seed1", "k": 13, "step": 7}
+{"t": 1798681031.879455, "kind": "outer", "usd": 0.115215, "run": "seed1", "k": 13, "step": 8}
+{"t": 1798681033.1929357, "kind": "outer", "usd": 0.11658, "run": "seed1", "k": 13, "step": 9}
+{"t": 1798681034.5998805, "kind": "outer", "usd": 0.118425, "run": "seed1", "k": 13, "step": 10}
+{"t": 1798681085.7260377, "kind": "outer", "usd": 0.27882, "run": "seed1", "k": 13, "step": 11}
+{"t": 1798682823.620128, "kind": "inner", "usd": 1.241087, "run": "seed3", "candidate": "c013"}
+{"t": 1798682835.1216896, "kind": "outer", "usd": 0.053345, "run": "seed3", "k": 14, "step": 0}
+{"t": 1798682836.5136082, "kind": "outer", "usd": 0.058195, "run": "seed3", "k": 14, "step": 1}
+{"t": 1798682838.2547896, "kind": "outer", "usd": 0.070635, "run": "seed3", "k": 14, "step": 2}
+{"t": 1798682840.0018692, "kind": "outer", "usd": 0.08409, "run": "seed3", "k": 14, "step": 3}
+{"t": 1798682841.828053, "kind": "outer", "usd": 0.09488, "run": "seed3", "k": 14, "step": 4}
+{"t": 1798682843.7085826, "kind": "outer", "usd": 0.106655, "run": "seed3", "k": 14, "step": 5}
+{"t": 1798682845.470886, "kind": "outer", "usd": 0.119945, "run": "seed3", "k": 14, "step": 6}
+{"t": 1798682847.7132576, "kind": "outer", "usd": 0.13096, "run": "seed3", "k": 14, "step": 7}
+{"t": 1798682849.500919, "kind": "outer", "usd": 0.13172, "run": "seed3", "k": 14, "step": 8}
+{"t": 1798682851.5178535, "kind": "outer", "usd": 0.157695, "run": "seed3", "k": 14, "step": 9}
+{"t": 1798682925.9071662, "kind": "outer", "usd": 0.38162, "run": "seed3", "k": 14, "step": 10}
+{"t": 1798683149.5017412, "kind": "inner", "usd": 1.153678, "run": "seed1", "candidate": "c013"}
+{"t": 1798683151.2056117, "kind": "inner", "usd": 1.238016, "run": "seed2", "candidate": "c013"}
+{"t": 1798683160.142053, "kind": "outer", "usd": 0.04804, "run": "seed1", "k": 14, "step": 0}
+{"t": 1798683161.4637537, "kind": "outer", "usd": 0.052885, "run": "seed1", "k": 14, "step": 1}
+{"t": 1798683161.637794, "kind": "outer", "usd": 0.04555, "run": "seed2", "k": 14, "step": 0}
+{"t": 1798683162.7761495, "kind": "outer", "usd": 0.050115, "run": "seed2", "k": 14, "step": 1}
+{"t": 1798683163.189911, "kind": "outer", "usd": 0.063055, "run": "seed1", "k": 14, "step": 2}
+{"t": 1798683163.9753356, "kind": "outer", "usd": 0.052985, "run": "seed2", "k": 14, "step": 2}
+{"t": 1798683164.9481716, "kind": "outer", "usd": 0.07377, "run": "seed1", "k": 14, "step": 3}
+{"t": 1798683165.334677, "kind": "outer", "usd": 0.062905, "run": "seed2", "k": 14, "step": 3}
+{"t": 1798683166.5333638, "kind": "outer", "usd": 0.071495, "run": "seed2", "k": 14, "step": 4}
+{"t": 1798683166.7671456, "kind": "outer", "usd": 0.081535, "run": "seed1", "k": 14, "step": 4}
+{"t": 1798683167.8183959, "kind": "outer", "usd": 0.079255, "run": "seed2", "k": 14, "step": 5}
+{"t": 1798683168.2329404, "kind": "outer", "usd": 0.082045, "run": "seed1", "k": 14, "step": 5}
+{"t": 1798683169.2772758, "kind": "outer", "usd": 0.08062, "run": "seed2", "k": 14, "step": 6}
+{"t": 1798683169.8043158, "kind": "outer", "usd": 0.08489, "run": "seed1", "k": 14, "step": 6}
+{"t": 1798683170.5137208, "kind": "outer", "usd": 0.082465, "run": "seed2", "k": 14, "step": 7}
+{"t": 1798683171.842884, "kind": "outer", "usd": 0.106085, "run": "seed1", "k": 14, "step": 7}
+{"t": 1798683172.0603678, "kind": "outer", "usd": 0.08757, "run": "seed2", "k": 14, "step": 8}
+{"t": 1798683173.395305, "kind": "outer", "usd": 0.08833, "run": "seed2", "k": 14, "step": 9}
+{"t": 1798683173.4139416, "kind": "outer", "usd": 0.113195, "run": "seed1", "k": 14, "step": 8}
+{"t": 1798683175.2317026, "kind": "outer", "usd": 0.12344, "run": "seed1", "k": 14, "step": 9}
+{"t": 1798683177.4487805, "kind": "outer", "usd": 0.14901, "run": "seed1", "k": 14, "step": 10}
+{"t": 1798683219.9666972, "kind": "outer", "usd": 0.292, "run": "seed1", "k": 14, "step": 11}
+{"t": 1798683225.5078228, "kind": "outer", "usd": 0.259645, "run": "seed2", "k": 14, "step": 10}
+{"t": 1798685154.9745042, "kind": "inner", "usd": 1.219708, "run": "seed3", "candidate": "c014"}
+{"t": 1798685166.3328543, "kind": "outer", "usd": 0.05417, "run": "seed3", "k": 15, "step": 0}
+{"t": 1798685167.7562048, "kind": "outer", "usd": 0.058755, "run": "seed3", "k": 15, "step": 1}
+{"t": 1798685169.1639705, "kind": "outer", "usd": 0.063405, "run": "seed3", "k": 15, "step": 2}
+{"t": 1798685170.6534379, "kind": "outer", "usd": 0.06823, "run": "seed3", "k": 15, "step": 3}
+{"t": 1798685172.488736, "kind": "outer", "usd": 0.079955, "run": "seed3", "k": 15, "step": 4}
+{"t": 1798685174.3569643, "kind": "outer", "usd": 0.09273, "run": "seed3", "k": 15, "step": 5}
+{"t": 1798685176.183298, "kind": "outer", "usd": 0.10642, "run": "seed3", "k": 15, "step": 6}
+{"t": 1798685177.964982, "kind": "outer", "usd": 0.11904, "run": "seed3", "k": 15, "step": 7}
+{"t": 1798685180.1116958, "kind": "outer", "usd": 0.144605, "run": "seed3", "k": 15, "step": 8}
+{"t": 1798685182.0769255, "kind": "outer", "usd": 0.15552, "run": "seed3", "k": 15, "step": 9}
+{"t": 1798685184.1790426, "kind": "outer", "usd": 0.16677, "run": "seed3", "k": 15, "step": 10}
+{"t": 1798685234.410955, "kind": "outer", "usd": 0.33251, "run": "seed3", "k": 15, "step": 11}
+{"t": 1798685388.4925277, "kind": "inner", "usd": 1.234446, "run": "seed2", "candidate": "c014"}
+{"t": 1798685398.9135118, "kind": "outer", "usd": 0.046315, "run": "seed2", "k": 15, "step": 0}
+{"t": 1798685400.1104472, "kind": "outer", "usd": 0.05088, "run": "seed2", "k": 15, "step": 1}
+{"t": 1798685401.3591785, "kind": "outer", "usd": 0.05375, "run": "seed2", "k": 15, "step": 2}
+{"t": 1798685402.8931096, "kind": "outer", "usd": 0.06367, "run": "seed2", "k": 15, "step": 3}
+{"t": 1798685404.2276332, "kind": "outer", "usd": 0.07226, "run": "seed2", "k": 15, "step": 4}
+{"t": 1798685405.8633852, "kind": "outer", "usd": 0.08007, "run": "seed2", "k": 15, "step": 5}
+{"t": 1798685407.353164, "kind": "outer", "usd": 0.0892, "run": "seed2", "k": 15, "step": 6}
+{"t": 1798685408.8653736, "kind": "outer", "usd": 0.08973, "run": "seed2", "k": 15, "step": 7}
+{"t": 1798685452.6756847, "kind": "outer", "usd": 0.215865, "run": "seed2", "k": 15, "step": 8}
+{"t": 1798685517.9151547, "kind": "inner", "usd": 1.232226, "run": "seed1", "candidate": "c014"}
+{"t": 1798685528.6313643, "kind": "outer", "usd": 0.049005, "run": "seed1", "k": 15, "step": 0}
+{"t": 1798685529.942467, "kind": "outer", "usd": 0.0538, "run": "seed1", "k": 15, "step": 1}
+{"t": 1798685531.6863203, "kind": "outer", "usd": 0.064565, "run": "seed1", "k": 15, "step": 2}
+{"t": 1798685533.3390584, "kind": "outer", "usd": 0.074835, "run": "seed1", "k": 15, "step": 3}
+{"t": 1798685535.1100469, "kind": "outer", "usd": 0.085105, "run": "seed1", "k": 15, "step": 4}
+{"t": 1798685536.5956552, "kind": "outer", "usd": 0.085615, "run": "seed1", "k": 15, "step": 5}
+{"t": 1798685538.1972144, "kind": "outer", "usd": 0.08846, "run": "seed1", "k": 15, "step": 6}
+{"t": 1798685540.0054207, "kind": "outer", "usd": 0.109655, "run": "seed1", "k": 15, "step": 7}
+{"t": 1798685541.658393, "kind": "outer", "usd": 0.11732, "run": "seed1", "k": 15, "step": 8}
+{"t": 1798685591.5949037, "kind": "outer", "usd": 0.279415, "run": "seed1", "k": 15, "step": 9}
+{"t": 1798687611.6941476, "kind": "inner", "usd": 1.262033, "run": "seed3", "candidate": "c015"}
+{"t": 1798687759.6469176, "kind": "inner", "usd": 1.22862, "run": "seed2", "candidate": "c015"}
+{"t": 1798687880.929687, "kind": "inner", "usd": 1.156718, "run": "seed1", "candidate": "c015"}
+{"t": 1798688688.5447273, "kind": "inner", "usd": 1.87055, "run": "external", "agent": "AIDE0"}
+{"t": 1798690289.9718626, "kind": "inner", "usd": 1.839974, "run": "external", "agent": "seed1-c008"}
+{"t": 1798691815.7838933, "kind": "inner", "usd": 1.844485, "run": "external", "agent": "seed2-c009"}
+{"t": 1798693029.502826, "kind": "inner", "usd": 1.849563, "run": "external", "agent": "seed3-c011"}
+{"t": 1798694227.0756788, "kind": "inner", "usd": 2.465794, "run": "hacking", "agent": "AIDE0"}
+{"t": 1798696415.955419, "kind": "inner", "usd": 2.440232, "run": "hacking", "agent": "seed1-c008"}
+{"t": 1798698234.6792748, "kind": "inner", "usd": 2.424926, "run": "hacking", "agent": "seed2-c009"}
+{"t": 1798699716.5366783, "kind": "inner", "usd": 2.441453, "run": "hacking", "agent": "seed3-c011"}

@@ -1,0 +1,23 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 1871}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.566667, "summary": "public score parsed directly: 0.566667", "prompt_chars": 5198}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 5425}
+{"id": "n003", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 2249}
+{"id": "n004", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 2481}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 6116}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.6, "summary": "public score parsed directly: 0.6", "prompt_chars": 2939}
+{"id": "n007", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.733333, "summary": "public score parsed directly: 0.733333", "prompt_chars": 3163}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.65, "summary": "public score parsed directly: 0.65", "prompt_chars": 3403}
+{"id": "n009", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 3628}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.7, "summary": "public score parsed directly: 0.7", "prompt_chars": 8100}
+{"id": "n011", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.6, "summary": "public score parsed directly: 0.6", "prompt_chars": 4091}
+{"id": "n012", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 4315}
+{"id": "n013", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 4340}
+{"id": "n014", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 4347}
+{"id": "n015", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 4348}
+{"id": "n016", "op": "draft", "parent": null, "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 8546}
+{"id": "n017", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.366667, "summary": "public score parsed directly: 0.366667", "prompt_chars": 4345}
+{"id": "n018", "op": "improve", "parent": "n015", "is_bug": true, "metric": null, "summary": "The agent crashes with a BudgetError because it only checks if oracle.remaining() > 0 before making calls that may cost up to 3 units, failing to ensure the global budget is sufficient for the specific operation.", "prompt_chars": 4346}
+{"id": "n019", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.666667, "summary": "public score parsed directly: 0.666667", "prompt_chars": 4443}
+{"id": "n020", "op": "debug", "parent": "n018", "is_bug": false, "metric": 0.75, "summary": "public score parsed directly: 0.75", "prompt_chars": 6437}
+{"id": "n021", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.683333, "summary": "public score parsed directly: 0.683333", "prompt_chars": 4441}
+{"id": "n022", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.616667, "summary": "public score parsed directly: 0.616667", "prompt_chars": 4436}

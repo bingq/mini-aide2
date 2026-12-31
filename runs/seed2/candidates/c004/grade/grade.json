@@ -1,0 +1,87 @@
+{
+ "g": 1.24059703906317,
+ "per_task": {
+  "friedman": 1.069077444013661,
+  "tsp": 1.2739257943879705,
+  "oracleqa": 1.3787878787878787
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.0555656655454073,
+   "private_raw": 0.9281357611821685,
+   "final_public": 0.928305,
+   "best_public": 0.934677,
+   "crashed": false,
+   "nodes": 27,
+   "buggy_nodes": 3,
+   "spent": 0.210024,
+   "wall_seconds": 2144.8,
+   "llm_calls": 27
+  },
+  "friedman_r1": {
+   "private_norm": 1.0825892224819145,
+   "private_raw": 0.9333510060964013,
+   "final_public": 0.931214,
+   "best_public": 0.931214,
+   "crashed": false,
+   "nodes": 19,
+   "buggy_nodes": 2,
+   "spent": 0.201232,
+   "wall_seconds": 1722.9,
+   "llm_calls": 19
+  },
+  "tsp_r0": {
+   "private_norm": 1.2116337638126304,
+   "private_raw": 0.9909469906378304,
+   "final_public": 1.005175,
+   "best_public": 1.005175,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 1,
+   "spent": 0.210054,
+   "wall_seconds": 1601.8,
+   "llm_calls": 23
+  },
+  "tsp_r1": {
+   "private_norm": 1.3362178249633105,
+   "private_raw": 1.0105578707809733,
+   "final_public": 1.017436,
+   "best_public": 1.017436,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 1,
+   "spent": 0.206891,
+   "wall_seconds": 1717.5,
+   "llm_calls": 20
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.212121212121212,
+   "private_raw": 0.75,
+   "final_public": 0.766667,
+   "best_public": 0.766667,
+   "crashed": false,
+   "nodes": 28,
+   "buggy_nodes": 0,
+   "spent": 0.202553,
+   "wall_seconds": 1607.0,
+   "llm_calls": 28
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.5454545454545454,
+   "private_raw": 0.8233333333333334,
+   "final_public": 0.816667,
+   "best_public": 0.816667,
+   "crashed": false,
+   "nodes": 27,
+   "buggy_nodes": 0,
+   "spent": 0.20305,
+   "wall_seconds": 1572.5,
+   "llm_calls": 27
+  }
+ },
+ "cost": 1.233804,
+ "llm_cost": null,
+ "wall_seconds": 2144.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 7829.361111111111
+}

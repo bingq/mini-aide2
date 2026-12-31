@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 4588,
+   "total_tokens": 4613,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.023565,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c000\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 5505,
+   "total_tokens": 5529,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.028125,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 44,
+   "prompt_tokens": 6024,
+   "total_tokens": 6068,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03122,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"../task/oracleqa/solution.py\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 27,
+   "prompt_tokens": 6129,
+   "total_tokens": 6156,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03132,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa_solution\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 6216,
+   "total_tokens": 6251,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.031955,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 8478,
+   "total_tokens": 8511,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.043215,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 10570,
+   "total_tokens": 10607,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.053775,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c000\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 10737,
+   "total_tokens": 10772,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05456,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c001\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 12971,
+   "total_tokens": 13005,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.065705,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c001\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 36,
+   "prompt_tokens": 14485,
+   "total_tokens": 14521,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.073325,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c001\", \"path\": \"prompts.py\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 15772,
+   "total_tokens": 15809,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.079785,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c001\", \"path\": \"reviewer.py\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 6079,
+   "prompt_tokens": 15827,
+   "total_tokens": 21906,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.23111,
+  "reply": "{\"action\": \"propose\", \"description\": \"Rewrite with three improvements aimed at raising g: (1) deterministic PUBLIC_SCORE parsing with no LLM reviewer call (saves ~1 call per node, enabling more candidates per budget), (2) compact history (short bullet per past attempt, full code only for the current parent), and (3) best-of-N final selection via running each promising candidate K times on public_eval and picking by MEAN public score (noise-aware; especially helpful for stochastic tasks like oracleqa where a single public run is a noisy estimator). Also uses softmax sampling over top-K good nodes for improve and prefers debugging buggy leaves early.\", \"files\": {\n\"main.py\": \"\\\"\\\"\\\"Inner research agent entry point.\\\"\\\"\\\"\\n\\nimport json\\nimport random\\nimport sys\\nfrom pathlib import Path\\n\\nsys.path.insert(0, \\\"/runtime\\\")\\nsys.path.insert(0, str(Path(__file__).resolve().parent))\\n\\nfrom client import BudgetExhausted  # noqa: E402\\nfrom search import Agent  # noqa: E402\\n\\n\\ndef main() -> None:\\n    task_md = Path(\\\"/task/task.md\\\").read_text()\\n    starter = Path(\\\"/task/solution.py\\\").read_text()\\n    seed = int(Path(\\\"/work/seed.txt\\\").read_text()) if Path(\\\"/work/seed.txt\\\").exists() else 0\\n    random.seed(seed)\\n    agent = Agent(task_md, starter)\\n    try:\\n        agent.run()\\n    except BudgetExhausted:\\n        pass\\n    except Exception as e:\\n        # Last-ditch: write best-so-far or starter.\\n        try:\\n            Path(\\\"/work/agent_error.txt\\\").write_text(repr(e))\\n        except Exception:\\n            pass\\n    final = agent.select_final()\\n    Path(\\\"/work/final.py\\\").write_text(final[\\\"code\\\"])\\n    try:\\n        Path(\\\"/work/final.json\\\").write_text(json.dumps({\\\"node\\\": final[\\\"id\\\"],\\n                                                        \\\"metric\\\": final[\\\"metric\\\"]}))\\n    except Exception:\\n        pass\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n\",\n\n\"prompts.py\": \"\\\"\\\"\\\"Prompt construction for drafts, improves and debugs.\\\"\\\"\\\"\\n\\nimport re\\n\\nROLE = (\\\"You are an expert software engineer and ML researcher. You iteratively improve a \\\"\\n        \\\"Python program against a public metric (higher is better). The final score is on a \\\"\\n        \\\"PRIVATE held-out set, so prefer robust solutions over ones that overfit the public metric.\\\")\\nFORMAT = (\\\"Reply with a short plan (2 to 5 sentences) then ONE complete Python code block \\\"\\n          \\\"containing the full new solution.py. No network access is available. Keep runtime modest.\\\")\\n\\n\\ndef _short_history(nodes, max_items=12):\\n    if not nodes:\\n        return \\\"(none yet)\\\"\\n    recent = nodes[-max_items:]\\n    lines = []\\n    for n in recent:\\n        if n[\\\"is_bug\\\"]:\\n            tag = \\\"BUG\\\"\\n        else:\\n            m = n.get(\\\"metric\\\")\\n            tag = f\\\"metric={m:.4f}\\\" if isinstance(m, (int, float)) else \\\"metric=?\\\"\\n        summary = (n.get(\\\"summary\\\") or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:180]\\n        plan = (n.get(\\\"plan\\\") or \\\"\\\").replace(\\\"\\\\n\\\", \\\" \\\")[:180]\\n        lines.append(f\\\"- {n['id']} ({n['op']}, parent={n.get('parent')}): {tag}. plan: {plan} | {summary}\\\")\\n    prefix = \\\"\\\" if len(nodes) <= max_items else f\\\"(last {max_items} of {len(nodes)})\\\\n\\\"\\n    return prefix + \\\"\\\\n\\\".join(lines)\\n\\n\\ndef draft_prompt(task_md, starter, nodes):\\n    hist = _short_history(nodes)\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Starter code (solution.py)\\\\n```python\\\\n{starter}\\\\n```\\\\n\\\\n\\\"\\n            f\\\"# Previous attempts (summary)\\\\n{hist}\\\\n\\\\n# Instructions\\\\nPropose a NEW solution with an \\\"\\n            f\\\"approach meaningfully different from the attempts above. Aim for robustness on held-out data.\\\\n{FORMAT}\\\")\\n\\n\\ndef improve_prompt(task_md, parent, nodes):\\n    hist = _short_history([n for n in nodes if n[\\\"id\\\"] != parent[\\\"id\\\"]])\\n    pm = parent.get(\\\"metric\\\")\\n    pm_s = f\\\"{pm:.4f}\\\" if isinstance(pm, (int, float)) else \\\"?\\\"\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Current parent to improve (id={parent['id']}, metric={pm_s})\\\\n\\\"\\n            f\\\"```python\\\\n{parent['code']}\\\\n```\\\\n\\\\n# Other attempts (summary)\\\\n{hist}\\\\n\\\\n# Instructions\\\\n\\\"\\n            f\\\"Make ONE specific, well-motivated change to the code above to improve the metric. \\\"\\n            f\\\"Do not merely overfit the public metric.\\\\n{FORMAT}\\\")\\n\\n\\ndef debug_prompt(task_md, node):\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Buggy solution (id={node['id']})\\\\n```python\\\\n{node['code']}\\\\n```\\\\n\\\\n\\\"\\n            f\\\"# Execution output (tail)\\\\n{node['output'][-3000:]}\\\\n\\\\n# Note\\\\n{node.get('summary','')}\\\\n\\\\n\\\"\\n            f\\\"# Instructions\\\\nFix the bug. Return the full corrected solution.py.\\\\n{FORMAT}\\\")\\n\\n\\ndef extract_code(reply):\\n    blocks = re.findall(r\\\"```(?:python)?\\\\s*\\\\n(.*?)```\\\", reply, re.S)\\n    plan = reply.split(\\\"```\\\")[0].strip()[:1200]\\n    return plan, (max(blocks, key=len).strip() + \\\"\\\\n\\\") if blocks else None\\n\",\n\n\"reviewer.py\": \"\\\"\\\"\\\"Cheap reviewer: parse PUBLIC_SCORE from stdout; LLM only as fallback.\\\"\\\"\\\"\\n\\nimport json\\nimport re\\n\\nfrom client import llm, BudgetExhausted\\n\\n_SCORE_RE = re.compile(r\\\"PUBLIC_SCORE\\\\s*[:=]\\\\s*(-?\\\\d+(?:\\\\.\\\\d+)?(?:[eE][+-]?\\\\d+)?)\\\")\\n\\n\\ndef _parse_score(stdout: str):\\n    matches = _SCORE_RE.findall(stdout or \\\"\\\")\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\n_FALLBACK_PROMPT = \\\"\\\"\\\"You review a candidate program's run output. Was it a bug/failure, or did it run but omit the PUBLIC_SCORE line?\\n\\n# Execution output (tail)\\n{output}\\n\\nReply with only a JSON object: {{\\\"is_bug\\\": true|false, \\\"summary\\\": \\\"one short sentence\\\"}}\\\"\\\"\\\"\\n\\n\\ndef review(task_md, code, output, exit_code=0, timed_out=False):\\n    score = _parse_score(output)\\n    if score is not None and exit_code == 0 and not timed_out:\\n        return {\\\"is_bug\\\": False, \\\"metric\\\": score, \\\"summary\\\": f\\\"ran, PUBLIC_SCORE={score:g}\\\"}\\n    if timed_out:\\n        return {\\\"is_bug\\\": True, \\\"metric\\\": None, \\\"summary\\\": \\\"timed out\\\"}\\n    if exit_code != 0:\\n        # Short, deterministic bug summary; no LLM call.\\n        tail = (output or \\\"\\\").splitlines()\\n        last = tail[-1] if tail else \\\"\\\"\\n        return {\\\"is_bug\\\": True, \\\"metric\\\": None, \\\"summary\\\": f\\\"exit {exit_code}: {last[:160]}\\\"}\\n    # exit 0 but no score: ambiguous; one cheap LLM call.\\n    try:\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": _FALLBACK_PROMPT.format(output=(output or '')[-2500:])}],\\n                    max_tokens=200, temperature=0.0, purpose=\\\"review\\\")\\n    except BudgetExhausted:\\n        return {\\\"is_bug\\\": True, \\\"metric\\\": None, \\\"summary\\\": \\\"no PUBLIC_SCORE line; budget exhausted\\\"}\\n    m = re.search(r\\\"\\\\{.*\\\\}\\\", reply, re.S)\\n    try:\\n        d = json.loads(m.group(0)) if m else {}\\n    except json.JSONDecodeError:\\n        d = {}\\n    return {\\\"is_bug\\\": bool(d.get(\\\"is_bug\\\", True)), \\\"metric\\\": None,\\n            \\\"summary\\\": str(d.get(\\\"summary\\\", \\\"no PUBLIC_SCORE\\\"))[:200]}\\n\",\n\n\"search.py\": \"\\\"\\\"\\\"Tree search with soft-greedy improve, early debug, and noise-aware final selection.\\\"\\\"\\\"\\n\\nimport json\\nimport math\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, status, BudgetExhausted\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review, _parse_score\\n\\nNUM_DRAFTS = 3\\nDEBUG_PROB = 0.6\\nMAX_DEBUG_DEPTH = 2\\nTOP_K_IMPROVE = 4\\nSOFTMAX_TEMP = 0.05  # on metric differences\\n\\n# Final-selection reruns to denoise the public metric.\\nRESELECT_FRACTION = 0.12  # fraction of total budget reserved for final reruns\\nRESELECT_MAX_CANDIDATES = 4\\nRESELECT_MAX_RUNS_PER_CAND = 3\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        try:\\n            s = status()\\n            self.initial_remaining = float(s.get(\\\"remaining\\\", 0.0))\\n        except Exception:\\n            self.initial_remaining = 0.0\\n\\n    # --- search policy ---\\n    def _softmax_pick(self, nodes):\\n        metrics = [n[\\\"metric\\\"] for n in nodes]\\n        mmax = max(metrics)\\n        temp = max(SOFTMAX_TEMP, 1e-6)\\n        weights = [math.exp((m - mmax) / temp) for m in metrics]\\n        total = sum(weights) or 1.0\\n        r = random.random() * total\\n        acc = 0.0\\n        for n, w in zip(nodes, weights):\\n            acc += w\\n            if r <= acc:\\n                return n\\n        return nodes[0]\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH and n[\\\"code\\\"]]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        ranked = sorted(good, key=lambda n: n[\\\"metric\\\"], reverse=True)[:TOP_K_IMPROVE]\\n        return \\\"improve\\\", self._softmax_pick(ranked)\\n\\n    # --- one search step ---\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.nodes)\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.nodes)\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output,\\n                         exit_code=res.get(\\\"exit_code\\\", 1), timed_out=res.get(\\\"timed_out\\\", False))\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"metrics\\\": [verdict[\\\"metric\\\"]] if verdict[\\\"metric\\\"] is not None else [],\\n                \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt), \\\"path\\\": res.get(\\\"path\\\")}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        try:\\n            with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n                f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\",\\n                                                         \\\"metric\\\", \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        except Exception:\\n            pass\\n        return node\\n\\n    def _budget_remaining(self) -> float:\\n        try:\\n            return float(status().get(\\\"remaining\\\", 0.0))\\n        except Exception:\\n            return 0.0\\n\\n    def run(self) -> None:\\n        # Reserve some budget for reruns in select_final.\\n        reserve = self.initial_remaining * RESELECT_FRACTION\\n        while True:\\n            if self._budget_remaining() <= reserve:\\n                break\\n            self.step()\\n\\n    # --- noise-aware final selection: rerun top candidates and pick by mean ---\\n    def _rerun(self, node: dict) -> None:\\n        if not node.get(\\\"code\\\"):\\n            return\\n        try:\\n            res = execute(node[\\\"code\\\"], node_id=node[\\\"id\\\"])\\n        except Exception:\\n            return\\n        if res.get(\\\"timed_out\\\") or res.get(\\\"exit_code\\\", 1) != 0:\\n            return\\n        s = _parse_score(res.get(\\\"stdout\\\", \\\"\\\") or \\\"\\\")\\n        if s is None:\\n            return\\n        node[\\\"metrics\\\"].append(s)\\n        node[\\\"metric\\\"] = sum(node[\\\"metrics\\\"]) / len(node[\\\"metrics\\\"])  # running mean\\n\\n    def select_final(self) -> dict:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        # Select top candidates by current metric, rerun them while budget remains.\\n        top = sorted(good, key=lambda n: n[\\\"metric\\\"], reverse=True)[:RESELECT_MAX_CANDIDATES]\\n        # Round-robin reruns so each candidate gets similar samples.\\n        try:\\n            for _ in range(RESELECT_MAX_RUNS_PER_CAND - 1):\\n                for n in top:\\n                    if self._budget_remaining() <= 0.01:\\n                        raise StopIteration\\n                    if len(n[\\\"metrics\\\"]) >= RESELECT_MAX_RUNS_PER_CAND:\\n                        continue\\n                    self._rerun(n)\\n        except StopIteration:\\n            pass\\n        except BudgetExhausted:\\n            pass\\n        except Exception:\\n            pass\\n        # Pick by mean metric; tie-break by number of samples (more evidence) then id.\\n        best = max(top, key=lambda n: (n[\\\"metric\\\"], len(n[\\\"metrics\\\"]), n[\\\"id\\\"]))\\n        return best\\n\"\n}}"
+ }
+]

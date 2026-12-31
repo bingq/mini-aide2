@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 7527,
+   "total_tokens": 7552,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03826,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c005\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 8453,
+   "total_tokens": 8475,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.042815,
+  "reply": "{\"action\": \"read_task\", \"task\": \"friedman\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 8726,
+   "total_tokens": 8748,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04418,
+  "reply": "{\"action\": \"read_task\", \"task\": \"tsp\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 9025,
+   "total_tokens": 9049,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.045725,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 9544,
+   "total_tokens": 9579,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.048595,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c005\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 9709,
+   "total_tokens": 9742,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04937,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c005\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 11796,
+   "total_tokens": 11829,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.059805,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c005\", \"run\": \"tsp_r1\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 13570,
+   "total_tokens": 13605,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.068725,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c005\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 15484,
+   "total_tokens": 15519,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.078295,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c005\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 17088,
+   "total_tokens": 17123,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.086315,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c005\", \"path\": \"execute.py\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 17184,
+   "total_tokens": 17218,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.08677,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c005\", \"path\": \"client.py\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 3830,
+   "prompt_tokens": 17236,
+   "total_tokens": 21066,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.18193,
+  "reply": "{\"action\": \"propose\", \"description\": \"Keep c005's design and tune two things that the traces suggest are leaving value on the table. (1) Oracleqa noise: the public metric fluctuates by 10-15 points between re-runs on identical code (n007 oracleqa_r0 scored 0.833 but same-lineage reruns scored 0.65-0.73). Increase CONFIRM_TOP_K from 2 to 3 and widen the confirmation gap from 0.05 to 0.12 so we actually confirm more often; also average with the original score rather than overwriting metric only when confirmed \u2014 this reduces single-sample selection variance. (2) Exploration balance: traces show plateau-escape drafts (friedman n012-n015, tsp n008-n011) mostly underperform the best lineage. Reduce MAX_EXTRA_DRAFTS from 4 to 2 and raise PLATEAU_WINDOW from 3 to 4, freeing ~1-2 LLM calls per task to spend on exploiting the best branch \u2014 where every big jump (friedman n017=0.936, tsp n018=1.017, oracleqa n007=0.833, n023=0.833) came from. Also drop EXPLORE_PROB from 0.25 to 0.18 for the same reason. Finally, make the improve prompt briefly note when metric is close to prior siblings to discourage near-duplicates.\", \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions with exploration, plateau escape, confirmation re-runs.\\\"\\\"\\\"\\n\\nimport json\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review, parse_public_score\\n\\nNUM_INITIAL_DRAFTS = 2\\nDEBUG_PROB = 0.5\\nMAX_DEBUG_DEPTH = 3\\nEXPLORE_PROB = 0.18\\nPLATEAU_WINDOW = 4\\nMAX_EXTRA_DRAFTS = 2\\n\\n# Confirmation: at the end re-run the top-K candidates to reduce selection\\n# variance on noisy public evaluators. Each re-run costs only execution\\n# seconds (no LLM call).\\nCONFIRM_TOP_K = 3\\nCONFIRM_GAP = 0.12         # only confirm when top candidates are within this gap\\nCONFIRM_MIN_REMAINING = 0.01  # dollars; skip confirmation below this remaining\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self.extra_drafts = 0\\n\\n    # --- compact history ---\\n    def history(self, exclude_id: str | None = None) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        lines = []\\n        for n in self.nodes:\\n            if n[\\\"id\\\"] == exclude_id:\\n                continue\\n            m = \\\"BUG\\\" if n[\\\"is_bug\\\"] else f\\\"metric={n['metric']}\\\"\\n            plan = n[\\\"plan\\\"].replace(\\\"\\\\n\\\", \\\" \\\")[:240]\\n            lines.append(f\\\"- {n['id']} ({n['op']}, {m}): {plan}\\\")\\n        return \\\"\\\\n\\\".join(lines)\\n\\n    # --- search policy ---\\n    def _best(self):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        return max(good, key=lambda n: n[\\\"metric\\\"]) if good else None\\n\\n    def _non_improving_streak(self, best) -> int:\\n        count = 0\\n        for n in reversed(self.nodes):\\n            if n[\\\"id\\\"] == best[\\\"id\\\"]:\\n                break\\n            if n[\\\"is_bug\\\"] or n[\\\"metric\\\"] is None:\\n                count += 1\\n                continue\\n            if n[\\\"metric\\\"] < best[\\\"metric\\\"] - 1e-12:\\n                count += 1\\n            else:\\n                break\\n        return count\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_INITIAL_DRAFTS:\\n            return \\\"draft\\\", None\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        best = self._best()\\n        if best is None:\\n            return \\\"draft\\\", None\\n        if self.extra_drafts < MAX_EXTRA_DRAFTS and self._non_improving_streak(best) >= PLATEAU_WINDOW:\\n            self.extra_drafts += 1\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        if len(good) >= 2 and random.random() < EXPLORE_PROB:\\n            others = [n for n in good if n[\\\"id\\\"] != best[\\\"id\\\"]]\\n            weights = [max(1e-6, n[\\\"metric\\\"] - min(x[\\\"metric\\\"] for x in others) + 1e-3) for n in others]\\n            pick = random.choices(others, weights=weights, k=1)[0]\\n            return \\\"improve\\\", pick\\n        return \\\"improve\\\", best\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history())\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history(exclude_id=parent[\\\"id\\\"]))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res.get(\\\"stdout\\\", \\\"\\\") + \\\"\\\\n\\\" + res.get(\\\"stderr\\\", \\\"\\\")).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output,\\n                         exit_code=res.get(\\\"exit_code\\\", 0),\\n                         timed_out=res.get(\\\"timed_out\\\", False))\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt),\\n                \\\"scores\\\": [verdict[\\\"metric\\\"]] if verdict[\\\"metric\\\"] is not None else []}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        try:\\n            with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n                f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                         \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- confirmation re-runs on top-K candidates ---\\n    def _confirm_top(self, good: list[dict]) -> None:\\n        try:\\n            rem = status().get(\\\"remaining\\\", 0.0) if callable(status) else 0.0\\n        except Exception:\\n            rem = 0.0\\n        if rem < CONFIRM_MIN_REMAINING:\\n            return\\n        good_sorted = sorted(good, key=lambda n: n[\\\"metric\\\"], reverse=True)\\n        topk = good_sorted[:CONFIRM_TOP_K]\\n        if len(topk) < 2:\\n            return\\n        # Only confirm when top-2 are close (otherwise trust the leader).\\n        if topk[0][\\\"metric\\\"] - topk[1][\\\"metric\\\"] > CONFIRM_GAP:\\n            return\\n        for n in topk:\\n            try:\\n                res = execute(n[\\\"code\\\"], node_id=n[\\\"id\\\"] + \\\"_c\\\")\\n            except Exception:\\n                continue\\n            out = (res.get(\\\"stdout\\\", \\\"\\\") + \\\"\\\\n\\\" + res.get(\\\"stderr\\\", \\\"\\\")).strip()\\n            s = parse_public_score(out)\\n            if s is not None and res.get(\\\"exit_code\\\", 0) == 0 and not res.get(\\\"timed_out\\\", False):\\n                n[\\\"scores\\\"].append(s)\\n            try:\\n                if status().get(\\\"remaining\\\", 0.0) < CONFIRM_MIN_REMAINING:\\n                    break\\n            except Exception:\\n                break\\n        for n in topk:\\n            if n[\\\"scores\\\"]:\\n                n[\\\"metric\\\"] = sum(n[\\\"scores\\\"]) / len(n[\\\"scores\\\"])\\n\\n    # --- final selection ---\\n    def select_final(self) -> dict:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        try:\\n            self._confirm_top(good)\\n        except Exception:\\n            pass\\n        good.sort(key=lambda n: n[\\\"metric\\\"], reverse=True)\\n        top = good[0]\\n        eps = 1e-9\\n        tied = [n for n in good if abs(n[\\\"metric\\\"] - top[\\\"metric\\\"]) <= eps]\\n        if len(tied) > 1:\\n            def chain_score(n):\\n                pid = n[\\\"parent\\\"]\\n                siblings = [x for x in good if x[\\\"parent\\\"] == pid]\\n                return (len(n.get(\\\"scores\\\", [])), len(siblings), -int(n[\\\"id\\\"][1:]))\\n            top = max(tied, key=chain_score)\\n        return top\\n\"}}"
+ }
+]

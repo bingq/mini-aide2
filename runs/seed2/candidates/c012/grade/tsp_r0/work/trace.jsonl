@@ -1,0 +1,21 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.966337, "summary": "PUBLIC_SCORE=0.966337", "prompt_chars": 1893}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.981302, "summary": "PUBLIC_SCORE=0.981302", "prompt_chars": 2156}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 2430}
+{"id": "n003", "op": "debug", "parent": "n002", "is_bug": false, "metric": 0.963753, "summary": "PUBLIC_SCORE=0.963753", "prompt_chars": 6278}
+{"id": "n004", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.996209, "summary": "PUBLIC_SCORE=0.996209", "prompt_chars": 5696}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.963771, "summary": "PUBLIC_SCORE=0.963771", "prompt_chars": 7844}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 1.006411, "summary": "PUBLIC_SCORE=1.006411", "prompt_chars": 8120}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.009907, "summary": "PUBLIC_SCORE=1.009907", "prompt_chars": 8963}
+{"id": "n008", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.97087, "summary": "PUBLIC_SCORE=0.97087", "prompt_chars": 8382}
+{"id": "n009", "op": "improve", "parent": "n006", "is_bug": false, "metric": 1.006751, "summary": "PUBLIC_SCORE=1.006751", "prompt_chars": 9514}
+{"id": "n010", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.97667, "summary": "PUBLIC_SCORE=0.97667", "prompt_chars": 8933}
+{"id": "n011", "op": "draft", "parent": null, "is_bug": false, "metric": 0.984372, "summary": "PUBLIC_SCORE=0.984372", "prompt_chars": 4896}
+{"id": "n012", "op": "draft", "parent": null, "is_bug": false, "metric": 0.0, "summary": "PUBLIC_SCORE=0.0", "prompt_chars": 5170}
+{"id": "n013", "op": "draft", "parent": null, "is_bug": false, "metric": 0.978086, "summary": "PUBLIC_SCORE=0.978086", "prompt_chars": 5439}
+{"id": "n014", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.954067, "summary": "PUBLIC_SCORE=0.954067", "prompt_chars": 10025}
+{"id": "n015", "op": "improve", "parent": "n007", "is_bug": false, "metric": 1.014707, "summary": "PUBLIC_SCORE=1.014707", "prompt_chars": 10301}
+{"id": "n016", "op": "improve", "parent": "n015", "is_bug": false, "metric": 1.0145, "summary": "PUBLIC_SCORE=1.0145", "prompt_chars": 10897}
+{"id": "n017", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.95892, "summary": "PUBLIC_SCORE=0.95892", "prompt_chars": 11171}
+{"id": "n018", "op": "improve", "parent": "n015", "is_bug": false, "metric": 0.977464, "summary": "PUBLIC_SCORE=0.977464", "prompt_chars": 11446}
+{"id": "n019", "op": "improve", "parent": "n015", "is_bug": false, "metric": 1.011518, "summary": "PUBLIC_SCORE=1.011518", "prompt_chars": 11722}
+{"id": "n020", "op": "improve", "parent": "n015", "is_bug": false, "metric": 1.012483, "summary": "PUBLIC_SCORE=1.012483", "prompt_chars": 11998}

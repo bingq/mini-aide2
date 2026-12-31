@@ -1,0 +1,19 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.979584, "summary": "public score parsed directly: 0.979584", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.985614, "summary": "public score parsed directly: 0.985614", "prompt_chars": 4992}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.942692, "summary": "public score parsed directly: 0.942692", "prompt_chars": 5602}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.986431, "summary": "public score parsed directly: 0.986431", "prompt_chars": 1868}
+{"id": "n004", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.978763, "summary": "public score parsed directly: 0.978763", "prompt_chars": 2103}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 1.015957, "summary": "public score parsed directly: 1.015957", "prompt_chars": 6807}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.994478, "summary": "public score parsed directly: 0.994478", "prompt_chars": 2571}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.996616, "summary": "public score parsed directly: 0.996616", "prompt_chars": 2806}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.969005, "summary": "public score parsed directly: 0.969005", "prompt_chars": 3041}
+{"id": "n009", "op": "improve", "parent": "n007", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient 2-opt implementation which uses a nested loop over all pairs and lacks an efficient segment reversal for the wrap-around case.", "prompt_chars": 3270}
+{"id": "n010", "op": "debug", "parent": "n009", "is_bug": false, "metric": 0.987754, "summary": "public score parsed directly: 0.987754", "prompt_chars": 5748}
+{"id": "n011", "op": "improve", "parent": "n007", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the complexity of the 2-opt implementation or the number of iterations in the ILS loop relative to the 1.0s limit.", "prompt_chars": 3824}
+{"id": "n012", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.963577, "summary": "public score parsed directly: 0.963577", "prompt_chars": 4145}
+{"id": "n013", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.930703, "summary": "public score parsed directly: 0.930703", "prompt_chars": 4170}
+{"id": "n014", "op": "improve", "parent": "n005", "is_bug": false, "metric": 1.007792, "summary": "public score parsed directly: 1.007792", "prompt_chars": 4166}
+{"id": "n015", "op": "debug", "parent": "n011", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the inefficient implementation of the 2-opt local search and the wrap-around reversal logic within the Iterated Local Search loop.", "prompt_chars": 6357}
+{"id": "n016", "op": "improve", "parent": "n014", "is_bug": false, "metric": 1.014412, "summary": "public score parsed directly: 1.014412", "prompt_chars": 4258}
+{"id": "n017", "op": "draft", "parent": null, "is_bug": false, "metric": 0.999121, "summary": "public score parsed directly: 0.999121", "prompt_chars": 8915}
+{"id": "n018", "op": "debug", "parent": "n015", "is_bug": false, "metric": 0.987734, "summary": "public score parsed directly: 0.987734", "prompt_chars": 5592}

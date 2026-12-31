@@ -1,0 +1,2 @@
+{"t": 1798647145.9560945, "op": "llm", "purpose": "draft", "prompt_chars": 1288, "usage": {"prompt_tokens": 335, "completion_tokens": 509, "total_tokens": 1570, "reasoning_tokens": 726}, "cost": 0.0038725, "seconds": 7.74, "queued": 74.0, "rate_wait": 41.4}
+{"t": 1798647147.3051128, "op": "exec", "seconds": 1.3478302955627441}

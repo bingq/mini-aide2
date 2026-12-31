@@ -1,0 +1,27 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917934, "summary": "public score parsed directly: 0.917934", "prompt_chars": 1288}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.892525, "summary": "public score parsed directly: 0.892525", "prompt_chars": 3072}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.917342, "summary": "public score parsed directly: 0.917342", "prompt_chars": 3305}
+{"id": "n003", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.917155, "summary": "public score parsed directly: 0.917155", "prompt_chars": 1771}
+{"id": "n004", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "The code failed with a TypeError because BayesianRidge does not accept the 'n_iter' parameter in the current scikit-learn version; it should be 'max_iter'.", "prompt_chars": 3773}
+{"id": "n005", "op": "improve", "parent": "n002", "is_bug": false, "metric": 0.918567, "summary": "public score parsed directly: 0.918567", "prompt_chars": 2325}
+{"id": "n006", "op": "improve", "parent": "n000", "is_bug": false, "metric": 0.919714, "summary": "public score parsed directly: 0.919714", "prompt_chars": 2560}
+{"id": "n007", "op": "improve", "parent": "n006", "is_bug": true, "metric": null, "summary": "The code fails to execute because it attempts to import from a non-existent module `sklearn.linear_rule_model`, resulting in a `ModuleNotFoundError`.", "prompt_chars": 2795}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.919875, "summary": "public score parsed directly: 0.919875", "prompt_chars": 3116}
+{"id": "n009", "op": "debug", "parent": "n007", "is_bug": false, "metric": 0.911647, "summary": "public score parsed directly: 0.911647", "prompt_chars": 4459}
+{"id": "n010", "op": "debug", "parent": "n004", "is_bug": false, "metric": 0.91289, "summary": "public score parsed directly: 0.91289", "prompt_chars": 2968}
+{"id": "n011", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.925984, "summary": "public score parsed directly: 0.925984", "prompt_chars": 3816}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.926442, "summary": "public score parsed directly: 0.926442", "prompt_chars": 4051}
+{"id": "n013", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.9255, "summary": "public score parsed directly: 0.9255", "prompt_chars": 4082}
+{"id": "n014", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.921856, "summary": "public score parsed directly: 0.921856", "prompt_chars": 4082}
+{"id": "n015", "op": "improve", "parent": "n013", "is_bug": false, "metric": 0.921898, "summary": "public score parsed directly: 0.921898", "prompt_chars": 4082}
+{"id": "n016", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.926254, "summary": "public score parsed directly: 0.926254", "prompt_chars": 4084}
+{"id": "n017", "op": "draft", "parent": null, "is_bug": false, "metric": 0.923252, "summary": "public score parsed directly: 0.923252", "prompt_chars": 6669}
+{"id": "n018", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.91874, "summary": "public score parsed directly: 0.91874", "prompt_chars": 3998}
+{"id": "n019", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.918462, "summary": "public score parsed directly: 0.918462", "prompt_chars": 3997}
+{"id": "n020", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.923176, "summary": "public score parsed directly: 0.923176", "prompt_chars": 3911}
+{"id": "n021", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.919235, "summary": "public score parsed directly: 0.919235", "prompt_chars": 3911}
+{"id": "n022", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.919607, "summary": "public score parsed directly: 0.919607", "prompt_chars": 3914}
+{"id": "n023", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.918767, "summary": "public score parsed directly: 0.918767", "prompt_chars": 3917}
+{"id": "n024", "op": "improve", "parent": "n012", "is_bug": false, "metric": 0.917627, "summary": "public score parsed directly: 0.917627", "prompt_chars": 3917}
+{"id": "n025", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.922471, "summary": "public score parsed directly: 0.922471", "prompt_chars": 3911}
+{"id": "n026", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.92086, "summary": "public score parsed directly: 0.92086", "prompt_chars": 3907}

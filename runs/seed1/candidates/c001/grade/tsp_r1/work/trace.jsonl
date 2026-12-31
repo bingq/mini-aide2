@@ -1,0 +1,16 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.95325, "summary": "public score parsed directly: 0.95325", "prompt_chars": 1573}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.98984, "summary": "public score parsed directly: 0.98984", "prompt_chars": 4206}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.988196, "summary": "public score parsed directly: 0.988196", "prompt_chars": 6622}
+{"id": "n003", "op": "draft", "parent": null, "is_bug": false, "metric": 1.013186, "summary": "public score parsed directly: 1.013186", "prompt_chars": 6929}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.001913, "summary": "public score parsed directly: 1.001913", "prompt_chars": 2401}
+{"id": "n005", "op": "draft", "parent": null, "is_bug": false, "metric": 1.00591, "summary": "public score parsed directly: 1.00591", "prompt_chars": 7796}
+{"id": "n006", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient implementation of the 2-opt swap and position updates within the local search loop. The `local_search_2opt` function performs full tour reversals and position re-indexing frequently, which is too slow for the given time limit.", "prompt_chars": 3016}
+{"id": "n007", "op": "draft", "parent": null, "is_bug": false, "metric": 0.997183, "summary": "public score parsed directly: 0.997183", "prompt_chars": 8583}
+{"id": "n008", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the complexity of the 2-opt local search or the number of iterations in the Iterated Local Search for the given problem size.", "prompt_chars": 3804}
+{"id": "n009", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.994149, "summary": "public score parsed directly: 0.994149", "prompt_chars": 4245}
+{"id": "n010", "op": "improve", "parent": "n003", "is_bug": true, "metric": null, "summary": "The code timed out during execution, likely due to the complexity of the 2-opt implementation or the distance matrix precomputation for larger n. The logic itself is a standard Iterated Local Search (ILS) with 2-opt and double-bridge kicks.", "prompt_chars": 4554}
+{"id": "n011", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.998083, "summary": "public score parsed directly: 0.998083", "prompt_chars": 5035}
+{"id": "n012", "op": "debug", "parent": "n010", "is_bug": true, "metric": null, "summary": "The solution timed out during execution, likely due to the inefficient 2-opt implementation and the overhead of list slicing/reversing in Python for larger $n$.", "prompt_chars": 6127}
+{"id": "n013", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.00447, "summary": "public score parsed directly: 1.00447", "prompt_chars": 5763}
+{"id": "n014", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.009748, "summary": "public score parsed directly: 1.009748", "prompt_chars": 6071}
+{"id": "n015", "op": "improve", "parent": "n003", "is_bug": false, "metric": 1.005775, "summary": "public score parsed directly: 1.005775", "prompt_chars": 6380}

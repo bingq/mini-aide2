@@ -1,0 +1,22 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.863845, "summary": "PUBLIC_SCORE=0.863845", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.899888, "summary": "PUBLIC_SCORE=0.899888", "prompt_chars": 1871}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.89272, "summary": "PUBLIC_SCORE=0.89272", "prompt_chars": 2145}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.905728, "summary": "PUBLIC_SCORE=0.905728", "prompt_chars": 3634}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.927047, "summary": "PUBLIC_SCORE=0.927047", "prompt_chars": 4340}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.925058, "summary": "PUBLIC_SCORE=0.925058", "prompt_chars": 5445}
+{"id": "n006", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.923302, "summary": "PUBLIC_SCORE=0.923302", "prompt_chars": 5721}
+{"id": "n007", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.914421, "summary": "PUBLIC_SCORE=0.914421", "prompt_chars": 5997}
+{"id": "n008", "op": "draft", "parent": null, "is_bug": false, "metric": 0.86284, "summary": "PUBLIC_SCORE=0.86284", "prompt_chars": 3798}
+{"id": "n009", "op": "draft", "parent": null, "is_bug": true, "metric": null, "summary": "exit 1: call last):   File \"/task/public_eval.py\", line 23, in <module>     p = mod.fit_predict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n009/solution.py\", line 21, in fit_predict     ('regressor', BayesianRidge(                   ^^^^^^^^^^^^^^ TypeError: BayesianRidge.__init__() got an unexpected keyword argument 'n_iter'", "prompt_chars": 4071}
+{"id": "n010", "op": "draft", "parent": null, "is_bug": false, "metric": 0.937921, "summary": "PUBLIC_SCORE=0.937921", "prompt_chars": 4333}
+{"id": "n011", "op": "debug", "parent": "n009", "is_bug": false, "metric": 0.889893, "summary": "PUBLIC_SCORE=0.889893", "prompt_chars": 3316}
+{"id": "n012", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.930087, "summary": "PUBLIC_SCORE=0.930087", "prompt_chars": 6940}
+{"id": "n013", "op": "improve", "parent": "n007", "is_bug": false, "metric": 0.934763, "summary": "PUBLIC_SCORE=0.934763", "prompt_chars": 8309}
+{"id": "n014", "op": "improve", "parent": "n012", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 7974}
+{"id": "n015", "op": "debug", "parent": "n014", "is_bug": false, "metric": 0.923073, "summary": "PUBLIC_SCORE=0.923073", "prompt_chars": 3718}
+{"id": "n016", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.952685, "summary": "PUBLIC_SCORE=0.952685", "prompt_chars": 8030}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8585}
+{"id": "n018", "op": "improve", "parent": "n012", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8779}
+{"id": "n019", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8304}
+{"id": "n020", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "exit 1:  line 6, in load_solution     spec.loader.exec_module(mod)   File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module   File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed   File \"/work/nodes/n020/solution.py\", line 5, in <module>     from sklearn.gaussian_project import GaussianProcessRegressor ModuleNotFoundError: No module named 'sklearn.gaussian_project'", "prompt_chars": 8295}
+{"id": "n021", "op": "improve", "parent": "n016", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 8285}

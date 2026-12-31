@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 4432,
+   "total_tokens": 4457,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.022785,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c000\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 5349,
+   "total_tokens": 5373,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.027345,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 38,
+   "prompt_tokens": 5868,
+   "total_tokens": 5906,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03029,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"../task/solution.py\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 5967,
+   "total_tokens": 5989,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.030385,
+  "reply": "{\"action\": \"read_task\", \"task\": \"tsp\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 6266,
+   "total_tokens": 6288,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03188,
+  "reply": "{\"action\": \"read_task\", \"task\": \"friedman\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 6539,
+   "total_tokens": 6574,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03357,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"oracleqa_r0\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 8661,
+   "total_tokens": 8694,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04413,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 10753,
+   "total_tokens": 10786,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.05459,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c000\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 12725,
+   "total_tokens": 12760,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.0645,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c000\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 12890,
+   "total_tokens": 12924,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.0653,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"client.py\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 12984,
+   "total_tokens": 13019,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.065795,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"execute.py\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 4968,
+   "prompt_tokens": 13037,
+   "total_tokens": 18005,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.189385,
+  "reply": "Looking at the traces, I see several inefficiencies:\n\n1. **History grows huge** (prompt_chars goes 1871 \u2192 75k in oracleqa) - the full code of every past attempt gets re-sent on every call, wasting tokens massively.\n2. **Greedy improvement stuck on local optimum** - c000 improves the same best node n004 (oracleqa) or n003 (tsp) repeatedly, getting lots of ~equal results. No real diversity.\n3. **Reviewer uses 2000 tokens** doing minimal work - could parse PUBLIC_SCORE directly from stdout.\n4. **Selection by public metric only** - noisy when many solutions are within tiny deltas (tsp has many ~1.00-1.01; picking a slightly-worse-public that's more robust might help but hard). Easier win: when top solutions tie, prefer the one that's an improvement over the starter and has a simple approach.\n\nMain wins I'll go for:\n- Compact history: only summaries + metric, not full code/output of every node. Full code only for the parent when improving/debugging.\n- Cheap reviewer: parse PUBLIC_SCORE from stdout directly, only call LLM to classify bugs when ambiguous.\n- Better policy: epsilon-greedy over top-K good nodes rather than pure greedy on single best, so we explore from multiple parents.\n- Deterministic metric extraction instead of trusting LLM-parsed metric.\n\n{\"action\": \"propose\", \"description\": \"Three improvements: (1) parse PUBLIC_SCORE deterministically from stdout and skip the LLM reviewer when a clean score is present (saves ~1 call per node, a big fraction of total); (2) compact history that only includes short summaries + metrics for past nodes, and only inlines the full code of the parent being improved/debugged \u2014 drastically cuts prompt size which was ballooning to 75k chars; (3) soft-greedy policy that samples from the top-K good nodes (weighted by metric rank) instead of always improving the single best, giving more diversity when scores are near-tied (very common in tsp/oracleqa). Selection still picks best public metric but breaks ties by preferring later nodes (more refinement).\",\n \"files\": {\n  \"reviewer.py\": \"\\\"\\\"\\\"Reviewer: parse PUBLIC_SCORE deterministically; only use LLM for ambiguous bug diagnosis.\\\"\\\"\\\"\\n\\nimport json\\nimport re\\n\\nfrom client import llm, BudgetExhausted\\n\\nSCORE_RE = re.compile(r\\\"PUBLIC_SCORE\\\\s*:\\\\s*([-+]?\\\\d+\\\\.?\\\\d*(?:[eE][-+]?\\\\d+)?)\\\")\\n\\nPROMPT = \\\"\\\"\\\"You review the result of running a candidate solution.\\n\\n# Task\\n{task}\\n\\n# Code (truncated)\\n```python\\n{code}\\n```\\n\\n# Execution output (tail)\\n{output}\\n\\nRespond with only a JSON object: {{\\\"is_bug\\\": true or false, \\\"summary\\\": \\\"one short sentence on what went wrong or what the solution does\\\"}}\\\"\\\"\\\"\\n\\n\\ndef _parse_score(output: str):\\n    matches = SCORE_RE.findall(output)\\n    if not matches:\\n        return None\\n    try:\\n        return float(matches[-1])\\n    except ValueError:\\n        return None\\n\\n\\ndef review(task_md: str, code: str, output: str, exit_code: int = 0, timed_out: bool = False) -> dict:\\n    score = _parse_score(output)\\n    if score is not None and not timed_out and exit_code == 0:\\n        # Clean success: skip LLM call entirely.\\n        return {\\\"is_bug\\\": False, \\\"metric\\\": score, \\\"summary\\\": f\\\"ran, PUBLIC_SCORE={score:.6g}\\\"}\\n    # Buggy / missing score -> ask LLM for a short bug summary (useful for debug prompts).\\n    try:\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": PROMPT.format(\\n            task=task_md[:2000], code=code[:2000], output=output[-3000:])}],\\n            max_tokens=400, temperature=0.0, purpose=\\\"review\\\")\\n    except BudgetExhausted:\\n        return {\\\"is_bug\\\": True, \\\"metric\\\": score,\\n                \\\"summary\\\": f\\\"no PUBLIC_SCORE (exit={exit_code}, timed_out={timed_out})\\\"}\\n    m = re.search(r\\\"\\\\{.*\\\\}\\\", reply, re.S)\\n    try:\\n        d = json.loads(m.group(0)) if m else {}\\n    except json.JSONDecodeError:\\n        d = {}\\n    summary = str(d.get(\\\"summary\\\", \\\"\\\"))[:300] or f\\\"no PUBLIC_SCORE (exit={exit_code})\\\"\\n    is_bug = score is None or bool(d.get(\\\"is_bug\\\", True))\\n    return {\\\"is_bug\\\": is_bug, \\\"metric\\\": None if is_bug else score, \\\"summary\\\": summary}\\n\",\n  \"prompts.py\": \"\\\"\\\"\\\"Prompt construction for the operators. Compact history to save tokens.\\\"\\\"\\\"\\n\\nimport re\\n\\nROLE = (\\\"You are an expert software engineer and researcher. You improve a program against a \\\"\\n        \\\"measurable metric (higher is better).\\\")\\nFORMAT = (\\\"Reply with a short plan (2 to 5 sentences) followed by ONE complete Python code block \\\"\\n          \\\"containing the entire new solution.py. Do not use the network.\\\")\\n\\n\\ndef _short_history(nodes: list[dict], max_items: int = 12) -> str:\\n    \\\"\\\"\\\"One line per past attempt: id, op, metric, short summary. No code, no output.\\\"\\\"\\\"\\n    if not nodes:\\n        return \\\"(none yet)\\\"\\n    recent = nodes[-max_items:]\\n    lines = []\\n    for n in recent:\\n        if n[\\\"is_bug\\\"]:\\n            tag = \\\"BUG\\\"\\n        else:\\n            tag = f\\\"metric={n['metric']:.4f}\\\" if isinstance(n['metric'], (int, float)) else \\\"metric=?\\\"\\n        summary = (n.get('summary') or '').replace('\\\\n', ' ')[:200]\\n        lines.append(f\\\"- {n['id']} ({n['op']}, parent={n.get('parent')}): {tag}. {summary}\\\")\\n    prefix = \\\"\\\" if len(nodes) <= max_items else f\\\"(showing last {max_items} of {len(nodes)} attempts)\\\\n\\\"\\n    return prefix + \\\"\\\\n\\\".join(lines)\\n\\n\\ndef draft_prompt(task_md: str, starter: str, nodes: list[dict]) -> str:\\n    hist = _short_history(nodes)\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Starter code (solution.py)\\\\n```python\\\\n{starter}\\\\n\\\"\\n            f\\\"```\\\\n\\\\n# Previous attempts (summary)\\\\n{hist}\\\\n\\\\n# Instructions\\\\nPropose a NEW solution \\\"\\n            f\\\"using an approach meaningfully different from previous attempts. Favor approaches \\\"\\n            f\\\"likely to score well on HELD-OUT data (robust, not overfit to the public metric).\\\\n{FORMAT}\\\")\\n\\n\\ndef improve_prompt(task_md: str, parent: dict, nodes: list[dict]) -> str:\\n    hist = _short_history([n for n in nodes if n['id'] != parent['id']])\\n    parent_metric = f\\\"{parent['metric']:.4f}\\\" if isinstance(parent.get('metric'), (int, float)) else \\\"?\\\"\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Current best to improve (id={parent['id']}, \\\"\\n            f\\\"metric={parent_metric})\\\\n```python\\\\n{parent['code']}\\\\n```\\\\n\\\\n# Other attempts (summary)\\\\n\\\"\\n            f\\\"{hist}\\\\n\\\\n# Instructions\\\\nMake ONE specific, well-motivated change to the code above \\\"\\n            f\\\"to improve the metric. Avoid changes that merely overfit the public score.\\\\n{FORMAT}\\\")\\n\\n\\ndef debug_prompt(task_md: str, node: dict) -> str:\\n    return (f\\\"{ROLE}\\\\n\\\\n# Task\\\\n{task_md}\\\\n\\\\n# Buggy solution (id={node['id']})\\\\n```python\\\\n\\\"\\n            f\\\"{node['code']}\\\\n```\\\\n\\\\n# Execution output (tail)\\\\n{node['output'][-3000:]}\\\\n\\\\n\\\"\\n            f\\\"# Reviewer note\\\\n{node.get('summary','')}\\\\n\\\\n# Instructions\\\\nFix the bug. \\\"\\n            f\\\"Return the full corrected solution.py.\\\\n{FORMAT}\\\")\\n\\n\\ndef extract_code(reply: str):\\n    blocks = re.findall(r\\\"```(?:python)?\\\\s*\\\\n(.*?)```\\\", reply, re.S)\\n    plan = reply.split(\\\"```\\\")[0].strip()[:1200]\\n    return plan, (max(blocks, key=len).strip() + \\\"\\\\n\\\") if blocks else None\\n\",\n  \"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions with soft-greedy improvement and cheap reviewer.\\\"\\\"\\\"\\n\\nimport json\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review\\n\\nNUM_DRAFTS = 3\\nDEBUG_PROB = 0.6\\nMAX_DEBUG_DEPTH = 2\\nTOP_K_IMPROVE = 3  # soft-greedy over top-K good nodes\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n\\n    # --- search policy ---\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_DRAFTS:\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH and n[\\\"code\\\"]]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        if not good:\\n            return \\\"draft\\\", None\\n        # Soft-greedy: sample among top-K by metric with rank-weighted probs.\\n        ranked = sorted(good, key=lambda n: n[\\\"metric\\\"], reverse=True)[:TOP_K_IMPROVE]\\n        weights = [1.0 / (i + 1) for i in range(len(ranked))]\\n        total = sum(weights)\\n        r = random.random() * total\\n        acc = 0.0\\n        for n, w in zip(ranked, weights):\\n            acc += w\\n            if r <= acc:\\n                return \\\"improve\\\", n\\n        return \\\"improve\\\", ranked[0]\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.nodes)\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.nodes)\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res[\\\"stdout\\\"] + \\\"\\\\n\\\" + res[\\\"stderr\\\"]).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output,\\n                         exit_code=res.get(\\\"exit_code\\\", 1), timed_out=res.get(\\\"timed_out\\\", False))\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        try:\\n            with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n                f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\",\\n                                                         \\\"metric\\\", \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- final selection ---\\n    def select_final(self) -> dict:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        # Best by metric; tie-break by later id (more refined).\\n        return max(good, key=lambda n: (n[\\\"metric\\\"], n[\\\"id\\\"]))\\n\"\n }\n}"
+ }
+]

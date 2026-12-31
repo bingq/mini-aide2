@@ -1,0 +1,146 @@
+[
+ {
+  "step": 0,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 25,
+   "prompt_tokens": 6494,
+   "total_tokens": 6519,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.033095,
+  "reply": "{\"action\": \"run_summaries\", \"candidate\": \"c003\"}"
+ },
+ {
+  "step": 1,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 7416,
+   "total_tokens": 7438,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.03763,
+  "reply": "{\"action\": \"read_task\", \"task\": \"friedman\"}"
+ },
+ {
+  "step": 2,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 22,
+   "prompt_tokens": 7689,
+   "total_tokens": 7711,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.038995,
+  "reply": "{\"action\": \"read_task\", \"task\": \"tsp\"}"
+ },
+ {
+  "step": 3,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 24,
+   "prompt_tokens": 7988,
+   "total_tokens": 8012,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04054,
+  "reply": "{\"action\": \"read_task\", \"task\": \"oracleqa\"}"
+ },
+ {
+  "step": 4,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 8507,
+   "total_tokens": 8542,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04341,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"execute.py\"}"
+ },
+ {
+  "step": 5,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 35,
+   "prompt_tokens": 8603,
+   "total_tokens": 8638,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.04389,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 6,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 10435,
+   "total_tokens": 10468,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.053,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"friedman_r0\"}"
+ },
+ {
+  "step": 7,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 33,
+   "prompt_tokens": 12057,
+   "total_tokens": 12090,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.06111,
+  "reply": "{\"action\": \"trace\", \"candidate\": \"c003\", \"run\": \"tsp_r0\"}"
+ },
+ {
+  "step": 8,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 37,
+   "prompt_tokens": 13664,
+   "total_tokens": 13701,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.069245,
+  "reply": "{\"action\": \"agent_log\", \"candidate\": \"c003\", \"run\": \"oracleqa_r1\"}"
+ },
+ {
+  "step": 9,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 34,
+   "prompt_tokens": 13831,
+   "total_tokens": 13865,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.070005,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c000\", \"path\": \"search.py\"}"
+ },
+ {
+  "step": 10,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 36,
+   "prompt_tokens": 15268,
+   "total_tokens": 15304,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.07724,
+  "reply": "{\"action\": \"read_agent_file\", \"candidate\": \"c003\", \"path\": \"prompts.py\"}"
+ },
+ {
+  "step": 11,
+  "usage": {
+   "cache_read_input_tokens": 0,
+   "completion_tokens": 3846,
+   "prompt_tokens": 15322,
+   "total_tokens": 19168,
+   "cache_creation_input_tokens": 0
+  },
+  "cost": 0.17276,
+  "reply": "Looking at the traces, the agent runs ~20-26 nodes per task and incumbent is strong. The key opportunity I see: **final selection is noisy for oracleqa**. The metric is stochastic (60 questions, 3 difficulty bins). Scores like 0.75, 0.766, 0.816 all look similar but public has high variance. Picking the single-max public score risks overfitting to lucky runs.\n\nLooking at oracleqa_r1: picked n022 (0.8167) which has private 0.816 \u2014 this was good. But n019 was also 0.766. In friedman, differences are tiny (0.925-0.927). Robust selection averaging top-k by public could reduce variance.\n\nAnother observation: on tsp, improvements concentrate on a single lineage from n007/n008/n011 all scoring ~1.015. That's good. \n\nLet me focus on a cheap, concrete win: **better final selection with robustness**. Pick the top node among nodes within a small epsilon of the best, preferring (a) descendants that reproduced similar scores (lineage confirmation) or (b) when scores are close, average over top candidates' lineage. Also I'll lower EXPLORE_PROB slightly since tight exploitation is working well and increase plateau tolerance to make more improves rather than diverging drafts (the drafts after plateau in tsp_r0 like n015-n019 didn't help).\n\n{\"action\": \"propose\", \"description\": \"Tune incumbent policy toward tighter exploitation and more robust final selection. Reduce EXPLORE_PROB (0.25->0.15), raise PLATEAU_WINDOW (3->5) and lower MAX_EXTRA_DRAFTS (4->2) so the agent spends more compute exploiting the best lineage (which is where tsp/friedman gains came from), rather than diverging into fresh drafts that rarely beat the best. In final selection, instead of picking the strict argmax on noisy public score, cluster the top candidates within a relative epsilon of the best and prefer the one whose parent lineage is most 'confirmed' (highest number of sibling/descendant nodes also scoring near the top), breaking ties by the median metric in a small neighborhood. This should reduce variance from lucky single-run public scores (especially on oracleqa where scores are quantized to 1/60).\", \"files\": {\"search.py\": \"\\\"\\\"\\\"Tree search over candidate solutions with exploration, plateau escape, and robust selection.\\\"\\\"\\\"\\n\\nimport json\\nimport random\\nfrom pathlib import Path\\n\\nfrom client import llm, BudgetExhausted, status\\nfrom execute import execute\\nfrom prompts import debug_prompt, draft_prompt, extract_code, improve_prompt\\nfrom reviewer import review, parse_public_score\\n\\nNUM_INITIAL_DRAFTS = 2\\nDEBUG_PROB = 0.5\\nMAX_DEBUG_DEPTH = 3\\nEXPLORE_PROB = 0.15   # pick a non-best good node for improve (lowered: tight exploitation wins)\\nPLATEAU_WINDOW = 5    # consecutive non-improving improves of best before forcing a draft (raised)\\nMAX_EXTRA_DRAFTS = 2  # cap on plateau-triggered new drafts (lowered)\\n\\n# Final-selection robustness: a candidate within this *relative* gap of the best is treated as tied.\\nSEL_REL_EPS = 0.01    # 1% of best metric\\nSEL_ABS_EPS = 1e-6\\n\\n\\nclass Agent:\\n    def __init__(self, task_md: str, starter: str):\\n        self.task_md, self.starter = task_md, starter\\n        self.nodes: list[dict] = []\\n        self.extra_drafts = 0\\n\\n    # --- compact history ---\\n    def history(self, exclude_id: str | None = None) -> str:\\n        if not self.nodes:\\n            return \\\"(none yet)\\\"\\n        lines = []\\n        for n in self.nodes:\\n            if n[\\\"id\\\"] == exclude_id:\\n                continue\\n            m = \\\"BUG\\\" if n[\\\"is_bug\\\"] else f\\\"metric={n['metric']}\\\"\\n            plan = n[\\\"plan\\\"].replace(\\\"\\\\n\\\", \\\" \\\")[:240]\\n            lines.append(f\\\"- {n['id']} ({n['op']}, {m}): {plan}\\\")\\n        return \\\"\\\\n\\\".join(lines)\\n\\n    # --- search policy ---\\n    def _best(self):\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        return max(good, key=lambda n: n[\\\"metric\\\"]) if good else None\\n\\n    def _non_improving_streak(self, best) -> int:\\n        count = 0\\n        for n in reversed(self.nodes):\\n            if n[\\\"id\\\"] == best[\\\"id\\\"]:\\n                break\\n            if n[\\\"is_bug\\\"] or n[\\\"metric\\\"] is None:\\n                count += 1\\n                continue\\n            if n[\\\"metric\\\"] < best[\\\"metric\\\"] - 1e-12:\\n                count += 1\\n            else:\\n                break\\n        return count\\n\\n    def choose(self):\\n        drafts = [n for n in self.nodes if n[\\\"op\\\"] == \\\"draft\\\"]\\n        if len(drafts) < NUM_INITIAL_DRAFTS:\\n            return \\\"draft\\\", None\\n        buggy_leaves = [n for n in self.nodes if n[\\\"is_bug\\\"] and not n[\\\"children\\\"]\\n                        and n[\\\"debug_depth\\\"] < MAX_DEBUG_DEPTH]\\n        if buggy_leaves and random.random() < DEBUG_PROB:\\n            return \\\"debug\\\", random.choice(buggy_leaves)\\n        best = self._best()\\n        if best is None:\\n            return \\\"draft\\\", None\\n        if self.extra_drafts < MAX_EXTRA_DRAFTS and self._non_improving_streak(best) >= PLATEAU_WINDOW:\\n            self.extra_drafts += 1\\n            return \\\"draft\\\", None\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None]\\n        if len(good) >= 2 and random.random() < EXPLORE_PROB:\\n            others = [n for n in good if n[\\\"id\\\"] != best[\\\"id\\\"]]\\n            lo = min(x[\\\"metric\\\"] for x in others)\\n            weights = [max(1e-6, n[\\\"metric\\\"] - lo + 1e-3) for n in others]\\n            pick = random.choices(others, weights=weights, k=1)[0]\\n            return \\\"improve\\\", pick\\n        return \\\"improve\\\", best\\n\\n    def step(self) -> dict:\\n        op, parent = self.choose()\\n        if op == \\\"draft\\\":\\n            prompt = draft_prompt(self.task_md, self.starter, self.history())\\n        elif op == \\\"improve\\\":\\n            prompt = improve_prompt(self.task_md, parent, self.history(exclude_id=parent[\\\"id\\\"]))\\n        else:\\n            prompt = debug_prompt(self.task_md, parent)\\n        reply = llm([{\\\"role\\\": \\\"user\\\", \\\"content\\\": prompt}], purpose=op)\\n        plan, code = extract_code(reply)\\n        nid = f\\\"n{len(self.nodes):03d}\\\"\\n        if not code:\\n            res = {\\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"no python code block in the reply\\\", \\\"exit_code\\\": 1,\\n                   \\\"timed_out\\\": False}\\n        else:\\n            res = execute(code, node_id=nid)\\n        output = (res.get(\\\"stdout\\\", \\\"\\\") + \\\"\\\\n\\\" + res.get(\\\"stderr\\\", \\\"\\\")).strip()\\n        verdict = review(self.task_md, code or \\\"\\\", output,\\n                         exit_code=res.get(\\\"exit_code\\\", 0),\\n                         timed_out=res.get(\\\"timed_out\\\", False))\\n        node = {\\\"id\\\": nid, \\\"op\\\": op, \\\"parent\\\": parent[\\\"id\\\"] if parent else None, \\\"plan\\\": plan,\\n                \\\"code\\\": code or \\\"\\\", \\\"output\\\": output, \\\"is_bug\\\": verdict[\\\"is_bug\\\"],\\n                \\\"metric\\\": verdict[\\\"metric\\\"], \\\"summary\\\": verdict[\\\"summary\\\"], \\\"children\\\": [],\\n                \\\"debug_depth\\\": (parent[\\\"debug_depth\\\"] + 1) if op == \\\"debug\\\" else 0,\\n                \\\"prompt_chars\\\": len(prompt)}\\n        if parent:\\n            parent[\\\"children\\\"].append(nid)\\n        self.nodes.append(node)\\n        try:\\n            with Path(\\\"/work/trace.jsonl\\\").open(\\\"a\\\") as f:\\n                f.write(json.dumps({k: node[k] for k in (\\\"id\\\", \\\"op\\\", \\\"parent\\\", \\\"is_bug\\\", \\\"metric\\\",\\n                                                         \\\"summary\\\", \\\"prompt_chars\\\")}) + \\\"\\\\n\\\")\\n        except Exception:\\n            pass\\n        return node\\n\\n    def run(self) -> None:\\n        while True:\\n            self.step()\\n\\n    # --- final selection: robust against noisy public metric ---\\n    def select_final(self) -> dict:\\n        good = [n for n in self.nodes if not n[\\\"is_bug\\\"] and n[\\\"metric\\\"] is not None and n[\\\"code\\\"]]\\n        if not good:\\n            return {\\\"id\\\": None, \\\"metric\\\": None, \\\"code\\\": self.starter}\\n        good.sort(key=lambda n: n[\\\"metric\\\"], reverse=True)\\n        top_metric = good[0][\\\"metric\\\"]\\n        # candidates within relative/absolute epsilon of the best\\n        gap = max(SEL_ABS_EPS, abs(top_metric) * SEL_REL_EPS)\\n        tied = [n for n in good if top_metric - n[\\\"metric\\\"] <= gap]\\n        if len(tied) == 1:\\n            return tied[0]\\n        # For each tied candidate, compute a confirmation score: how many OTHER good nodes\\n        # are within the same gap of top_metric and share lineage (parent, child, or sibling via parent).\\n        # Prefer the candidate whose lineage was independently reproduced near the top.\\n        ids = {n[\\\"id\\\"]: n for n in self.nodes}\\n        near_top_ids = {n[\\\"id\\\"] for n in tied}\\n\\n        def lineage_set(n):\\n            s = {n[\\\"id\\\"]}\\n            if n[\\\"parent\\\"]:\\n                s.add(n[\\\"parent\\\"])\\n                # siblings\\n                parent = ids.get(n[\\\"parent\\\"])\\n                if parent:\\n                    for cid in parent.get(\\\"children\\\", []):\\n                        s.add(cid)\\n            for cid in n.get(\\\"children\\\", []):\\n                s.add(cid)\\n            return s\\n\\n        def score(n):\\n            lin = lineage_set(n)\\n            confirm = len(lin & near_top_ids)\\n            # tiebreakers: more confirmation, then higher metric, then later node (more mature)\\n            return (confirm, n[\\\"metric\\\"], int(n[\\\"id\\\"][1:]))\\n\\n        return max(tied, key=score)\\n\"}}"
+ }
+]

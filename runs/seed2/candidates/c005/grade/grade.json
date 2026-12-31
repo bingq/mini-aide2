@@ -1,0 +1,87 @@
+{
+ "g": 1.3613392121262489,
+ "per_task": {
+  "friedman": 1.1628643423938703,
+  "tsp": 1.3681229909545736,
+  "oracleqa": 1.5530303030303028
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.1189536541294833,
+   "private_raw": 0.9403689355886048,
+   "final_public": 0.936096,
+   "best_public": 0.936096,
+   "crashed": false,
+   "nodes": 25,
+   "buggy_nodes": 1,
+   "spent": 0.204503,
+   "wall_seconds": 2182.4,
+   "llm_calls": 25
+  },
+  "friedman_r1": {
+   "private_norm": 1.2067750306582572,
+   "private_raw": 0.9573174811993374,
+   "final_public": 0.954131,
+   "best_public": 0.954131,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 5,
+   "spent": 0.201767,
+   "wall_seconds": 1899.3,
+   "llm_calls": 23
+  },
+  "tsp_r0": {
+   "private_norm": 1.3718256416149026,
+   "private_raw": 1.0161629266610253,
+   "final_public": 1.016218,
+   "best_public": 1.016218,
+   "crashed": false,
+   "nodes": 20,
+   "buggy_nodes": 0,
+   "spent": 0.200265,
+   "wall_seconds": 2023.2,
+   "llm_calls": 20
+  },
+  "tsp_r1": {
+   "private_norm": 1.3644203402942443,
+   "private_raw": 1.0149972520531985,
+   "final_public": 1.017248,
+   "best_public": 1.017248,
+   "crashed": false,
+   "nodes": 23,
+   "buggy_nodes": 0,
+   "spent": 0.205872,
+   "wall_seconds": 1884.2,
+   "llm_calls": 23
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.5454545454545454,
+   "private_raw": 0.8233333333333334,
+   "final_public": 0.833333,
+   "best_public": 0.833333,
+   "crashed": false,
+   "nodes": 21,
+   "buggy_nodes": 0,
+   "spent": 0.200875,
+   "wall_seconds": 1814.8,
+   "llm_calls": 21
+  },
+  "oracleqa_r1": {
+   "private_norm": 1.5606060606060603,
+   "private_raw": 0.8266666666666667,
+   "final_public": 0.833333,
+   "best_public": 0.833333,
+   "crashed": false,
+   "nodes": 25,
+   "buggy_nodes": 0,
+   "spent": 0.206071,
+   "wall_seconds": 1926.5,
+   "llm_calls": 25
+  }
+ },
+ "cost": 1.219353,
+ "llm_cost": null,
+ "wall_seconds": 2182.4,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 7592.021897810219
+}

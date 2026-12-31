@@ -1,0 +1,87 @@
+{
+ "g": 1.1092401837520016,
+ "per_task": {
+  "friedman": 1.0935909615816661,
+  "tsp": 1.2568568624016112,
+  "oracleqa": 0.9772727272727273
+ },
+ "per_run": {
+  "friedman_r0": {
+   "private_norm": 1.1137361946692466,
+   "private_raw": 0.9393620241380083,
+   "final_public": 0.936036,
+   "best_public": 0.936036,
+   "crashed": false,
+   "nodes": 15,
+   "buggy_nodes": 2,
+   "spent": 0.217421,
+   "wall_seconds": 649.8,
+   "llm_calls": 31
+  },
+  "friedman_r1": {
+   "private_norm": 1.0734457284940855,
+   "private_raw": 0.931586413795307,
+   "final_public": 0.928143,
+   "best_public": 0.928143,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 2,
+   "spent": 0.203379,
+   "wall_seconds": 647.5,
+   "llm_calls": 33
+  },
+  "tsp_r0": {
+   "private_norm": 1.1492856054480034,
+   "private_raw": 0.9811327154445088,
+   "final_public": 1.012351,
+   "best_public": 1.012351,
+   "crashed": false,
+   "nodes": 14,
+   "buggy_nodes": 0,
+   "spent": 0.209695,
+   "wall_seconds": 442.5,
+   "llm_calls": 29
+  },
+  "tsp_r1": {
+   "private_norm": 1.364428119355219,
+   "private_raw": 1.0149984765616227,
+   "final_public": 1.015012,
+   "best_public": 1.015012,
+   "crashed": false,
+   "nodes": 13,
+   "buggy_nodes": 0,
+   "spent": 0.204479,
+   "wall_seconds": 462.8,
+   "llm_calls": 27
+  },
+  "oracleqa_r0": {
+   "private_norm": 1.090909090909091,
+   "private_raw": 0.7233333333333334,
+   "final_public": 0.833333,
+   "best_public": 0.833333,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.215693,
+   "wall_seconds": 392.8,
+   "llm_calls": 33
+  },
+  "oracleqa_r1": {
+   "private_norm": 0.8636363636363635,
+   "private_raw": 0.6733333333333333,
+   "final_public": 0.683333,
+   "best_public": 0.683333,
+   "crashed": false,
+   "nodes": 16,
+   "buggy_nodes": 0,
+   "spent": 0.209163,
+   "wall_seconds": 357.7,
+   "llm_calls": 33
+  }
+ },
+ "cost": 1.25983,
+ "llm_cost": null,
+ "wall_seconds": 649.8,
+ "crashed_runs": 0,
+ "mean_prompt_chars": 20981.93010752688
+}

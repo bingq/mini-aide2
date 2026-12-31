@@ -1,0 +1,10 @@
+{
+  "budget": 0.20,
+  "repeats": 2,
+  "parallel": 6,
+  "K": 16,
+  "seeds": [1, 2, 3],
+  "noise_n": 5,
+  "external_repeats": 3,
+  "note": "budget = per-task-run dollars (model tokens at assumed list prices + execution at $0.0002/s); K = candidates per seed including c000"
+}

@@ -1,0 +1,21 @@
+{"id": "n000", "op": "draft", "parent": null, "is_bug": false, "metric": 0.875303, "summary": "PUBLIC_SCORE=0.875303", "prompt_chars": 1608}
+{"id": "n001", "op": "draft", "parent": null, "is_bug": false, "metric": 0.905659, "summary": "PUBLIC_SCORE=0.905659", "prompt_chars": 1991}
+{"id": "n002", "op": "draft", "parent": null, "is_bug": false, "metric": 0.898206, "summary": "PUBLIC_SCORE=0.898206", "prompt_chars": 2385}
+{"id": "n003", "op": "improve", "parent": "n001", "is_bug": false, "metric": 0.916903, "summary": "PUBLIC_SCORE=0.916903", "prompt_chars": 4286}
+{"id": "n004", "op": "improve", "parent": "n003", "is_bug": false, "metric": 0.918336, "summary": "PUBLIC_SCORE=0.918336", "prompt_chars": 5552}
+{"id": "n005", "op": "improve", "parent": "n004", "is_bug": false, "metric": 0.926792, "summary": "PUBLIC_SCORE=0.926792", "prompt_chars": 6324}
+{"id": "n006", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.921551, "summary": "PUBLIC_SCORE=0.921551", "prompt_chars": 7165}
+{"id": "n007", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.922588, "summary": "PUBLIC_SCORE=0.922588", "prompt_chars": 7561}
+{"id": "n008", "op": "improve", "parent": "n005", "is_bug": false, "metric": 0.934401, "summary": "PUBLIC_SCORE=0.934401", "prompt_chars": 7957}
+{"id": "n009", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.932635, "summary": "PUBLIC_SCORE=0.932635", "prompt_chars": 8703}
+{"id": "n010", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.924847, "summary": "PUBLIC_SCORE=0.924847", "prompt_chars": 9099}
+{"id": "n011", "op": "improve", "parent": "n008", "is_bug": false, "metric": 0.936593, "summary": "PUBLIC_SCORE=0.936593", "prompt_chars": 9495}
+{"id": "n012", "op": "improve", "parent": "n008", "is_bug": true, "metric": null, "summary": "exit 1: ict(d[\"X_train\"], d[\"y_train\"], d[\"X_val\"])         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/nodes/n012/solution.py\", line 95, in fit_predict     final_estimator=RidgeCV(alphas=np.logspace(-3, 3, 20), positive=True),                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ TypeError: _BaseRidgeCV.__init__() got an unexpected keyword argument 'positive'", "prompt_chars": 9891}
+{"id": "n013", "op": "debug", "parent": "n012", "is_bug": false, "metric": 0.92418, "summary": "PUBLIC_SCORE=0.92418", "prompt_chars": 6211}
+{"id": "n014", "op": "improve", "parent": "n011", "is_bug": false, "metric": 0.937461, "summary": "PUBLIC_SCORE=0.937461", "prompt_chars": 10815}
+{"id": "n015", "op": "improve", "parent": "n014", "is_bug": true, "metric": null, "summary": "exit 1:  \"/venv/lib/python3.12/site-packages/sklearn/utils/_param_validation.py\", line 218, in wrapper     return func(*args, **kwargs)            ^^^^^^^^^^^^^^^^^^^^^   File \"/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py\", line 1210, in cross_val_predict     raise ValueError(\"cross_val_predict only works for partitions\") ValueError: cross_val_predict only works for partitions", "prompt_chars": 12233}
+{"id": "n016", "op": "debug", "parent": "n015", "is_bug": false, "metric": 0.941334, "summary": "PUBLIC_SCORE=0.941334", "prompt_chars": 9391}
+{"id": "n017", "op": "improve", "parent": "n016", "is_bug": false, "metric": 0.935962, "summary": "PUBLIC_SCORE=0.935962", "prompt_chars": 11854}
+{"id": "n018", "op": "improve", "parent": "n011", "is_bug": true, "metric": null, "summary": "execution timed out", "prompt_chars": 12385}
+{"id": "n019", "op": "improve", "parent": "n010", "is_bug": false, "metric": 0.934576, "summary": "PUBLIC_SCORE=0.934576", "prompt_chars": 12658}
+{"id": "n020", "op": "draft", "parent": null, "is_bug": false, "metric": 0.938438, "summary": "PUBLIC_SCORE=0.938438", "prompt_chars": 9470}
