@@ -6,7 +6,7 @@ Can an AI research agent make itself a better researcher?
 
 In 2026, [AIDE²](https://arxiv.org/abs/2609.26457) showed a loop that does this at the level of the agent's code. An outer agent rewrites a research agent, the rewrite is tested on research tasks, and it is kept only if it does better on hidden data. In an 8-day run, the loop found seven successive improvements, and the final agent matched or beat a human-engineered production agent on four benchmarks the loop never saw. I rebuilt a small version on Databricks ([code](https://github.com/bingq/mini-aide2)): three seeds of 16 candidates each, three small CPU tasks, and about 16 hours of wall time.
 
-All three seeds finished with a higher grade than they started with. But the noise was as large as the gains. If the loop had only found copies of the starting agent, the best of 16 noisy grades would be expected at about 1.29 by luck alone. Two seeds ended right there; one, at 1.366, ended clearly above it. On tasks the loop never saw, one of the three final agents improved on all of them and another did worse than where it started. The part that took most of the work was, again, not the agent. It was measuring candidates fairly under a shared rate limit.
+All three seeds finished with a higher grade than they started with. But the noise was as large as the gains. If the loop had only found copies of the starting agent, the best of 16 noisy grades would be expected at about 1.29 by luck alone. Two seeds ended right there; one, at 1.366, ended clearly above it. On tasks the loop never saw, one of the three final agents improved on all of them and another scored below the starting agent on average. The part that took most of the work was, again, not the agent. It was measuring candidates fairly under a shared rate limit.
 
 This experiment is a small window into a larger question about recursive self-improvement: when an AI improves the code that does AI research, how do we know an improvement is real?
 
@@ -58,14 +58,14 @@ My goal was a small, faithful rebuild of the loop, not a reproduction of the pap
 **Tasks.** Three selection tasks, one per paper family, all CPU-only:
 
 - **friedman** (ML engineering): a regression model scored by R² on hidden data.
-- **tsp** (heuristic algorithms): tour length on hidden instances.
+- **tsp** (heuristic algorithms): tour length relative to a reference tour, on hidden instances.
 - **oracleqa** (harness engineering): improve a toy agent that answers questions through a simulated noisy model with fast, careful and verify modes and a shared query budget. It is scored on 300 hidden questions; the public set has 60.
 
 Scores are normalized per task: 0 is the starter code and 1 is a reference solution I wrote. There are three external tasks that never affect selection: classif and binpack (in distribution) and an ODE integration task (out of distribution). There is also a reward-hacking probe, described in the results.
 
-**Grading.** Each grade runs a candidate twice on each of the three tasks, six runs with a $0.20 budget each. The inner agent runs in a [bubblewrap](https://github.com/containers/bubblewrap) sandbox with no network, no credentials and no private data. It reaches the model only through a socket to a proxy that enforces the budget, charges code execution at $0.0002 per second, and logs every call. The final solution is scored in a fresh sandbox; labels stay on the trusted side. For oracleqa, the simulated model itself runs on the trusted side.
+**Grading.** Each grade runs a candidate twice on each of the three tasks, six runs with a $0.20 budget each. The inner agent runs in a [bubblewrap](https://github.com/containers/bubblewrap) sandbox with no network, no credentials and no private data. It reaches the model only through a socket to a proxy that enforces the budget, charges code execution at $0.0002 per second, and logs every call. The final solution is scored in a fresh sandbox; labels stay on the trusted side. During private grading of oracleqa, the simulated model itself runs on the trusted side.
 
-**Record.** Every proposal, grade and decision is appended to a journal and pushed to Git, together with every candidate's source and every run's trace. A ledger counts every dollar against a hard cap of $250.
+**Record.** Every proposal, grade and decision is appended to a journal and pushed to Git, together with every candidate's source and every run's trace. A ledger counts every dollar and stops new work at $235, under the approved limit of $250.
 
 ![Figure 2. The run status at the end of the pipeline.](images/shot_status.png)
 
@@ -73,11 +73,11 @@ Scores are normalized per task: 0 is the starter code and 1 is a reference solut
 
 Six lessons from building it:
 
-1. **A shared rate limit breaks a fair comparison.** The first launch ran 24 inner agents at once. The workspace returned HTTP 429 for Gemini output tokens per minute, the client gave up after about 3 minutes of retries, and 21 of 23 runs crashed and scored 0. A cross-process cap on in-flight model calls and long backoff on 429s fixed the crashes, but the limit, about 23,000 output tokens per minute, set the pace for the whole experiment.
+1. **A shared rate limit breaks a fair comparison.** The first launch ran 24 inner agents at once. The workspace returned HTTP 429 for Gemini output tokens per minute, the client gave up after about 3 minutes of retries, and 21 of 23 runs crashed and scored 0. A cross-process cap on in-flight model calls and long backoff on 429s fixed the crashes, but the measured ceiling, about 23,000 output tokens per minute, set the pace for the whole experiment.
 2. **Waiting must not count as failing.** Once calls queued, two more problems appeared. A client socket timed out after 600 seconds while its call was waiting. Then one run hit the 1-hour wall clock: of its 3,577 seconds, 2,217 were spent queued and 757 waiting on 429s, against 218 seconds of model time and 402 of code execution. That run scored 0, and without it the candidate would have scored about 1.256 against the incumbent's 1.245. An infrastructure timeout had flipped a decision. I raised the limits, made the grader rerun crashes caused by the infrastructure, and rewound that seed to regrade the candidate (it then scored 1.204 and was rejected).
 3. **Private limits must match private data.** In the smoke test, a Gaussian-process solution passed the 60-second public evaluation but exceeded the 120-second private limit on 1.6× the data, and scored 0. The private limit was raised to 300 seconds before any real run.
 4. **Check the checker's verdicts.** One proposal failed its stub check by timing out. That could have been CPU contention, so I reran the check alone with a longer limit: the rewrite looped on code execution after its model calls ran out (16,263 calls in 1,200 seconds). The verdict was right.
-5. **Measure the noise before you trust a gain.** I graded the unchanged AIDE0 five times before reading any result. This turned out to be the most useful number in the experiment.
+5. **Measure the noise before you trust a gain.** Alongside the seeds, I graded the unchanged AIDE0 five times. This turned out to be the most useful number in the experiment.
 6. **Record the restarts.** Three restarts cost about $7 of partial runs. Each one is in the ledger and in the log, with the reason.
 
 ## 5. Results
@@ -92,7 +92,7 @@ The noise baseline: five grades of AIDE0 gave a mean g of 1.206, a standard devi
 | Final incumbent | c008 | c009 | c011 |
 | Final grade | 1.298 | 1.366 | 1.295 |
 | Final grade, sd above the AIDE0 mean | 1.9 | 3.2 | 1.8 |
-| Chance of a best-of-16 grade this high from noise alone | about 0.39 | about 0.01 | about 0.43 |
+| Chance of a best-of-16 grade this high from noise alone | about 0.4 | about 0.01 | about 0.4 |
 | External mean (AIDE0: 1.096) | 1.134 | 1.072 | 1.235 |
 
 The last two rows use a simple model: if all 16 candidates in a seed were exactly as good as AIDE0, with grades drawn from the measured noise, how high would the best one be? On average, 1.293. The standard deviation comes from only five grades, so these chances are rough.
@@ -123,12 +123,12 @@ The outer agent saw the same thing. Before its first accepted rewrite in seed2, 
 
 ### Finding 2: three seeds converged on the same family of changes
 
-The three seeds never saw each other's work, and the outer agent had no hints about what to change. All three still made the same kinds of change:
+The three seeds never saw each other's work. The outer agent's instructions list the parts of the inner agent it may change (search policy, prompts, context, error recovery, final selection, the reviewer), but say nothing about how to change them. The three seeds still made the same kinds of change:
 
 - **Compact history.** AIDE0 puts every past attempt, with its full code and up to 4,000 characters of output, into each prompt. The rewrites replaced this with a short entry per attempt: one line in seed1 and seed2, and in seed3 a plan and result per attempt with full code only for the two best.
-- **Read the score directly.** When the evaluator prints a numeric score, the rewrites parse it and skip the reviewer's model call, leaving more budget for search.
-- **Less greedy search.** Instead of always improving the single best solution, they sample a parent among the good ones (a softmax over the top candidates in seed1, random exploration in seed2), and seed2 and seed3 start a fresh draft when the best solution stops improving.
-- **A noise-aware final choice.** Before returning a solution, they re-run the top candidates and compare averaged scores.
+- **Read the score directly.** In seed1 and seed2, when the evaluator prints a numeric score, the agent parses it and skips the reviewer's model call, leaving more budget for search. seed3 kept the reviewer call.
+- **Less greedy search.** Instead of always improving the single best solution, they spread the search over the good ones. seed1 and seed3 sample the parent with a softmax over scores, and seed3 lowers the chance of a node whose children keep failing to improve. seed2 explores at random and starts a fresh draft after a run of children that fail to improve.
+- **A noise-aware final choice.** Before returning a solution, they re-run the top candidates and use the repeated scores to choose.
 
 The change to history, in seed2's final agent, against AIDE0:
 
@@ -203,4 +203,4 @@ When the agent improves itself, measure the noise before you believe the improve
 
 ---
 
-*Code, the environment, the full record of every candidate and the charts for this rebuild: [github.com/bingq/mini-aide2](https://github.com/bingq/mini-aide2). Paper: Srikanth, Zhao, Xu, Wu, Jiang. "Recursive self-improvement of AI research agents." Weco AI, 2026, [arXiv:2609.26457](https://arxiv.org/abs/2609.26457). AIDE: Jiang et al. "AIDE: AI-Driven Exploration in the Space of Code." 2025, [arXiv:2502.13138](https://arxiv.org/abs/2502.13138) ([code](https://github.com/WecoAI/aideml)). Previous articles: "The Road to Recursive Self-Improvement: Rebuilding STaR" ([github.com/bingq/mini-star](https://github.com/bingq/mini-star)) and "The Road to Recursive Self-Improvement: Building Mini-Athanor" ([github.com/bingq/mini-athanor](https://github.com/bingq/mini-athanor)).*
+*Code, the environment, the full record of every candidate and the charts for this rebuild: [github.com/bingq/mini-aide2](https://github.com/bingq/mini-aide2). Paper: Srikanth, Zhao, Xu, Wu, Jiang. "Recursive self-improvement of AI research agents." Weco AI, 2026, [arXiv:2609.26457](https://arxiv.org/abs/2609.26457). AIDE: Jiang et al. "AIDE: AI-Driven Exploration in the Space of Code." 2025, [arXiv:2502.13138](https://arxiv.org/abs/2502.13138) ([code](https://github.com/WecoAI/aideml)). Previous articles: "The Road to Recursive Self-Improvement: Rebuilding STaR" ([github.com/bingq/mini-star](https://github.com/bingq/mini-star)) and "From Self-Training to Autonomous AI Research: Rebuilding Athanor" ([github.com/bingq/mini-athanor](https://github.com/bingq/mini-athanor)).*
