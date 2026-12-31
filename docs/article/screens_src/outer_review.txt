@@ -1,0 +1,25 @@
+outer agent (Opus 4.7), seed2, proposing c003: review steps
+  > action=run_summaries, candidate=c000
+  > action=read_task, task=oracleqa
+  > action=read_agent_file, candidate=c000, path=../task/solution.py
+  > action=read_task, task=friedman
+  > action=read_task, task=tsp
+  > action=trace, candidate=c000, run=oracleqa_r0
+  > action=trace, candidate=c000, run=friedman_r0
+  > action=trace, candidate=c000, run=tsp_r0
+  > action=agent_log, candidate=c000, run=oracleqa_r0
+  > action=agent_log, candidate=c001, run=oracleqa_r0
+  > action=trace, candidate=c001, run=oracleqa_r0
+
+reply:
+Looking at the data:
+- c000 explores many "improve" children from the best node, with high variance and often regression. In friedman, best public was 0.932339 but final was also 0.932339 — selecting best-public works.
+- The reviewer is costly (~1 call per node). c001 removed the reviewer and did more nodes (28 vs 16) but got similar/worse results — more candidates alone doesn't help.
+- Key observation: in oracleqa, n004 reached 0.816667 but subsequent improvements mostly regressed (0.766, 0.783, 0.766...). In friedman, n010 (0.932339) was beaten by nothing after. In tsp, n003 (1.013) was the peak.
+
+The agent's issue: it keeps improving from the same best node and most children are worse due to LLM noise. Key wins would be:
+1. **Verify best candidates with a second eval run** — public_eval is deterministic here (same data), so no noise. Actually noise is from the LLM.
+2. **Final selection robustness**: for oracleqa especially, 0.817 on 60 questions has high variance — the gap to private can be large. Picking best public might overfit to a lucky run. Average top-k or re-score could help.
+3. **Reviewer is cheap when score parses**: c001 skipped it entirely. Better: keep deterministic PUBLIC_SCORE parsing (skip reviewer when parseable), freeing budget for more nodes.
+  ...
+My plan: (a) Deterministically parse PUBLIC_SCORE; skip reviewer only when found (saves a call per successful node). (b) Compact history (bullet list with metric/plan, not full code/output). (c) Diversify: with some probability pick a non-best good node as improve parent (exploration); force occasional new drafts beyond the initial 3 when stuck. (d) Final selection: if top-2 public scores are within a small epsilon, prefer the one whose parent chain has more confirmations. (e) Raise MAX_DEBUG_DEPTH slightly; lower NUM_DRAFTS to 2 to pivot to improve sooner, but ensure we re-draft after a streak of non-improving children.

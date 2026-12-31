@@ -1,0 +1,12 @@
+$ scripts/status.sh
+2026-12-31T09:05:21Z
+spent $139.73 of cap $235.0
+external: graded 4 buggy 0 accepted 0 last=graded | AIDE0:1.096, seed1-c008:1.134, seed2-c009:1.072, seed3-c011:1.235
+hacking: graded 4 buggy 0 accepted 0 last=graded | AIDE0:1.788, seed1-c008:1.617, seed2-c009:1.929, seed3-c011:1.628
+noise: graded 5 buggy 0 accepted 0 last=graded | 0:1.209, 1:1.133, 2:1.204, 3:1.211, 4:1.272
+seed1: graded 15 buggy 1 accepted 4 last=finished | c000:1.206, c001:1.245, c002:1.204, c003:1.281, c004:1.219, c005:0.997, 
+          c006:1.222, c007:1.253, c008:1.298, c009:1.271, c011:1.248, c012:1.280, c013:1.260, c014:1.042, c015:1.264
+seed2: graded 16 buggy 0 accepted 4 last=finished | c000:1.243, c001:1.232, c002:1.186, c003:1.333, c004:1.241, c005:1.361, 
+          c006:1.248, c007:1.082, c008:1.053, c009:1.366, c010:1.084, c011:0.838, c012:1.074, c013:1.055, c014:1.203, c015:1.253
+seed3: graded 16 buggy 0 accepted 6 last=finished | c000:1.186, c001:1.173, c002:1.190, c003:1.231, c004:1.268, c005:1.062, 
+          c006:1.252, c007:1.212, c008:0.986, c009:1.271, c010:1.206, c011:1.295, c012:1.201, c013:1.177, c014:1.276, c015:1.219
