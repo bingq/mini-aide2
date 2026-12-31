@@ -1,4 +1,4 @@
-# The Road to Recursive Self-Improvement: Building Mini-AIDE²
+# From Autonomous AI Research to Recursive Self-Improvement: Rebuilding AIDE²
 
 *An experiment in letting an AI agent rewrite another research agent's code, and in measuring whether the rewrites are real improvements or luck.*
 
